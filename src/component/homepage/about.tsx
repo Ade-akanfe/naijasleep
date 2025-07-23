@@ -19,7 +19,7 @@ export default function AboutSection() {
 
   return (
     <section className="bg-white w-full flex justify-center items-center ">
-      <div className="w-[100%] lg:w-[90%] text-gray-800 px-6 sm:px-10 py-10 lg:py-20">
+      <div className="w-[100%]  xl:w-[90%] text-gray-800 px-6 sm:px-10 py-10 lg:py-20">
         <motion.h2
           {...fadeInUp}
           className="text-3xl text-center sm:text-4xl font-bold text-purple-800 scroll-mt-24"
