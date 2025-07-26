@@ -1,6 +1,8 @@
-import ServiceSection from "@/component/service/service";
-import ServiceLandingPage from "@/component/service/service-home";
+import ServiceSection from "@/components/service/service";
+import ServiceLandingPage from "@/components/service/service-home";
+import { metadata as MetadataVal } from "./meatadata";
 
+export const metadata = MetadataVal;
 const ServicePage = () => {
   return (
     <main className="w-full bg-white">

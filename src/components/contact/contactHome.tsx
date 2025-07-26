@@ -1,12 +1,13 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import HomeHeader from "../homepage/header";
 import { motion, AnimatePresence } from "framer-motion";
 
-const images = ["/images/slide-3.jpg", "/images/slide-2.jpg"];
+const images = ["/images/doctor-1.jpg", "/images/slide-1.jpg"]; // Replace with your contact page images
 
-const ServiceLandingPage = () => {
+const ContactLandingPage = () => {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -18,13 +19,14 @@ const ServiceLandingPage = () => {
 
   return (
     <main className="w-full bg-white flex justify-center flex-col items-center">
+      {/* Header */}
       <div className="w-full bg-gray-50">
         <HomeHeader />
       </div>
 
-      {/* Hero Section - Image Left, Text Right */}
-      <section className="w-full xl:w-[90%] flex flex-col md:flex-row items-center justify-between px-4 md:px-12 py-12 bg-gray-50">
-        {/* Image Left with animation */}
+      {/* Hero Section */}
+      <section className="w-full xl:w-[90%] flex flex-col md:flex-row items-center justify-between px-4 md:px-12 py-12 bg-gray-100">
+        {/* Left Image Slider */}
         <div className="w-full md:w-1/2 relative h-64 md:h-[500px] overflow-hidden rounded-xl shadow-md">
           <AnimatePresence mode="wait">
             <motion.div
@@ -37,16 +39,17 @@ const ServiceLandingPage = () => {
             >
               <Image
                 src={images[current]}
-                alt="Slide"
+                alt="Contact Image"
                 layout="fill"
                 objectFit="cover"
+                priority
                 className="object-top rounded-xl"
               />
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Text Right with slide-in animation */}
+        {/* Right Text */}
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -54,23 +57,23 @@ const ServiceLandingPage = () => {
           className="w-full md:w-1/2 mt-8 md:mt-0 md:pl-12 text-center md:text-left"
         >
           <h1 className="text-4xl md:text-5xl font-bold text-purple-700 mb-4">
-            Sleep & Wellness Institute
+            Get in Touch with Us
           </h1>
           <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-            Better Sleep. Better Health. Better Life. Explore expert solutions
-            for sleep disorders like Sleep Apnea, Insomnia, Narcolepsy, and
-            more.
+            We’re here to help you on your wellness journey. Reach out via
+            phone, email, or message for inquiries, appointments, and more.
           </p>
-          <motion.button
+          <motion.a
+            href="#contact-form"
             whileHover={{ scale: 1.05 }}
-            className="px-6 py-3 bg-purple-700 text-white rounded-lg hover:bg-purple-800 transition"
+            className="px-6 py-3 bg-purple-700 text-white rounded-lg hover:bg-purple-800 transition font-bold"
           >
-            Explore Our Services
-          </motion.button>
+            Contact Us Now
+          </motion.a>
         </motion.div>
       </section>
     </main>
   );
 };
 
-export default ServiceLandingPage;
+export default ContactLandingPage;

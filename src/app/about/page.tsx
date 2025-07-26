@@ -1,6 +1,10 @@
-import AboutPageHome from "@/component/about/about-home";
-import Footer from "@/component/homepage/footer";
-import HomeHeader from "@/component/homepage/header";
+import AboutPageHome from "@/components/about/about-home";
+import Footer from "@/components/homepage/footer";
+import HomeHeader from "@/components/homepage/header";
+
+import { AboutMetadata } from "./metadata";
+
+export const metadata = AboutMetadata;
 
 export default function AboutPage() {
   return (

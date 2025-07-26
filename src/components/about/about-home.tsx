@@ -46,6 +46,7 @@ const AboutPage = () => {
         <Image
           src="/images/slide-1.jpg"
           fill
+          priority
           alt="Slide background"
           className="object-cover object-center"
         />
@@ -56,7 +57,7 @@ const AboutPage = () => {
             variants={slideIn}
             className="px-6"
           >
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4">
+            <h1 className="text-[30px] leading-10 md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4">
               About Our Providers
             </h1>
             <p className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto">

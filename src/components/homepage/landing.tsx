@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import HomeHeader from "./header";
-import TypewriterText from "@/component/typewritter";
+import TypewriterText from "@/components/typewritter";
 import { motion } from "framer-motion";
 import { MdArrowOutward } from "react-icons/md";
 
@@ -22,6 +22,7 @@ export default function LandingHomePage() {
             alt="Doctor with patient"
             width={1500}
             height={1500}
+            priority
             className="w-full h-auto object-cover"
           />
         </div>
@@ -66,7 +67,7 @@ export default function LandingHomePage() {
               Book Appointment <MdArrowOutward className="" size={18} />
             </Link>
             <Link
-              href="#"
+              href="/services"
               className="border text-[15px] border-purple-300 hover:bg-gray-100 px-3 xl:px-6 py-3 rounded-full font-semibold flex items-center gap-2 justify-center text-purple-800"
             >
               Explore Our Services <MdArrowOutward className="" size={18} />

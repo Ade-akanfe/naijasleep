@@ -1,10 +1,13 @@
-import LandingHomePage from "@/component/homepage/landing";
-import AboutSection from "@/component/homepage/about";
-import AsSeen from "@/component/homepage/asseen";
-import ServicesComponent from "@/component/homepage/services";
-import PricingSection from "@/component/homepage/pricing";
-import CTASection from "@/component/homepage/cta";
-import Footer from "@/component/homepage/footer";
+import LandingHomePage from "@/components/homepage/landing";
+import AboutSection from "@/components/homepage/about";
+import AsSeen from "@/components/homepage/asseen";
+import ServicesComponent from "@/components/homepage/services";
+import PricingSection from "@/components/homepage/pricing";
+import CTASection from "@/components/homepage/cta";
+import Footer from "@/components/homepage/footer";
+import { metadata as HomeMetadata } from "./metadata";
+
+export const metadata = HomeMetadata;
 
 export default function Home() {
   return (
