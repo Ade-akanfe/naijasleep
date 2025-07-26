@@ -87,14 +87,19 @@ import Link from "next/link";
 import { useState } from "react";
 import { MdArrowOutward } from "react-icons/md";
 import { IoCloseOutline } from "react-icons/io5";
+import { usePathname } from "next/navigation";
 
 const HomeHeader = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  const pathname = usePathname();
+
+  console.log(pathname);
+
   return (
     <div className="w-full bg-white flex justify-center items-center h-[6rem] rounded-l-[2rem] relative z-50">
       {/* Header */}
-      <header className="w-full xl:w-[90%] max-w-screen-[90%] py-6 px-4 sm:px-6 md:px-10 flex items-center justify-between h-full bg-white shadow-sm">
+      <header className="w-full xl:w-[90%] max-w-screen-[90%] py-6 px-4 sm:px-6 md:px-10 flex items-center justify-between h-full bg-white">
         {/* Left: Logo + Sidebar Toggle */}
         <div className="flex items-center gap-4 w-full justify-between">
           {/* Sidebar Toggle Button */}
@@ -119,16 +124,20 @@ const HomeHeader = () => {
 
           {/* Logo: Large Screens */}
           <div className="hidden sm:flex items-center gap-3">
-            <Image
-              src="/images/logo.jpg"
-              width={60}
-              height={60}
-              className="object-contain rounded-full"
-              alt="SWITexas logo"
-            />
-            <span className="text-sm sm:text-base font-semibold text-purple-700 hidden md:inline">
-              Sleep and Wellness Institute of Texas
-            </span>
+            <Link href={"/"}>
+              <Image
+                src="/images/logo.jpg"
+                width={60}
+                height={60}
+                className="object-contain rounded-full"
+                alt="SWITexas logo"
+              />
+            </Link>
+            <Link href={"/"}>
+              <span className="text-sm sm:text-base font-semibold text-purple-700 hidden md:inline">
+                Sleep and Wellness Institute of Texas
+              </span>
+            </Link>
           </div>
 
           <span className="font-bold sm:hidden text-purple-700 text-lg mr-1">
@@ -148,29 +157,54 @@ const HomeHeader = () => {
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-8 text-sm text-gray-700 font-semibold">
-          <Link href="#" className="hover:underline">
+        <nav className="hidden md:flex gap-14 text-sm text-gray-700 font-semibold">
+          <Link
+            href="/about"
+            className={`hover:underline ${
+              pathname === "/about" && "text-purple-600"
+            }`}
+          >
             About
           </Link>
-          <Link href="#" className="hover:underline">
+          <Link
+            href="/services"
+            className={`hover:underline ${
+              pathname === "/services" && "text-purple-600"
+            }`}
+          >
             Services
           </Link>
-          <Link href="#" className="hover:underline">
+          <Link
+            href="/resources"
+            className={`hover:underline ${
+              pathname === "/resources" && "text-purple-600"
+            }`}
+          >
             Resources
           </Link>
-          <Link href="#" className="hover:underline">
+          <Link
+            href="/contact"
+            className={`hover:underline ${
+              pathname === "/contact" && "text-purple-600"
+            }`}
+          >
             Contact
           </Link>
-          <Link href="#" className="hover:underline">
+          <Link
+            href="/blog"
+            className={`hover:underline ${
+              pathname === "/blog" && "text-purple-600"
+            }`}
+          >
             Blog
           </Link>
         </nav>
 
         {/* CTA */}
-        <div className="hidden sm:flex items-center">
+        <div className="hidden sm:flex items-center min-w-[180px] ml-4">
           <Link
             href="#"
-            className="ml-4 px-4 py-2 text-white bg-purple-700 rounded-full hover:bg-purple-600 transition flex items-center text-sm  font-semibold"
+            className="ml-4 px-4 py-2 text-white bg-purple-700 rounded-full hover:bg-purple-600 transition flex items-center text-[14px] font-semibold"
           >
             Book Appointment
           </Link>
@@ -231,7 +265,7 @@ const HomeHeader = () => {
           {/* Middle: Navigation */}
           <nav className="flex flex-col gap-10 px-6 py-6 text-sm font-semibold text-gray-700">
             <Link
-              href="#"
+              href="/about"
               onClick={() => setDrawerOpen(false)}
               className="hover:text-purple-600"
             >

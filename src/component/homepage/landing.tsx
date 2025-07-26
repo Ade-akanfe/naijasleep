@@ -15,7 +15,6 @@ export default function LandingHomePage() {
 
       {/* Hero Section */}
       <main className="w-full xl:w-[90%] h-auto lg:h-11/12 lg:max-h-[calc(100vh-5rem)] justify-center items-center px-6 sm:px-10 py-10 lg:py-16 flex flex-col lg:flex-row gap-10 bg-gray-200">
-
         {/* Top image for small screens */}
         <div className="w-full max-w-3xl rounded-3xl overflow-hidden shadow-lg lg:hidden">
           <Image
@@ -64,13 +63,13 @@ export default function LandingHomePage() {
               href="#"
               className="bg-purple-800 text-[15px] hover:bg-purple-600 text-white px-3 xl:px-6 py-3 rounded-full font-semibold flex items-center gap-2 justify-center"
             >
-              Explore Our Services <MdArrowOutward className="" size={18}/>
+              Book Appointment <MdArrowOutward className="" size={18} />
             </Link>
             <Link
               href="#"
               className="border text-[15px] border-purple-300 hover:bg-gray-100 px-3 xl:px-6 py-3 rounded-full font-semibold flex items-center gap-2 justify-center text-purple-800"
             >
-              Book Appointment <MdArrowOutward className="" size={18}/>
+              Explore Our Services <MdArrowOutward className="" size={18} />
             </Link>
           </div>
         </div>
