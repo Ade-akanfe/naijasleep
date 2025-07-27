@@ -2,7 +2,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ["switexas.com", "s0.wp.com"],
+    domains: ["switexas.com", "s0.wp.com","images.pexels.com"],
   },
 };
 
