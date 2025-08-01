@@ -1,7 +1,6 @@
 "use server";
 
 import { createSupabaseServerClient } from "@/utils/supabase/server";
-// import { createClient } from "@/utils/supabase/client";
 import { redirect } from "next/navigation";
 
 export async function createAccount(formData: FormData) {
@@ -11,12 +10,12 @@ export async function createAccount(formData: FormData) {
 
   const supabase = await createSupabaseServerClient();
 
-  const { data, error } = await supabase.auth.signUp({
+  const { data: _, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: {
-        name, // include name in user metadata
+        full_name: name, // include name in user metadata
       },
     },
   });
@@ -25,6 +24,8 @@ export async function createAccount(formData: FormData) {
     console.error("Sign-Up Error:", error);
     return { message: error.message, success: false };
   }
+
+  // You can now use emailHtml to send the email using Resend or any other service
 
   redirect("/auth?message=Account created successfully. Please sign in.");
 }

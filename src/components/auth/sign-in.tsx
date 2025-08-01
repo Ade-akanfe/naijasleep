@@ -18,8 +18,8 @@ import {
 } from "@/components/ui/form";
 import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { SignInAccount } from "@/action/sign-in";
 
 // Validation schema
 const signInSchema = z.object({
@@ -32,6 +32,7 @@ type SignInFormValues = z.infer<typeof signInSchema>;
 export default function AuthPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -57,8 +58,23 @@ export default function AuthPage() {
     },
   });
 
-  const onSubmit = (data: SignInFormValues) => {
-    console.log("Sign-In Data:", data);
+  const onSubmit = async (data: SignInFormValues) => {
+    // convert to formData
+    setLoading(true);
+    const formData = new FormData();
+    Object.entries(data).forEach(([key, value]) => {
+      formData.append(key, value as string);
+    });
+
+    const { message, success } = await SignInAccount(formData);
+
+    if (!success) {
+      toast.error(message);
+      setLoading(false);
+      return;
+    }
+    toast.success("sign-in successful");
+    setLoading(false);
     // API call here
   };
 
@@ -140,6 +156,7 @@ export default function AuthPage() {
                         <Input
                           placeholder="Enter your email"
                           type="email"
+                          className="py-6"
                           {...field}
                         />
                       </FormControl>
@@ -161,7 +178,7 @@ export default function AuthPage() {
                             placeholder="Enter your password"
                             type={showPassword ? "text" : "password"}
                             {...field}
-                            className="pr-10"
+                            className="pr-10 py-6"
                           />
                           <button
                             type="button"
@@ -184,8 +201,8 @@ export default function AuthPage() {
                 {/* Forgot Password */}
                 <div className="text-right">
                   <Link
-                    href={"/reset-password"}
-                    className="text-sm text-purple-600 hover:underline"
+                    href={"/auth/reset-password"}
+                    className="text-sm text-purple-600 hover:underline cursor-pointer"
                   >
                     Forgot password?
                   </Link>
@@ -194,9 +211,10 @@ export default function AuthPage() {
                 {/* Submit Button */}
                 <Button
                   type="submit"
-                  className="w-full bg-purple-700 hover:bg-purple-800 h-12 text-lg"
+                  disabled={loading == true}
+                  className="w-full bg-purple-700 hover:bg-purple-800 h-12 text-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  Sign In
+                  {loading ? "Signing In..." : "Sign In"}
                 </Button>
               </form>
             </Form>
@@ -206,7 +224,7 @@ export default function AuthPage() {
               Don’t have an account?{" "}
               <Link
                 href={"/auth/create-account"}
-                className="text-purple-700 hover:underline"
+                className="text-purple-700 hover:underline cursor-pointer"
               >
                 Sign Up
               </Link>

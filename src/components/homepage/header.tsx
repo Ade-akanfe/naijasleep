@@ -112,6 +112,14 @@ const HomeHeader = () => {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex gap-14 text-sm text-gray-700 font-semibold">
           <Link
+            href="/"
+            className={`hover:underline ${
+              pathname === "/" && "text-purple-600"
+            }`}
+          >
+            Home
+          </Link>
+          <Link
             href="/about"
             className={`hover:underline ${
               pathname === "/about" && "text-purple-600"
@@ -156,7 +164,7 @@ const HomeHeader = () => {
         {/* CTA */}
         <div className="hidden sm:flex items-center min-w-[180px] ml-4 ">
           <Link
-            href="#"
+            href="/bookings"
             className="ml-4 px-4 py-2 text-white bg-purple-700 rounded-full hover:bg-purple-600 transition flex items-center text-[14px] font-semibold"
           >
             Book Appointment
@@ -219,6 +227,15 @@ const HomeHeader = () => {
 
           {/* Middle: Navigation */}
           <nav className="flex flex-col gap-10 px-6 py-6 text-sm font-semibold text-gray-700">
+            <Link
+              href="/"
+              onClick={() => setDrawerOpen(false)}
+              className={`hover:underline ${
+                pathname === "/" && "text-purple-600"
+              }`}
+            >
+              Home
+            </Link>
             <Link
               href="/about"
               onClick={() => setDrawerOpen(false)}

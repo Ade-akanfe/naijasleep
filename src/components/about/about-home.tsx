@@ -27,7 +27,7 @@ const fadeIn: Variants = {
 const AboutPage = () => {
   const [ref1, inView1] = useInView({ triggerOnce: true, threshold: 0.2 });
   const [ref2, inView2] = useInView({ triggerOnce: true, threshold: 0.2 });
-  const [ref3, inView3] = useInView({ triggerOnce: true, threshold: 0.2 });
+  const [_, inView3] = useInView({ triggerOnce: true, threshold: 0.2 });
 
   const controls1 = useAnimation();
   const controls2 = useAnimation();

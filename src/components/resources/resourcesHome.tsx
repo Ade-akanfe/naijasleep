@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaFileDownload, FaBook, FaCalculator } from "react-icons/fa";
+import {  FaBook, FaCalculator } from "react-icons/fa";
 import HomeHeader from "../homepage/header";
 import DownloadableResources from "./downloadable-resources";
 

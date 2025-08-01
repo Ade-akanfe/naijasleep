@@ -61,7 +61,7 @@ export default function LandingHomePage() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <Link
-              href="#"
+              href="/bookings"
               className="bg-purple-800 text-[15px] hover:bg-purple-600 text-white px-3 xl:px-6 py-3 rounded-full font-semibold flex items-center gap-2 justify-center"
             >
               Book Appointment <MdArrowOutward className="" size={18} />

@@ -39,8 +39,8 @@ type SignUpFormValues = z.infer<typeof signUpSchema>;
 export default function CreateAccountPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState<boolean>(false);
 
-  
   const form = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -52,7 +52,7 @@ export default function CreateAccountPage() {
   });
 
   const onSubmit = async (data: SignUpFormValues) => {
-    console.log("Sign-Up Data:", data);
+    setLoading(true);
     const formData = new FormData();
     Object.entries(data).forEach(([key, value]) => {
       formData.append(key, value as string);
@@ -62,8 +62,10 @@ export default function CreateAccountPage() {
 
     if (!success) {
       toast.error(message);
+      setLoading(false);
       return;
     }
+    setLoading(false);
     toast.success("Account created successfully. Please sign in.");
 
     // Handle API call
@@ -143,7 +145,7 @@ export default function CreateAccountPage() {
                     <FormItem>
                       <FormLabel>Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter your name" {...field} />
+                        <Input placeholder="Enter your name" {...field} className="py-6" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -161,6 +163,7 @@ export default function CreateAccountPage() {
                         <Input
                           placeholder="Enter your email"
                           type="email"
+                          className="py-6"
                           {...field}
                         />
                       </FormControl>
@@ -182,7 +185,7 @@ export default function CreateAccountPage() {
                             placeholder="Enter your password"
                             type={showPassword ? "text" : "password"}
                             {...field}
-                            className="pr-10"
+                            className="pr-10 py-6" 
                           />
                           <button
                             type="button"
@@ -215,7 +218,7 @@ export default function CreateAccountPage() {
                             placeholder="Confirm your password"
                             type={showConfirmPassword ? "text" : "password"}
                             {...field}
-                            className="pr-10"
+                            className="pr-10 py-6"
                           />
                           <button
                             type="button"
@@ -240,9 +243,10 @@ export default function CreateAccountPage() {
                 {/* Submit */}
                 <Button
                   type="submit"
-                  className="w-full bg-purple-700 hover:bg-purple-800 h-12 text-lg"
+                  disabled={loading == true}
+                  className="w-full bg-purple-700 hover:bg-purple-800 h-12 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Create Account
+                  {loading ? "Creating Account..." : "Create Account"}
                 </Button>
               </form>
             </Form>

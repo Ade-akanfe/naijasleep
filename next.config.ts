@@ -1,8 +1,23 @@
-// next.config.js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ["switexas.com", "s0.wp.com","images.pexels.com"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "switexas.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "s0.wp.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "images.pexels.com",
+        pathname: "/**",
+      },
+    ],
   },
 };
 
