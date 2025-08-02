@@ -52,7 +52,7 @@ export async function updateSession(
     "/resources",
     "/recover",
     "/about",
-    "services",
+    "/services",
     "/api/cron/expire",
   ];
 
