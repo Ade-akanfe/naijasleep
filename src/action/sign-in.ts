@@ -22,14 +22,6 @@ export async function SignInAccount(formData: FormData) {
   }
 
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const { error: mailErr } = await resend.emails.send({
-    from: "Sweet Texas <noreply@switexas.com>",
-    to: "adeakanfea@gmail.com",
-    subject: "Welcome!",
-    html: `<p>Hello ${"Ademola"}, welcome aboard!</p>`,
-  });
-  console.log("Mail Error:", mailErr);
-
   // let's send email using resend
 
   redirect("/bookings?message=Sign-in successful.");

@@ -51,6 +51,8 @@ export async function updateSession(
     "/blog",
     "/resources",
     "/recover",
+    "/about",
+    "services",
     "/api/cron/expire",
   ];
 

@@ -66,7 +66,7 @@ export default function ResetPasswordPageHelper() {
       if (data.session) {
         setIsVerified(true);
       } else {
-        router.push("/auth/reset-password?error=Invalid or expired reset link");
+        // router.push("/auth/reset-password?error=Invalid or expired reset link");
       }
       setLoading(false);
     });
@@ -84,14 +84,17 @@ export default function ResetPasswordPageHelper() {
 
   const sendResetEmail = async ({ email }: EmailFormValues) => {
     setIsLoading(true);
+
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/reset-password`,
     });
+
     setIsLoading(false);
+
     if (error) {
       toast.error(error.message);
     } else {
-      toast.success("Reset email sent! Check your inbox.");
+      toast.success("If this email is registered, a reset link has been sent.");
       emailForm.reset();
     }
   };
@@ -101,9 +104,10 @@ export default function ResetPasswordPageHelper() {
     const { error } = await supabase.auth.updateUser({ password });
     setIsLoading(false);
     if (error) {
-      toast.error("Failed to update password");
+      toast.error(error.message);
     } else {
       toast.success("Password updated!");
+      router.push("/auth");
     }
   };
 

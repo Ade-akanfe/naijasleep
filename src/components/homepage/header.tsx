@@ -284,7 +284,7 @@ const HomeHeader = () => {
           {/* Bottom: Book Appointment Button */}
           <div className="p-6 border-t">
             <Link
-              href="#"
+              href="/bookings"
               onClick={() => setDrawerOpen(false)}
               className=" text-center bg-purple-700 hover:bg-purple-600 text-white font-semibold py-3 rounded-full transition-all duration-300 text-sm flex justify-center "
             >
