@@ -57,13 +57,28 @@ const Footer = () => {
             <Link href="#" aria-label="Facebook">
               <FaFacebookF className="hover:text-purple-500 transition" />
             </Link>
-            <Link href="#" aria-label="Twitter">
+            <Link
+              href="https://x.com/dr4_sleep?t=alJrQjNGvuK2SIEJVFJTYQ&s=09"
+              aria-label="Twitter"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <FaTwitter className="hover:text-purple-500 transition" />
             </Link>
-            <Link href="#" aria-label="Instagram">
+            <Link
+              href="https://www.instagram.com/sleepdoc22/?igsh=MXd5YWM2Yzh4d2xsMw%3D%3D&utm_source=qr"
+              target="_blank"
+              aria-label="Instagram"
+              rel="noopener noreferrer"
+            >
               <FaInstagram className="hover:text-purple-500 transition" />
             </Link>
-            <Link href="#" aria-label="TikTok">
+            <Link
+              href="https://www.facebook.com/switexas/"
+              target="_blank"
+              aria-label="TikTok"
+              rel="noopener noreferrer"
+            >
               <FaTiktok className="hover:text-purple-500 transition" />
             </Link>
           </div>

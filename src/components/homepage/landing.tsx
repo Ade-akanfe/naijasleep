@@ -31,7 +31,7 @@ export default function LandingHomePage() {
         <div className="w-full text-center lg:text-left">
           <h1 className="text-4xl sm:text-5xl 2xl:text-[3.5rem] font-bold leading-tight ">
             <TypewriterText
-              text="We help you manage your illness at home"
+              text="We partner with you every step of your wellness journey!"
               className="text-purple-800 px-2 rounded-md lg:text-[40px] xl:text-[50px]"
             />
           </h1>

@@ -6,67 +6,43 @@ import { motion } from "framer-motion";
 
 const downloadableResources = [
   {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/adult-sleep-study-questionnaire.pdf",
-    text: "Adult Sleep Study Questionnaire",
-    src: "https://switexas.com/wp-content/uploads/2023/10/adult-sleep-study-questionnaire.png",
-  },
-  {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/healthy-sleep-habits-tip-sheet.pdf",
+    doc: "/document/SWITEXAS-Sleep-Hygiene-Leaflet.pdf",
     text: "Healthy Sleep Habits",
     src: "https://switexas.com/wp-content/uploads/2023/10/healthy-sleep-habits.png",
   },
   {
-    doc: "https://switexas.com/wp-content/uploads/2024/04/home-sleep-study-pre-sleep-questionnaire.pdf",
+    doc: "/document/SWIT-STUDY-PRESLEEP.pdf",
     text: "Home Sleep Study Pre-Sleep Questionnaire",
     src: "https://switexas.com/wp-content/uploads/2023/10/home-sleep-study.png",
   },
   {
-    doc: "https://switexas.com/wp-content/uploads/2024/04/patient-instruction-sleep-study.pdf",
+    doc: "/document/patient-instruction-sleep-study.pdf",
     text: "Patient Instruction – Sleep Study",
     src: "https://switexas.com/wp-content/uploads/2023/10/patient-instruction.png",
   },
   {
-    doc: "https://switexas.com/wp-content/uploads/2024/04/patient-sleep-study-checklist.pdf",
+    doc: "/document/patient-sleep-study-checklist.pdf",
     text: "Patient Sleep Study Checklist",
     src: "https://switexas.com/wp-content/uploads/2023/10/patient-sleep-study-checklist.png",
   },
   {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/pediatric-sleep-study-questionnaire_1.pdf",
-    text: "Pediatric Sleep Study Questionnaire",
-    src: "https://switexas.com/wp-content/uploads/2023/10/pediatric-sleep.png",
-  },
-  {
-    doc: "https://switexas.com/wp-content/uploads/2024/04/pediatric-sleep-study-questionnaire-_1.pdf",
-    text: "Pediatric Sleep Study Questionnaire 1",
-    src: "https://switexas.com/wp-content/uploads/2023/10/pediatric-sleep-1.png",
-  },
-  {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.pdf",
+    doc: "/document/sleep-hygiene.pdf",
     text: "Sleep Hygiene",
     src: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.png",
   },
   {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.pdf",
-    text: "Sleep Diary Week 1",
+    doc: "/document/SWITEXAS-Sleep-Diary.pdf",
+    text: "Sleep Diary ",
     src: "https://switexas.com/wp-content/uploads/2023/10/sleep-diary.png",
   },
+
   {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.pdf",
-    text: "Sleep Diary Week 2",
-    src: "https://switexas.com/wp-content/uploads/2023/10/sleep-diary-1-1.png",
-  },
-  {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.pdf",
-    text: "Split Night Study",
-    src: "https://switexas.com/wp-content/uploads/2023/10/split-night-study.png",
-  },
-  {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.pdf",
+    doc: "/document/SWIT-Epworth.pdf",
     text: "Epworth Sleepiness Scale",
     src: "https://switexas.com/wp-content/uploads/2025/04/sleepiness-scale.jpg",
   },
   {
-    doc: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.pdf",
+    doc: "/document/SWIT-STOP-BANG.pdf",
     text: "Stop Bang",
     src: "https://switexas.com/wp-content/uploads/2025/04/stop-bang.jpg",
   },

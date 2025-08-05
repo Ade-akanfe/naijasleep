@@ -1,161 +1,133 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
-import { motion, useAnimation, Variants } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
-const slideIn: Variants = {
-  hidden: { opacity: 0, x: -50 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
-  },
-};
-
-const fadeIn: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
-  },
-};
-
-const AboutPage = () => {
-  const [ref1, inView1] = useInView({ triggerOnce: true, threshold: 0.2 });
-  const [ref2, inView2] = useInView({ triggerOnce: true, threshold: 0.2 });
-  const [_, inView3] = useInView({ triggerOnce: true, threshold: 0.2 });
-
-  const controls1 = useAnimation();
-  const controls2 = useAnimation();
-  const controls3 = useAnimation();
-
-  useEffect(() => {
-    if (inView1) controls1.start("visible");
-    if (inView2) controls2.start("visible");
-    if (inView3) controls3.start("visible");
-  }, [inView1, inView2, inView3, controls1, controls2, controls3]);
-
+const AboutPageComponent = () => {
   return (
-    <div className="w-full">
-      {/* Header Slide */}
-      <div className="w-full h-[80vh] sm:h-[80vh] lg:h-[90vh] xl:h-[100vh] 2xl:h-[100vh] relative overflow-hidden">
-        <Image
-          src="/images/slide-1.jpg"
-          fill
-          priority
-          alt="Slide background"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-white text-center px-4">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={slideIn}
-            className="px-6"
-          >
-            <h1 className="text-[30px] leading-10 md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4">
-              About Our Providers
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
-              Meet the professionals behind Sleep & Wellness Institute of Texas
-            </p>
-          </motion.div>
+    <section className="px-6 py-20 bg-gray-50">
+      <div className="max-w-7xl mx-auto space-y-24">
+        {/* Page Header */}
+        <div className="text-center max-w-3xl mx-auto">
+          <h1 className="text-4xl font-extrabold text-purple-800">
+            About Our Providers
+          </h1>
+          <p className="mt-4 text-gray-600 text-lg">
+            Meet the experienced professionals behind the Sleep and Wellness
+            Institute of Texas—committed to delivering compassionate,
+            evidence-based care.
+          </p>
         </div>
-      </div>
 
-      {/* Provider 1 */}
-      <motion.section
-        ref={ref1}
-        initial="hidden"
-        animate={controls1}
-        variants={fadeIn}
-        className="max-w-5xl mx-auto px-4 py-12 md:py-20"
-      >
-        <div className="flex flex-col md:flex-row gap-8 items-center">
-          <div className="w-full md:w-1/2">
+        {/* Provider 1 - Dr. Olaoye */}
+        <div className="flex flex-col-reverse lg:flex-row gap-10 items-center">
+          <div className="flex-1 space-y-5">
+            <h2 className="text-2xl font-bold text-gray-800">
+              Olatunji S. Olaoye, MD, FACP, FAASM
+            </h2>
+            <div className="space-y-4 text-gray-700 text-base leading-relaxed">
+              <p>
+                Dr. Olatunji S. Olaoye is a fellowship-trained and
+                board-certified physician in Internal Medicine, Sleep Medicine,
+                and Obesity Medicine. He is deeply committed to advancing
+                patient-centered care in sleep and metabolic health.
+              </p>
+              <p>
+                He also serves as a Clinical Assistant Professor of Medical
+                Education at Texas A&M University College of Medicine, Houston
+                Methodist Willowbrook Hospital.
+              </p>
+              <p>
+                Dr. Olaoye completed his medical degree and a residency in
+                Internal Medicine before pursuing fellowship training in Sleep
+                Medicine. He expanded his expertise further with board
+                certification in Obesity Medicine, recognizing the critical link
+                between weight and sleep health.
+              </p>
+              <p>
+                Known for his compassion, Dr. Olaoye prioritizes listening to
+                patients, educating them, and tailoring individualized care
+                plans. His clinical interests include sleep apnea, insomnia,
+                circadian rhythm disorders, and weight-related sleep
+                disturbances.
+              </p>
+              <p>
+                As an educator, he mentors students on the integration of
+                lifestyle medicine into clinical care. Outside of work, he
+                enjoys soccer, ping-pong, reading, and participating in
+                charitable events.
+              </p>
+            </div>
+            <Link
+              href="#"
+              className="inline-block bg-purple-700 hover:bg-purple-600 text-white px-6 py-2 rounded-full transition-all duration-300 font-medium"
+            >
+              Schedule Your Appointment
+            </Link>
+          </div>
+          <div className="w-full max-w-sm">
             <Image
               src="https://switexas.com/wp-content/uploads/2023/11/dr_olatunji_olaoye.jpeg"
+              alt="Dr. Olatunji S. Olaoye"
               width={500}
-              height={600}
-              alt="Dr. Olatunji Olaoye"
-              className="rounded-2xl shadow-lg object-cover w-full"
+              height={500}
+              className="rounded-2xl shadow-xl object-cover w-full"
             />
           </div>
-          <div className="w-full md:w-1/2">
-            <h2 className="text-2xl md:text-3xl font-bold text-purple-700 mb-4">
-              Olatunji S Olaoye, MD FACP dABSM dABOM
-            </h2>
-            <p className="text-gray-700 mb-4">
-              Dr. Olatunji S. Olaoye is a fellowship-trained Sleep Medicine
-              Specialist with over 18 years of experience and board
-              certifications in Internal Medicine, Sleep Medicine, and Obesity
-              Medicine.
-            </p>
-            <p className="text-gray-700 mb-4">
-              He treats sleep apnea, narcolepsy, restless leg syndrome, chronic
-              insomnia, and more. Dr. Olaoye completed his residency in
-              Cleveland and fellowship in Wisconsin.
-            </p>
-            <p className="text-gray-700 mb-4">
-              He is known for his compassionate, respectful approach and enjoys
-              soccer, ping-pong, and reading.
-            </p>
-            <Link
-              href="#"
-              className="inline-block mt-4 bg-purple-700 hover:bg-purple-600 text-white px-6 py-2 rounded-full transition"
-            >
-              Schedule Appointment
-            </Link>
-          </div>
         </div>
-      </motion.section>
 
-      {/* Provider 2 */}
-      <motion.section
-        ref={ref2}
-        initial="hidden"
-        animate={controls2}
-        variants={fadeIn}
-        className="max-w-5xl mx-auto px-4 pb-20"
-      >
-        <div className="flex flex-col-reverse md:flex-row gap-8 items-center">
-          <div className="w-full md:w-1/2">
-            <h2 className="text-2xl md:text-3xl font-bold text-purple-700 mb-4">
-              Idowu O. – RN, MSN, Nurse Practitioner
+        {/* Provider 2 - NP Idowu */}
+        <div className="flex flex-col lg:flex-row-reverse  gap-10 items-center">
+          <div className="flex-1 space-y-5">
+            <h2 className="text-2xl font-bold text-gray-800">
+              Idowu O., RN, MSN, AGNP-C
             </h2>
-            <p className="text-gray-700 mb-4">
-              Ms ID is a compassionate and holistic healthcare provider focused
-              on patient-centered care and preventive health.
-            </p>
-            <p className="text-gray-700 mb-4">
-              She builds strong relationships with patients through open
-              communication and empowers them to make informed decisions about
-              their wellness.
-            </p>
+            <div className="space-y-4 text-gray-700 text-base leading-relaxed">
+              <p>
+                Ms. Idowu O. is a board-certified Nurse Practitioner (AANP) with
+                a passion for integrative health and preventive care. She also
+                holds certifications from the National Academy of Sports
+                Medicine (NASM) and the Athletics and Fitness Association of
+                America (AFAA) as a certified Fitness Instructor.
+              </p>
+              <p>
+                Bridging the gap between clinical care and active wellness, she
+                founded an online women’s fitness community where she leads live
+                group sessions twice a week. These sessions combine
+                evidence-based exercise programs with health education in a
+                supportive and inclusive environment.
+              </p>
+              <p>
+                In her clinical practice, Ms. Idowu is known for her
+                approachable demeanor and holistic mindset. She integrates
+                fitness, nutrition, and chronic disease prevention into
+                individualized care strategies, always aligned with her
+                patients' goals and challenges.
+              </p>
+              <p>
+                Whether in-person or virtually, she remains dedicated to
+                promoting both physical and mental well-being through
+                compassionate, personalized care.
+              </p>
+            </div>
             <Link
               href="#"
-              className="inline-block mt-4 bg-purple-700 hover:bg-purple-600 text-white px-6 py-2 rounded-full transition"
+              className="inline-block bg-purple-700 hover:bg-purple-600 text-white px-6 py-2 rounded-full transition-all duration-300 font-medium"
             >
-              Schedule Appointment
+              Book a Consultation
             </Link>
           </div>
-          <div className="w-full md:w-1/2">
+          <div className="w-full max-w-sm">
             <Image
               src="https://switexas.com/wp-content/uploads/2023/11/idowu_n.jpeg?w=819"
+              alt="Idowu O. – Nurse Practitioner"
               width={500}
-              height={600}
-              alt="Idowu O."
-              className="rounded-2xl shadow-lg object-cover w-full"
+              height={500}
+              className="rounded-2xl shadow-xl object-cover w-full"
             />
           </div>
         </div>
-      </motion.section>
-    </div>
+      </div>
+    </section>
   );
 };
 
-export default AboutPage;
+export default AboutPageComponent;

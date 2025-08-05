@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
+import Link from "next/link";
 
 // ✅ Form Schema
 const formSchema = z.object({
@@ -37,7 +38,7 @@ export default function ContactPage() {
       {/* Header */}
 
       {/* Contact Section */}
-      <section className="w-full xl:w-[90%] flex flex-col md:flex-row justify-between items-start px-6 lg:px-12 py-12 gap-10" >
+      <section className="w-full xl:w-[90%] flex flex-col md:flex-row justify-between items-start px-6 lg:px-12 py-12 gap-10">
         {/* LEFT: Contact Info */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -71,27 +72,27 @@ export default function ContactPage() {
               </a>
             </li>
             <li className="flex gap-4 mt-6">
-              <a
-                href="#"
+              <Link
+                href="https://www.facebook.com/switexas/"
                 aria-label="Facebook"
                 className="text-purple-700 hover:text-purple-900 text-2xl transition"
               >
                 <FaFacebookF />
-              </a>
-              <a
-                href="#"
+              </Link>
+              <Link
+                href="https://x.com/dr4_sleep?t=alJrQjNGvuK2SIEJVFJTYQ&s=09"
                 aria-label="Twitter"
                 className="text-purple-700 hover:text-purple-900 text-2xl transition"
               >
                 <FaTwitter />
-              </a>
-              <a
-                href="#"
+              </Link>
+              <Link
+                href="https://www.instagram.com/sleepdoc22/?igsh=MXd5YWM2Yzh4d2xsMw%3D%3D&utm_source=qr"
                 aria-label="Instagram"
                 className="text-purple-700 hover:text-purple-900 text-2xl transition"
               >
                 <FaInstagram />
-              </a>
+              </Link>
             </li>
           </ul>
         </motion.div>
@@ -103,7 +104,10 @@ export default function ContactPage() {
           transition={{ duration: 0.8 }}
           className="w-full md:w-1/2 bg-white rounded-xl shadow-lg p-8"
         >
-          <h2 className="text-3xl font-bold text-purple-700 mb-6" id="contact-form">
+          <h2
+            className="text-3xl font-bold text-purple-700 mb-6"
+            id="contact-form"
+          >
             Send Us a Message
           </h2>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

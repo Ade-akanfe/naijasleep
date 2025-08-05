@@ -56,7 +56,7 @@ export default function AboutSection() {
           <div className="w-full lg:w-2/3 space-y-10">
             <motion.div {...fadeInUp} transition={{ delay: 0.2 }}>
               <h3 className="text-xl sm:text-2xl font-semibold mb-4">
-                Why choose Sleep & Wellness Institute of Texas (switexas)?
+                Why choose Sleep & Wellness Institute of Texas (SWITexas)?
               </h3>
               <p className="text-lg leading-relaxed">
                 Discover our unique edge — it’s our commitment to your health.
