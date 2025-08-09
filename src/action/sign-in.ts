@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 import { Resend } from "resend";
 
-export async function SignInAccount(formData: FormData) {
+export async function SignInAccount(formData: FormData, admin?: boolean) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
@@ -24,5 +24,7 @@ export async function SignInAccount(formData: FormData) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   // let's send email using resend
 
-  redirect("/bookings?message=Sign-in successful.");
+  if (admin) {
+    redirect("/admin/dashboard?message=Sign-in successful.");
+  } else redirect("/bookings?message=Sign-in successful.");
 }

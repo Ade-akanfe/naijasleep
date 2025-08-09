@@ -4,6 +4,7 @@ import { FiChevronDown } from "react-icons/fi";
 import { useState } from "react";
 import { User } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
+import { toast } from "sonner";
 
 export default function Topbar({
   setSidebarOpen: _,
@@ -13,12 +14,34 @@ export default function Topbar({
   user: User | null;
 }) {
   const [openProfile, setOpenProfile] = useState(false);
+  const [profle, setProfile] = useState<string | null>(null);
 
   const logoutHandler = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
     window.location.href = "/auth";
   };
+
+  useState(() => {
+    const fetchUserName = async () => {
+      const supabase = createClient();
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user?.id)
+        .single();
+      if (error) {
+        toast.error(error.message || "unable to get profile");
+        return;
+      }
+
+      const { full_name } = data as { full_name: string };
+
+      setProfile(full_name.split(" ")[0][0]);
+    };
+
+    fetchUserName();
+  });
 
   return (
     <header
@@ -42,7 +65,7 @@ export default function Topbar({
           className="flex items-center gap-2 p-2 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200 transition"
         >
           <span className="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center font-semibold">
-            A
+            {profle}
           </span>
           <FiChevronDown />
         </button>

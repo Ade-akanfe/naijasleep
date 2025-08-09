@@ -54,6 +54,10 @@ export async function updateSession(
     "/about",
     "/services",
     "/api/cron/expire",
+    "/auth/admin/login",
+    "/api/send-code",
+    "/api/verify-code",
+    "/api/cron/clear"
   ];
 
   if (!user && !publicRoutes.includes(pathname)) {

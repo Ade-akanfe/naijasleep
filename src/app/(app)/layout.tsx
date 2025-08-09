@@ -6,7 +6,6 @@ export default function BookingLayout({ children }: { children: ReactNode }) {
   return (
     <DashboardLayout>
       <Toaster position="top-right" richColors />
-
       {children}
     </DashboardLayout>
   );

@@ -1,0 +1,264 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { format, isToday, isAfter, parse } from "date-fns";
+import { Calendar } from "@/components/ui/calendar";
+import { Button } from "@/components/ui/button";
+import { createClient } from "@/utils/supabase/client";
+import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { User } from "@supabase/supabase-js";
+import Bookings from "@/types/booking-type";
+
+export default function AdminSlotManagerPage() {
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [bookedTimes, setBookedTimes] = useState<string[]>([]);
+  const [scheduledEvents, setScheduledEvents] = useState<Bookings[]>([]);
+  const [creating, setCreating] = useState<boolean>(false);
+  const [user, setUser] = useState<string | null>(null);
+  const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false);
+
+  const supabase = createClient();
+
+  const timeSlots = Array.from({ length: 48 }, (_, i) => {
+    const hour = Math.floor(i / 2);
+    const minute = i % 2 === 0 ? "00" : "30";
+    const displayHour = hour % 12 || 12;
+    const suffix = hour < 12 ? "AM" : "PM";
+    return `${displayHour.toString().padStart(2, "0")}:${minute} ${suffix}`;
+  });
+
+  const fetchBookedSlots = async (date: Date) => {
+    const start = new Date(date);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(date);
+    end.setHours(23, 59, 59, 999);
+
+    const { data, error } = await supabase
+      .from("calendar_slots")
+      .select("start_time, end_time")
+      .gte("start_time", start.toISOString())
+      .lte("start_time", end.toISOString())
+      .order("start_time", { ascending: true });
+
+    if (error) {
+      toast.error("Failed to fetch slots");
+      return;
+    }
+
+    const booked = data.map((slot) =>
+      format(new Date(slot.start_time), "hh:mm a")
+    );
+
+    setBookedTimes(booked);
+    setScheduledEvents(data); // Save full event info
+  };
+
+  useEffect(() => {
+    if (selectedDate) {
+      fetchBookedSlots(selectedDate);
+      setSelectedTime(null); // Reset time selection
+    }
+  }, [selectedDate]);
+
+  const fetchUser = async () => {
+    const { data } = await supabase.auth.getUser();
+    setUser(data?.user?.id as string);
+  };
+  useEffect(() => {
+    fetchUser();
+  }, []);
+
+  const handleCreateSlot = async () => {
+    if (!selectedDate || !selectedTime) return;
+
+    const [time, period] = selectedTime.split(" ");
+    const [hourStr, minuteStr] = time.split(":");
+    let hour = parseInt(hourStr);
+    if (period === "PM" && hour !== 12) hour += 12;
+    if (period === "AM" && hour === 12) hour = 0;
+
+    const start = new Date(selectedDate);
+    start.setHours(hour, parseInt(minuteStr), 0, 0);
+    const end = new Date(start.getTime() + 30 * 60000); // 30 minutes
+
+    setCreating(true);
+    const { error } = await supabase.from("calendar_slots").insert({
+      start_time: start.toISOString(),
+      end_time: end.toISOString(),
+      admin_id: user,
+    });
+
+    if (error) {
+      toast.error("Failed to create slot");
+    } else {
+      toast.success(`Slot added: ${selectedTime}`);
+      setSelectedTime(null);
+
+      fetchBookedSlots(selectedDate); // Refresh after add
+    }
+
+    setCreating(false);
+  };
+
+  const isFutureTime = (time: string): boolean => {
+    if (!selectedDate) return false;
+
+    if (!isToday(selectedDate)) return true;
+
+    const now = new Date();
+    const parsedTime = parse(time, "hh:mm a", new Date());
+
+    const candidate = new Date(selectedDate);
+    candidate.setHours(parsedTime.getHours(), parsedTime.getMinutes(), 0, 0);
+
+    return isAfter(candidate, now);
+  };
+
+  return (
+    <div className="lg:p-6 bg-gray-50 flex flex-col items-center">
+      <h1 className="text-3xl font-bold text-purple-800 mb-6">
+        Manage Calendar Slots
+      </h1>
+
+      <div className="bg-white rounded-2xl shadow-lg p-6 w-full  mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:max-h-[60rem]  lg:overflow-hidden">
+        <div className="flex flex-col lg:max-h-[50rem]">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">
+            Select a Date
+          </h2>
+          <div className="flex-grow border rounded-lg p-3 bg-gray-50">
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              onSelect={setSelectedDate}
+              disabled={{ before: new Date() }}
+              className="w-full"
+            />
+          </div>
+        </div>
+
+        {selectedDate && (
+          <div className="flex flex-col max-h-[30rem] lg:max-h-[50rem]">
+            <h2 className="text-xl font-semibold text-gray-800 mb-4">
+              Available Times for {format(selectedDate, "PPP")}
+            </h2>
+
+            <div className="flex-grow overflow-y-auto border rounded-lg p-4 bg-gray-50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+              {timeSlots.map((time) => {
+                const isBooked = bookedTimes.includes(time);
+                const isSelected = selectedTime === time;
+                const isInFuture = isFutureTime(time);
+
+                if (!isInFuture && isToday(selectedDate)) return null;
+
+                return (
+                  <div
+                    key={time}
+                    className={`w-full rounded-lg px-4 py-3 text-sm md:text-base font-medium border transition-all
+              ${
+                isBooked
+                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                  : isSelected
+                    ? "bg-purple-600 text-white shadow-md"
+                    : "bg-white hover:bg-purple-50 cursor-pointer"
+              }`}
+                    onClick={() => !isBooked && setSelectedTime(time)}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>{time}</span>
+                      {isBooked && (
+                        <span className="text-xs text-red-500 font-semibold">
+                          Booked
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <button
+              onClick={() => setShowConfirmModal(true)}
+              disabled={!selectedTime || creating}
+              className="mt-6 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-3 rounded-lg transition"
+            >
+              {creating ? "Creating..." : "Create Slot"}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {selectedDate && scheduledEvents.length > 0 && (
+        <div className="mt-10 w-full px-4">
+          <div className="bg-white p-6 rounded-2xl shadow-lg border">
+            <h3 className="text-2xl font-bold mb-6 text-purple-800 border-b pb-2">
+              Scheduled Events for {format(selectedDate, "PPP")}
+            </h3>
+
+            <div className="flex flex-wrap  gap-7 ">
+              {scheduledEvents.map((event, index) => (
+                <div
+                  key={index}
+                  className=" max-w-xl w-full lg:w-[30%] border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-200"
+                >
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <div className="text-lg font-medium text-gray-800">
+                      {format(new Date(event.start_time!), "hh:mm a")} –{" "}
+                      {format(new Date(event.end_time!), "hh:mm a")}
+                    </div>
+                    <div className="text-sm text-gray-500 mt-2 md:mt-0">
+                      {format(new Date(event.start_time!), "p")}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Confirm Slot Creation</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to create a slot on{" "}
+              <span className="font-medium text-black">
+                {selectedDate instanceof Date && !isNaN(selectedDate.getTime())
+                  ? format(selectedDate, "PPP")
+                  : "Invalid date"}{" "}
+                at {selectedTime || "Invalid time"}
+              </span>
+              ?
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex justify-end gap-2 mt-4">
+            <Button
+              variant="outline"
+              onClick={() => setShowConfirmModal(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={async () => {
+                setShowConfirmModal(false);
+                await handleCreateSlot();
+              }}
+              className="bg-purple-700 hover:bg-purple-800 text-white"
+            >
+              Confirm
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

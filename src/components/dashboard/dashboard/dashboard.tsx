@@ -1,27 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Loader } from "lucide-react";
+import { createClient } from "@/utils/supabase/client";
 
 import WelcomeCard from "./WelcomeCard";
-import StatsGrid, { ActiveUser } from "./StatsGrid";
+import StatsGrid from "./StatsGrid";
 import QuickActions from "./QuickActions";
 import Notifications from "./Notifications";
-import { createClient } from "@/utils/supabase/client";
-import { Loader } from "lucide-react";
+import UpcomingAppointments from "./upcoming-appointment";
+import ServiceShortcuts from "./service-shortcut";
+import HistoryReports from "./history-reports";
+import WellnessResources from "./wellness";
+import SupportHelp from "./support";
+import { User } from "@supabase/supabase-js";
 
 export default function Dashboard() {
-  const [user, setUser] = useState<ActiveUser | null>(null);
   const supabase = createClient();
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchUser = async () => {
       setLoading(true);
       const { data } = await supabase.auth.getUser();
-      setUser(data?.user as ActiveUser);
+      setUser(data?.user ?? null);
       setLoading(false);
     };
-
     fetchUser();
   }, []);
 
@@ -33,11 +38,26 @@ export default function Dashboard() {
     );
 
   return (
-    <div className="space-y-6">
-      <WelcomeCard user={user!} />
-      <StatsGrid user={user!} />
-      <QuickActions />
-      <Notifications />
+    <div className="space-y-6 pb-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-6">
+          <WelcomeCard />
+          <UpcomingAppointments userId={user?.id} />
+          <ServiceShortcuts />
+          <WellnessResources />
+        </div>
+
+        {/* <aside className="space-y-6">
+          <StatsGrid user={user} />
+          <QuickActions />
+          <Notifications userId={user?.id} />
+          <SupportHelp />
+        </aside> */}
+      </div>
+
+      <div className="w-1/2 overflow-hidden">
+        <HistoryReports userId={user?.id} />
+      </div>
     </div>
   );
 }

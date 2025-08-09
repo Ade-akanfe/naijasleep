@@ -7,17 +7,27 @@ import {
   IoCalendarOutline,
   IoSettingsOutline,
   IoPersonOutline,
+  IoCalendar,
 } from "react-icons/io5";
 import { MdOutlineLogout } from "react-icons/md";
 import { FiChevronRight, FiChevronLeft } from "react-icons/fi";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 import clsx from "clsx";
+import { getURL } from "next/dist/shared/lib/utils";
+import { useEffect, useState } from "react";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: IoHomeOutline },
   { name: "Bookings", href: "/bookings", icon: IoCalendarOutline },
   { name: "Account", href: "/account", icon: IoPersonOutline },
+  { name: "Settings", href: "/settings", icon: IoSettingsOutline },
+];
+
+const navItemsAdmin = [
+  { name: "Dashboard", href: "/admin/dashboard", icon: IoHomeOutline },
+  { name: "Add Slot", href: "/admin/add-slot", icon: IoCalendarOutline },
+  { name: "Calendar", href: "/admin/calendar", icon: IoCalendar },
   { name: "Settings", href: "/settings", icon: IoSettingsOutline },
 ];
 
@@ -30,11 +40,17 @@ export default function Sidebar({
 }) {
   const pathname = usePathname();
   const supabase = createClient();
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
 
   const logoutHandler = async () => {
     await supabase.auth.signOut();
     window.location.href = "/auth";
   };
+
+  useEffect(() => {
+    const url = getURL();
+    setIsAdmin(url.includes("admin"));
+  }, []);
 
   return (
     <>
@@ -78,27 +94,29 @@ export default function Sidebar({
 
         {/* Navigation Items */}
         <nav className="flex flex-row md:flex-col md:mt-4 md:space-y-1 px-2 w-full justify-around md:justify-start md:h-full">
-          {navItems.map(({ name, href, icon: Icon }) => {
-            const isActive = pathname.startsWith(href);
-            return (
-              <Link
-                key={name}
-                href={href}
-                className={clsx(
-                  "flex items-center justify-center md:justify-start gap-2 px-2 py-2 md:px-4 md:py-3 rounded-md transition-colors w-full",
-                  isActive
-                    ? "bg-purple-100 text-purple-700 font-semibold"
-                    : "text-gray-700 hover:bg-purple-50",
-                  collapsed && "justify-center"
-                )}
-              >
-                <Icon size={20} />
-                {!collapsed && (
-                  <span className="hidden md:inline">{name}</span>
-                )}
-              </Link>
-            );
-          })}
+          {(!isAdmin ? navItems : navItemsAdmin).map(
+            ({ name, href, icon: Icon }) => {
+              const isActive = pathname.startsWith(href);
+              return (
+                <Link
+                  key={name}
+                  href={href}
+                  className={clsx(
+                    "flex items-center justify-center md:justify-start gap-2 px-2 py-2 md:px-4 md:py-3 rounded-md transition-colors w-full",
+                    isActive
+                      ? "bg-purple-100 text-purple-700 font-semibold"
+                      : "text-gray-700 hover:bg-purple-50",
+                    collapsed && "justify-center"
+                  )}
+                >
+                  <Icon size={20} />
+                  {!collapsed && (
+                    <span className="hidden md:inline">{name}</span>
+                  )}
+                </Link>
+              );
+            }
+          )}
         </nav>
 
         {/* Logout Button */}

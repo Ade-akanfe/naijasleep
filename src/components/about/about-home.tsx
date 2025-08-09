@@ -90,7 +90,7 @@ const AboutPageComponent = () => {
               </p>
               <p>
                 Bridging the gap between clinical care and active wellness, she
-                founded an online women’s fitness community where she leads live
+                founded an online women&apos;s fitness community where she leads live
                 group sessions twice a week. These sessions combine
                 evidence-based exercise programs with health education in a
                 supportive and inclusive environment.
@@ -100,7 +100,7 @@ const AboutPageComponent = () => {
                 approachable demeanor and holistic mindset. She integrates
                 fitness, nutrition, and chronic disease prevention into
                 individualized care strategies, always aligned with her
-                patients' goals and challenges.
+                patients&apos; goals and challenges.
               </p>
               <p>
                 Whether in-person or virtually, she remains dedicated to
