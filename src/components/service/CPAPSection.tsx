@@ -6,6 +6,7 @@ import { BulletList } from "./bullet";
 
 const CPAPSection = () => {
   return (
+    // <>Ademola</>
     <section className="bg-[#fafafa] py-20 px-6">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         {/* Image */}
@@ -13,6 +14,8 @@ const CPAPSection = () => {
           <Image
             src="https://switexas.com/wp-content/uploads/2023/09/cpap.png"
             alt="CPAP Therapy"
+            height={3000}
+            width={3000}
             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
           />
         </div>

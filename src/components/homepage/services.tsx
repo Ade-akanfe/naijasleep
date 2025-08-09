@@ -1,8 +1,16 @@
 "use client";
 
+import { useRouter } from "next/navigation"; // Next.js 13 app directory
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+
+interface Service {
+  title?: string;
+  description?: string;
+  image?: string;
+  link?: string;
+}
 
 const services = [
   {
@@ -95,62 +103,13 @@ const services = [
   },
 ];
 
-// export default function ServicesComponent() {
-//   return (
-//     <section className="bg-gray-50 py-16">
-//       <div className="max-w-7xl mx-auto px-6 sm:px-10">
-//         <motion.h2
-//           initial={{ opacity: 0, y: 40 }}
-//           whileInView={{ opacity: 1, y: 0 }}
-//           transition={{ duration: 0.7 }}
-//           viewport={{ once: true }}
-//           className="text-4xl font-bold text-purple-700 text-center mb-6"
-//         >
-//           SERVICES
-//         </motion.h2>
-//         <p className="text-center max-w-2xl mx-auto text-gray-600 mb-12">
-//           We specialize in comprehensive sleep care and holistic wellness
-//           solutions to help you achieve optimal physical and mental well-being.
-//         </p>
-
-//         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-//           {services.map((service, index) => (
-//             <motion.div
-//               key={index}
-//               initial={{ opacity: 0, y: 40 }}
-//               whileInView={{ opacity: 1, y: 0 }}
-//               transition={{ duration: 0.6, delay: index * 0.05 }}
-//               viewport={{ once: true }}
-//               className="bg-white shadow-lg rounded-xl overflow-hidden"
-//             >
-//               <Image
-//                 src={service.image}
-//                 alt={service.title}
-//                 width={500}
-//                 height={300}
-//                 className="w-full h-auto object-top object-cover"
-//               />
-//               <div className="p-6">
-//                 <h3 className="text-xl font-semibold text-purple-700 mb-2">
-//                   {index + 1 < 10 ? `0${index + 1}.` : index + 1}.{" "}
-//                   {service.title}
-//                 </h3>
-//                 <p className="text-gray-600 mb-4 text-sm leading-relaxed">
-//                   {service.description}
-//                 </p>
-//                 <button className="flex items-center gap-2 text-sm text-purple-700 hover:text-purple-900 font-medium">
-//                   {service.link} <ArrowRight className="w-4 h-4" />
-//                 </button>
-//               </div>
-//             </motion.div>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
 export default function ServicesComponent() {
+  const router = useRouter();
+
+  const handleClick = (service: Service) => {
+    router.push(`/services?title=` + service.title);
+  };
+
   return (
     <section className="bg-gray-50 py-16">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
@@ -178,7 +137,17 @@ export default function ServicesComponent() {
               transition={{ duration: 0.6, delay: index * 0.05 }}
               viewport={{ once: false, amount: 0.2 }}
               whileHover={{ scale: 1.03 }}
-              className="bg-white shadow-lg rounded-xl overflow-hidden transition-transform duration-300 hover:shadow-2xl"
+              className="bg-white shadow-lg rounded-xl overflow-hidden transition-transform duration-300 hover:shadow-2xl cursor-pointer"
+              onClick={() => handleClick(service)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleClick(service);
+                }
+              }}
+              aria-label={`View details for ${service.title}`}
             >
               <Image
                 src={service.image}

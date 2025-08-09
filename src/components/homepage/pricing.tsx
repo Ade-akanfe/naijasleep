@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { useInView, motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import PricingCard from "./pricing-card";
 
 type PricingPlan = {
   title: string;
@@ -49,85 +48,6 @@ const pricingPlans: PricingPlan[] = [
   },
 ];
 
-function PricingCard({
-  plan,
-  isOpen,
-  onToggle,
-  index,
-}: {
-  plan: PricingPlan;
-  isOpen: boolean;
-  onToggle: () => void;
-  index: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: false });
-
-  // Optional: close card if it leaves view
-  React.useEffect(() => {
-    if (isOpen && !inView) {
-      onToggle(); // close if out of view
-    }
-  }, [inView, isOpen, onToggle]);
-
-  return (
-    <div
-      ref={ref}
-      tabIndex={0}
-      role="region"
-      aria-labelledby={`plan-title-${index}`}
-      aria-expanded={isOpen}
-      className="bg-white rounded-xl shadow-md w-[30%] p-6 flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-purple-600"
-    >
-      <h3
-        id={`plan-title-${index}`}
-        className="text-xl font-semibold text-purple-700 mb-2"
-      >
-        {plan.title}
-      </h3>
-      <p className="text-sm text-gray-600 mb-2 leading-snug">{plan.description}</p>
-      <div className="text-2xl font-bold text-gray-900 mb-1">{plan.price}</div>
-      <p className="text-xs text-gray-500 mb-4">one-time fee</p>
-      <button
-        className="text-purple-600 flex items-center gap-1 text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-purple-600"
-        aria-controls={`plan-details-${index}`}
-        aria-expanded={isOpen}
-        onClick={onToggle}
-      >
-        {isOpen ? "Hide Details" : "View More"}
-        {isOpen ? (
-          <ChevronUp className="w-4 h-4" aria-hidden="true" />
-        ) : (
-          <ChevronDown className="w-4 h-4" aria-hidden="true" />
-        )}
-      </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.ul
-            id={`plan-details-${index}`}
-            className="text-sm text-gray-700 list-disc list-inside space-y-1"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            role="region"
-            aria-live="polite"
-          >
-            {plan.details.map((point, idx) => (
-              <li key={idx} dangerouslySetInnerHTML={{ __html: point }} />
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-      <button
-        className="mt-4 w-full bg-purple-700 text-white text-sm py-2 px-4 rounded-md hover:bg-purple-800 transition focus:outline-none focus:ring-2 focus:ring-purple-600"
-        aria-label={`Book ${plan.title}`}
-      >
-        {plan.button} <ArrowRight className="inline w-4 h-4 ml-1" aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
 
 export default function PricingCards() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -135,9 +55,10 @@ export default function PricingCards() {
   return (
     <section
       aria-label="Pricing Plans"
-      className="bg-purple-50 py-16 px-4 overflow-x-auto flex justify-center items-center"
+      className="bg-purple-50 py-16 px-4 overflow-x-auto flex justify-center items-center flex-col"
     >
-      <div className="flex flex-nowrap gap-6 w-[70%]">
+      <h2 className="w-[70%] text-3xl mb-5 font-bold text-purple-600 text-center">Pricing Plans</h2>
+      <div className="flex flex-col lg:flex-row lg:flex-nowrap gap-6 w-full lg:w-[70%] justify-center ">
         {pricingPlans.map((plan, index) => (
           <PricingCard
             key={index}
