@@ -95,7 +95,7 @@ export async function POST(req: Request) {
         .single(),
       supabase
         .from("profiles")
-        .select("email, full_name")
+        .select("email, full_name, phone")
         .eq("id", booked_by)
         .single(),
     ]);
@@ -135,6 +135,7 @@ export async function POST(req: Request) {
         dashboardUrl: "https://switexas.com/admin/dashboard",
         clientMessage: message || "",
         googleCalendarUrl,
+        phone: clientRes.data.phone,
       })
     );
 
