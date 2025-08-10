@@ -21,14 +21,14 @@ const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: IoHomeOutline },
   { name: "Bookings", href: "/bookings", icon: IoCalendarOutline },
   { name: "Account", href: "/account", icon: IoPersonOutline },
-  { name: "Settings", href: "/settings", icon: IoSettingsOutline },
+  { name: "Settings", href: "/dashboard", icon: IoSettingsOutline },
 ];
 
 const navItemsAdmin = [
   { name: "Dashboard", href: "/admin/dashboard", icon: IoHomeOutline },
   { name: "Add Slot", href: "/admin/add-slot", icon: IoCalendarOutline },
   { name: "Calendar", href: "/admin/calendar", icon: IoCalendar },
-  { name: "Settings", href: "/settings", icon: IoSettingsOutline },
+  { name: "Settings", href: "/admin/dashboard", icon: IoSettingsOutline },
 ];
 
 export default function Sidebar({

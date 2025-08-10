@@ -27,5 +27,5 @@ export async function createAccount(formData: FormData) {
 
   // You can now use emailHtml to send the email using Resend or any other service
 
-  redirect("/auth?message=Account created successfully. Please sign in.");
+  redirect("/auth?message=Account created successfully. Kindly check your mail");
 }

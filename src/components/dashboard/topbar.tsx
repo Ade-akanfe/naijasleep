@@ -5,6 +5,7 @@ import { useState } from "react";
 import { User } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
+import Link from "next/link";
 
 export default function Topbar({
   setSidebarOpen: _,
@@ -72,12 +73,13 @@ export default function Topbar({
 
         {openProfile && (
           <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-50 border">
-            <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-gray-700">
+            <Link
+              href={"/account"}
+              className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-gray-700"
+            >
               Account
-            </button>
-            <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-gray-700">
-              Settings
-            </button>
+            </Link>
+
             <button
               onClick={logoutHandler}
               className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-red-600"
