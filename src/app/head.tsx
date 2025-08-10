@@ -13,6 +13,7 @@ export default function Head() {
           `,
         }}
       />
+      <meta name="google-site-verification" content="PE3LbY1S9XMLKwx3CiRL72_dyfwjbZ0VbBHQsNTr88A" />
     </>
   );
 }

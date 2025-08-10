@@ -54,7 +54,10 @@ const Footer = () => {
 
           {/* Social Links */}
           <div className="flex gap-4 mt-4 text-xl">
-            <Link href="#" aria-label="Facebook">
+            <Link
+              href="https://www.facebook.com/switexas/"
+              aria-label="Facebook"
+            >
               <FaFacebookF className="hover:text-purple-500 transition" />
             </Link>
             <Link
@@ -74,7 +77,7 @@ const Footer = () => {
               <FaInstagram className="hover:text-purple-500 transition" />
             </Link>
             <Link
-              href="https://www.facebook.com/switexas/"
+              href="#"
               target="_blank"
               aria-label="TikTok"
               rel="noopener noreferrer"
