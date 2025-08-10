@@ -5,16 +5,17 @@ import { useEffect, useState } from "react";
 
 import { Loader } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
+import { User } from "@supabase/supabase-js";
 
 export interface ActiveUser {
-  last_sign_in_at?: Date;
+  last_sign_in_at?: Date|string;
   id?: string;
   user_metadata?: {
     full_name?: string;
   };
 }
 
-export default function StatsGrid({ user }: { user: ActiveUser }) {
+export default function StatsGrid({ user }: { user: User }) {
   const [isPremium, setIsPremium] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const supabase = createClient();
@@ -42,7 +43,7 @@ export default function StatsGrid({ user }: { user: ActiveUser }) {
     );
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+    <div className="flex flex-col  gap-4">
       <Card>
         <CardHeader>
           <CardTitle>Subscription</CardTitle>
@@ -70,7 +71,7 @@ export default function StatsGrid({ user }: { user: ActiveUser }) {
           <CardTitle>User ID</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm break-all">{user.id}</p>
+          <p className="text-sm break-all">SWITexas-{user.id.split("-")[0]}</p>
         </CardContent>
       </Card>
     </div>

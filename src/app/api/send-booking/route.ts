@@ -63,7 +63,7 @@ function generateICSFile(
 }
 export async function POST(req: Request) {
   try {
-    const { id } = await req.json();
+    const { id, message } = await req.json();
 
     if (!id)
       return NextResponse.json(
@@ -133,6 +133,7 @@ export async function POST(req: Request) {
         appointmentDate: date,
         appointmentTime: time,
         dashboardUrl: "https://switexas.com/admin/dashboard",
+        clientMessage: message || "",
         googleCalendarUrl,
       })
     );

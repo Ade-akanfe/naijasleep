@@ -16,7 +16,8 @@ interface AdminBookingEmailProps {
   appointmentDate: string;
   appointmentTime: string;
   dashboardUrl: string;
-  googleCalendarUrl:string;
+  googleCalendarUrl: string;
+  clientMessage?: string;
 }
 
 export default function AdminBookingEmail({
@@ -25,7 +26,8 @@ export default function AdminBookingEmail({
   appointmentDate,
   appointmentTime,
   dashboardUrl,
-  googleCalendarUrl
+  googleCalendarUrl,
+  clientMessage,
 }: AdminBookingEmailProps) {
   return (
     <Html>
@@ -62,6 +64,11 @@ export default function AdminBookingEmail({
             <strong>Date:</strong> {appointmentDate}
             <br />
             <strong>Time:</strong> {appointmentTime}
+          </Text>
+
+          <Text>
+            <strong>Client Message:</strong>
+            <strong>{clientMessage}</strong>
           </Text>
 
           <Text>

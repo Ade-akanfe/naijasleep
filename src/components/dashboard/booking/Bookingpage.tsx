@@ -187,7 +187,6 @@
 //   );
 // }
 
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -212,8 +211,14 @@ export default function BookingPageComponent() {
   const [user, setUser] = useState<string | null>(null);
   const [isBooking, setIsBooking] = useState(false);
   const [loadingTimes, setLoadingTimes] = useState(false);
-  const [availableTimeSlots, setAvailableTimeSlots] = useState<BookingTimeSlot[]>([]);
-  const [selectedSlot, setSelectedSlot] = useState<BookingTimeSlot | null>(null);
+  const [availableTimeSlots, setAvailableTimeSlots] = useState<
+    BookingTimeSlot[]
+  >([]);
+  const [selectedSlot, setSelectedSlot] = useState<BookingTimeSlot | null>(
+    null
+  );
+
+  const [clientMessage, setClientMessage] = useState<string>(""); // NEW
 
   const supabase = createClient();
 
@@ -247,7 +252,10 @@ export default function BookingPageComponent() {
   const handleBooking = async () => {
     if (!selectedDate || !selectedTime || !selectedSlot || !user) return;
 
-    if (!selectedReason || (selectedReason === "custom" && !customReason.trim())) {
+    if (
+      !selectedReason ||
+      (selectedReason === "custom" && !customReason.trim())
+    ) {
       toast.error("Please select a booking reason");
       return;
     }
@@ -267,11 +275,17 @@ export default function BookingPageComponent() {
 
     setIsBooking(true);
 
-    const reasonToSave = selectedReason === "custom" ? customReason.trim() : selectedReason;
+    const reasonToSave =
+      selectedReason === "custom" ? customReason.trim() : selectedReason;
 
     const { error } = await supabase
       .from("calendar_slots")
-      .update({ booked_by: user, status: "confirmed", type: reasonToSave }) // NEW: store reason
+      .update({
+        booked_by: user,
+        status: "confirmed",
+        type: reasonToSave,
+        client_message: clientMessage.trim(), // NEW
+      })
       .eq("id", selectedSlot?.id)
       .single();
 
@@ -289,7 +303,7 @@ export default function BookingPageComponent() {
     // Send mail
     const response = await fetch("/api/send-booking", {
       method: "POST",
-      body: JSON.stringify({ id: selectedSlot?.id }),
+      body: JSON.stringify({ id: selectedSlot?.id, message: clientMessage }),
     });
 
     if (!response.ok) {
@@ -383,6 +397,21 @@ export default function BookingPageComponent() {
                 placeholder="Enter your reason"
                 className="w-full mt-3 p-2 border rounded-lg"
               />
+            )}
+            {/* Always show message input after selecting reason */}
+            {selectedReason && (
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Enter a message to send to Dr
+                </label>
+                <textarea
+                  value={clientMessage}
+                  onChange={(e) => setClientMessage(e.target.value)}
+                  placeholder="Type your message..."
+                  rows={3}
+                  className="w-full p-2 border rounded-lg resize-none"
+                />
+              </div>
             )}
           </>
         )}

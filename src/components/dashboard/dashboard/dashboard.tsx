@@ -47,15 +47,15 @@ export default function Dashboard() {
           <WellnessResources />
         </div>
 
-        {/* <aside className="space-y-6">
-          <StatsGrid user={user} />
+        <aside className="space-y-6">
+          <StatsGrid user={user as User} />
           <QuickActions />
           <Notifications userId={user?.id} />
-          <SupportHelp />
-        </aside> */}
+          {/* <SupportHelp /> */}
+        </aside>
       </div>
 
-      <div className="w-1/2 overflow-hidden">
+      <div className="w-full  overflow-hidden">
         <HistoryReports userId={user?.id} />
       </div>
     </div>

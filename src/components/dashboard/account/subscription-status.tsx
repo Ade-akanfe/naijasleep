@@ -33,12 +33,9 @@ export default function SubscriptionStatus({ user }: { user: ActiveUser }) {
     fetchSubscription();
   }, [user]);
 
-  const handleSubscribe = async () => {
-    toast.message("Redirecting to payment page...");
-    router.push("/account/subscribe");
-    // Replace with your actual Stripe or payment gateway logic
-    // Example:
-    // window.location.href = "/subscribe";
+  const handleAddCard = async () => {
+    toast.message("Redirecting to add card...");
+    router.push("/account/add-card");
   };
 
   if (loading) return <p>Checking subscription status...</p>;
@@ -56,19 +53,19 @@ export default function SubscriptionStatus({ user }: { user: ActiveUser }) {
 
       {!isPremium && (
         <button
-          onClick={handleSubscribe}
+          onClick={handleAddCard}
           className="bg-purple-600 text-white px-4 py-2 rounded-xl font-semibold cursor-pointer hover:bg-purple-700 transition-colors"
         >
-          Upgrade to Premium
+          Add Credit Card & Upgrade
         </button>
       )}
 
       {isPremium && (
         <button
-          onClick={() => alert("Manage subscription (not implemented)")}
+          onClick={() => router.push("/account/add-card")}
           className="bg-gray-200 text-gray-800 px-4 py-2 rounded font-semibold"
         >
-          Manage Subscription
+          Manage Credit Cards
         </button>
       )}
     </div>

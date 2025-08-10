@@ -132,7 +132,7 @@ export default function ClientDashboardHome() {
         <Card>
           <CardContent className="p-6 flex flex-col items-center">
             <p className="font-medium mb-2">Book a Session</p>
-            <Button onClick={() => router.push("/booking")}>Book Now</Button>
+            <Button onClick={() => router.push("/bookings")}>Book Now</Button>
           </CardContent>
         </Card>
         <Card>

@@ -4,10 +4,19 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const resources = [
-  { title: "Sleep hygiene tips", href: "/resources/sleep-hygiene" },
-  { title: "Nutrition for better sleep", href: "/resources/nutrition" },
-  { title: "Beginner exercise plan", href: "/resources/exercise" },
-  { title: "Stress management", href: "/resources/stress" },
+  {
+    title: "Sleep hygiene tips",
+    href: "/document/SWITEXAS-Sleep-Hygiene-Leaflet.pdf",
+  },
+  {
+    title: "Patient Instruction – Sleep Study",
+    href: "/document/patient-instruction-sleep-study.pdf",
+  },
+  {
+    title: "Patient Sleep Study Checklist",
+    href: "/document/patient-sleep-study-checklist.pdf",
+  },
+  { title: "Sleep Hygiene", href: "/document/sleep-hygiene.pdf" },
 ];
 
 export default function WellnessResources() {
@@ -20,7 +29,11 @@ export default function WellnessResources() {
         <ul className="space-y-2">
           {resources.map((r) => (
             <li key={r.href}>
-              <Link href={r.href} className="text-sm font-medium hover:underline">
+              <Link
+                href={r.href}
+                className="text-sm font-medium hover:underline"
+                target="_blank"
+              >
                 {r.title}
               </Link>
             </li>

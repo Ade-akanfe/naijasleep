@@ -19,7 +19,6 @@ export default function ServiceShortcuts() {
         <Card
           key={s.name}
           className="cursor-pointer hover:shadow-md transition"
-          onClick={() => router.push(s.path)}
         >
           <CardContent className="p-4 text-center">
             <p className="font-semibold">{s.name}</p>
