@@ -2,15 +2,16 @@
 import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
 
-export async function middleware(
-  request: NextRequest,
-  _event: NextFetchEvent
-): Promise<NextResponse> {
-  return await updateSession(request, _event);
-}
-
+// Run auth checks only for these routes
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|callback|.*\\.(?:svg|png|jpg|jpeg|gif|webp|pdf)$|^/$).*)",
+    "/bookings/:path*",
+    "/dashboard/:path*",
+    "/account/:path*",
+    "/admin/:path*",
   ],
 };
+
+export async function middleware(request: NextRequest, _event: NextFetchEvent) {
+  return await updateSession(request, _event);
+}

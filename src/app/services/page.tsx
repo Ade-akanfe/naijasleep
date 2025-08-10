@@ -1,6 +1,6 @@
 import ServiceSection from "@/components/service/service";
 import ServiceLandingPage from "@/components/service/service-home";
-import { metadata as MetadataVal } from "./meatadata";
+import { metadata as MetadataVal } from "./metadata";
 
 export const metadata = MetadataVal;
 const ServicePage = () => {

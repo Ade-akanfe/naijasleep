@@ -17,7 +17,7 @@ export async function updateSession(
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options: _ }) => {
+          cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
 
@@ -35,40 +35,17 @@ export async function updateSession(
     data: { user },
   } = await supabase.auth.getUser();
 
-  let pathname = request.nextUrl.pathname;
-
-  // Normalize path
-  if (pathname.length > 1 && pathname.endsWith("/")) {
-    pathname = pathname.slice(0, -1);
+  // ✅ Skip for crawlers
+  const crawlerUserAgents =
+    /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|sogou|exabot|facebot|ia_archiver/i;
+  const userAgent = request.headers.get("user-agent") || "";
+  if (crawlerUserAgents.test(userAgent)) {
+    return NextResponse.next();
   }
 
-  const publicRoutes = [
-    "/",
-    "/auth",
-    "/auth/reset-password",
-    "/auth/create-account",
-    "/contact",
-    "/blog",
-    "/resources",
-    "/recover",
-    "/about",
-    "/services",
-    "/api/cron/expire",
-    "/auth/admin/login",
-    "/api/send-code",
-    "/api/verify-code",
-    "/api/cron/clear"
-  ];
-
-  if (!user && !publicRoutes.includes(pathname)) {
+  if (!user) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth";
-    return NextResponse.redirect(url);
-  }
-
-  if (user && ["/auth"].includes(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/bookings";
     return NextResponse.redirect(url);
   }
 

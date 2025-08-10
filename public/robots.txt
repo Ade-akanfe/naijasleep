@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://switexas.com
+
+# Sitemaps
+Sitemap: https://switexas.com/sitemap.xml
