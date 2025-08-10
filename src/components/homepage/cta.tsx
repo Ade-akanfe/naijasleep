@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -36,12 +36,14 @@ const CTASection = () => {
         {/* Right: Image */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
-          animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+          animate={
+            inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }
+          }
           transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
           className="w-full lg:w-1/2"
         >
           <Image
-            src="https://switexas.com/wp-content/uploads/2023/09/pexels-photo-6589009.jpeg"
+            src="/wp-content/uploads/2023/09/pexels-photo-6589009.jpeg"
             alt="Virtual Appointment"
             width={800}
             height={600}

@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    return [
+      {
+        source: "/wp-content/uploads/:path*",
+        destination: "https://switexas.wordpress.com/wp-content/uploads/:path*",
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
@@ -16,6 +24,11 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.pexels.com",
         pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "switexas.wordpress.com",
+        pathname: "/wp-content/uploads/**",
       },
     ],
   },
