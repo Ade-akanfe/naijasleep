@@ -17,6 +17,7 @@ export async function createAccount(formData: FormData) {
       data: {
         full_name: name, // include name in user metadata
       },
+      emailRedirectTo:"https://www.switexas.com/auth"
     },
   });
 

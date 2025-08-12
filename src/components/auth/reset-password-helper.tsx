@@ -86,7 +86,7 @@ export default function ResetPasswordPageHelper() {
     setIsLoading(true);
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `/auth/reset-password`,
+      redirectTo: `https://www.switexas.com/auth/reset-password`,
     });
 
     setIsLoading(false);
