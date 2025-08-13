@@ -65,10 +65,10 @@ export default function ContactPage() {
             <li>
               <strong>Email:</strong>{" "}
               <a
-                href="mailto:info@sleepweight.com"
+                href="mailto:admin@switexas.com"
                 className="text-purple-700 hover:underline"
               >
-                info@sleepweight.com
+                admin@switexas.com
               </a>
             </li>
             <li className="flex gap-4 mt-6">
