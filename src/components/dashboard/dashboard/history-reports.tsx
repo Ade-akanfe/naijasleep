@@ -5,6 +5,7 @@ import { createClient } from "@/utils/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import PastAppointment from "@/types/past-appointment";
+import generatePDFReport from "@/utils/download";
 
 export default function HistoryReports({ userId }: { userId?: string }) {
   const supabase = createClient();
@@ -19,8 +20,8 @@ export default function HistoryReports({ userId }: { userId?: string }) {
         .from("calendar_slots")
         .select("*")
         .eq("booked_by", userId)
-        .lt("end_time", new Date().toISOString())
-        .order("start_time", { ascending: false })
+        .gt("end_time", new Date().toISOString()) // past events
+        .order("start_time", { ascending: true })
         .limit(50);
       setPast(data ?? []);
       setLoading(false);
@@ -28,11 +29,12 @@ export default function HistoryReports({ userId }: { userId?: string }) {
     fetch();
   }, [userId]);
 
-  const downloadReport = async (id: string) => {
-    // Example: open a report url saved on appointment.report_url
-    const appt = past.find((p) => p.id === id);
-    if (appt?.report_url) window.open(appt.report_url, "_blank");
-    else alert("No report available for this appointment.");
+  const downloadReport = async (p: PastAppointment) => {
+    try {
+      generatePDFReport(p);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -46,20 +48,57 @@ export default function HistoryReports({ userId }: { userId?: string }) {
         ) : past.length === 0 ? (
           <p className="text-muted-foreground">No past appointments found.</p>
         ) : (
-          <ul className="space-y-3">
+          <div className="space-y-4">
             {past.map((p) => (
-              <li key={p.id} className="flex justify-between items-center">
-                <div>
-                  <p className="font-medium">{p.service}</p>
-                  <p className="text-sm text-muted-foreground">{new Date(p.start_time).toLocaleString()}</p>
+              <div
+                key={p.id}
+                className="bg-gray-50 p-4 rounded-lg shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+              >
+                {/* Appointment Details */}
+                <div className="space-y-1 text-sm">
+                  <p className="font-semibold text-lg">{p.service || "—"}</p>
+                  <p>
+                    <strong>Start:</strong>{" "}
+                    {new Date(p.start_time).toLocaleString()}
+                  </p>
+                  <p>
+                    <strong>End:</strong>{" "}
+                    {new Date(p.end_time).toLocaleString()}
+                  </p>
+                  <p>
+                    <strong>Status:</strong> {p.status || "—"}
+                  </p>
+                  <p>
+                    <strong>Completed:</strong>{" "}
+                    {p.completed ? "✅ Yes" : "❌ No"}
+                  </p>
+                  <p>
+                    <strong>Type:</strong> {p.type || "—"}
+                  </p>
+                  <p>
+                    <strong>Amount Billed:</strong>{" "}
+                    {p.amount_billed
+                      ? `$${(p.amount_billed / 100).toFixed(2)}`
+                      : "—"}
+                  </p>
+                  {p.client_message && (
+                    <p className="italic text-gray-600">&quot;{p.client_message}&quot;</p>
+                  )}
                 </div>
-                <div className="flex gap-2">
-                  <Button variant="outline" onClick={() => downloadReport(p.id)}>Download Report</Button>
-                  <Button variant="ghost" onClick={() => window.location.assign(`/payments?appointment=${p.id}`)}>Payment</Button>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap gap-2 md:flex-col md:items-end">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadReport(p)}
+                  >
+                    Download Report
+                  </Button>
                 </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </CardContent>
     </Card>

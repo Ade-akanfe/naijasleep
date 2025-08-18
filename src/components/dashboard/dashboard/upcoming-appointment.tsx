@@ -6,14 +6,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import Bookings from "@/types/booking-type";
+import { IoCalendarOutline } from "react-icons/io5";
+import Link from "next/link";
 
 export default function UpcomingAppointments({ userId }: { userId?: string }) {
   const supabase = createClient();
   const [appointment, setAppointment] = useState<Bookings | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Fetch next confirmed appointment
   useEffect(() => {
     if (!userId) return;
+
     const fetchNext = async () => {
       setLoading(true);
       const now = new Date().toISOString();
@@ -22,93 +26,141 @@ export default function UpcomingAppointments({ userId }: { userId?: string }) {
         .select("*")
         .eq("booked_by", userId)
         .eq("status", "confirmed")
+        .eq("completed", false)
         .gte("start_time", now)
         .order("start_time", { ascending: true })
         .limit(1);
+
       if (error) console.error(error);
       setAppointment(data?.[0] ?? null);
       setLoading(false);
     };
+
     fetchNext();
   }, [userId]);
 
   const cancelAppointment = async (id: string) => {
-    // remove yourself from booking kinni
+    try {
+      // Update appointment status to cancelled
+      const { error } = await supabase
+        .from("calendar_slots")
+        .update({ status: "cancelled" })
+        .eq("id", id);
 
-    console.log(id);
+      if (error) throw error;
+
+      toast.success("Appointment cancelled successfully");
+      setAppointment(null); // Clear the current appointment
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to cancel appointment");
+    }
   };
 
+  // Loading state
   if (loading)
     return (
-      <Card>
+      <Card className="animate-pulse border-gray-200">
         <CardHeader>
           <CardTitle>Upcoming Appointment</CardTitle>
         </CardHeader>
         <CardContent>
-          <p>Loading…</p>
+          <p className="text-gray-400">Loading…</p>
         </CardContent>
       </Card>
     );
 
+  // No upcoming appointment
   if (!appointment)
     return (
-      <Card>
+      <Card className="bg-gray-50 border-gray-200">
         <CardHeader>
           <CardTitle>Upcoming Appointment</CardTitle>
         </CardHeader>
-        <CardContent>
-          <p>No upcoming appointments.</p>
-          <div className="mt-3">
-            <Button onClick={() => window.location.assign("/book")}>
-              Book an appointment
-            </Button>
-          </div>
+        <CardContent className="space-y-3">
+          <p className="text-gray-500">No upcoming appointments.</p>
+          <Button
+            size="sm"
+            className="bg-blue-600 hover:bg-blue-700 text-white"
+            onClick={() => window.location.assign("/book")}
+          >
+            Book an appointment
+          </Button>
         </CardContent>
       </Card>
     );
 
+  // Single upcoming appointment view
   return (
-    <Card>
+    <Card className="border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300">
       <CardHeader>
-        <CardTitle>Upcoming Appointment</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-lg text-gray-700 font-semibold">
+          <IoCalendarOutline className="w-5 h-5 text-blue-600" />
+          Upcoming Appointment
+        </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
-        {/* Service name */}
-        <p className="text-lg font-semibold text-gray-900">
-          {appointment.service}
-        </p>
+      <CardContent>
+        <div className="flex justify-between items-start">
+          {/* Left: Appointment details */}
+          <div className="space-y-2">
+            {/* Service Name */}
+            <p className="text-xl font-bold text-gray-900">
+              {appointment.service}
+            </p>
 
-        {/* Appointment date */}
-        <p className="text-sm text-gray-500">
-          {new Date(appointment.start_time!).toLocaleString(undefined, {
-            weekday: "short",
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
-        </p>
+            {/* Appointment Date & Time */}
+            <p className="text-sm text-gray-500">
+              {new Date(appointment.start_time!).toLocaleString(undefined, {
+                weekday: "short",
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+              {" - "}
+              {new Date(appointment.end_time!).toLocaleTimeString(undefined, {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </p>
 
-        {/* Action buttons */}
-        <div className="flex flex-wrap gap-2">
-          <Button
-            size="sm"
-            className="px-4"
-            onClick={() =>
-              window.location.assign(`/book/reschedule?id=${appointment.id}`)
-            }
-          >
-            Reschedule
-          </Button>
-          <Button
-            size="sm"
-            variant="destructive"
-            className="px-4 cursor-pointer"
-            onClick={() => cancelAppointment(appointment.id!)}
-          >
-            Cancel
-          </Button>
+            {/* Status */}
+            <p className="text-sm">
+              <span className="font-semibold">Status: </span>
+              {appointment.completed ? (
+                <span className="text-green-600">✅ Completed</span>
+              ) : (
+                <span className="text-orange-500">⏳ Pending</span>
+              )}
+            </p>
+
+            {/* Notes */}
+            {appointment.client_message && (
+              <p className="text-sm text-gray-700">
+                <span className="font-semibold">Notes: </span>
+                {appointment.client_message}
+              </p>
+            )}
+          </div>
+
+          {/* Right: Vertical action buttons */}
+          <div className="flex flex-col gap-2 ml-4">
+            <Link
+              href={`/bookings/reschedule?id=${appointment.id}`}
+              className="bg-purple-600 hover:bg-pruple-700 text-white px-4 font-semibold cursor-pointer rounded-sm py-2"
+            >
+              Reschedule
+            </Link>
+            <Button
+              size="sm"
+              variant="destructive"
+              className="px-4 cursor-pointer font-semibold py-2"
+              onClick={() => cancelAppointment(appointment.id!)}
+            >
+              Cancel
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>

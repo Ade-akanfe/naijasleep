@@ -34,6 +34,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { User as UserSupabase } from "@supabase/supabase-js";
 
 interface Booking {
   id: string;
@@ -66,6 +67,7 @@ export default function AdminCalendarPageComponent() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<UserSupabase | null>(null);
 
   const supabase = createClient();
 
@@ -74,12 +76,15 @@ export default function AdminCalendarPageComponent() {
     try {
       setIsLoading(true);
 
+      // fetch User
+
       // Fetch bookings
       const { data: bookingsData, error: bookingsError } = await supabase
         .from("calendar_slots")
         .select("*")
         .gte("start_time", startOfMonth(currentDate).toISOString())
         .lte("start_time", endOfMonth(currentDate).toISOString())
+        .eq("admin_id", user?.id)
         .order("start_time", { ascending: true });
 
       if (bookingsError) throw bookingsError;
@@ -90,6 +95,7 @@ export default function AdminCalendarPageComponent() {
         .select("*")
         .gte("start_time", startOfMonth(currentDate).toISOString())
         .lte("start_time", endOfMonth(currentDate).toISOString())
+        .eq("admin_id", user?.id)
         .order("start_time", { ascending: true });
 
       if (slotsError) throw slotsError;
@@ -104,9 +110,27 @@ export default function AdminCalendarPageComponent() {
     }
   };
 
+  // get user active user oo
+
   useEffect(() => {
-    fetchCalendarData();
-  }, [currentDate]);
+    const FetchUser = async () => {
+      const { data, error } = await supabase.auth.getUser();
+
+      if (error || !data?.user) {
+        toast.error("User not found");
+        return;
+      }
+
+      setUser(data.user as UserSupabase);
+    };
+    FetchUser();
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      fetchCalendarData();
+    }
+  }, [currentDate, user]);
 
   // Get days for calendar grid
   const getCalendarDays = () => {

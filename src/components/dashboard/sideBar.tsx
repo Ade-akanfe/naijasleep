@@ -8,6 +8,7 @@ import {
   IoSettingsOutline,
   IoPersonOutline,
   IoCalendar,
+  IoPeopleOutline,
 } from "react-icons/io5";
 import { MdOutlineLogout } from "react-icons/md";
 import { FiChevronRight, FiChevronLeft } from "react-icons/fi";
@@ -16,19 +17,20 @@ import Image from "next/image";
 import clsx from "clsx";
 import { getURL } from "next/dist/shared/lib/utils";
 import { useEffect, useState } from "react";
+import { User2 } from "lucide-react";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: IoHomeOutline },
   { name: "Bookings", href: "/bookings", icon: IoCalendarOutline },
+  { name: "Appointments", href: "/appointments", icon: IoPeopleOutline },
   { name: "Account", href: "/account", icon: IoPersonOutline },
-  { name: "Settings", href: "/dashboard", icon: IoSettingsOutline },
 ];
 
 const navItemsAdmin = [
   { name: "Dashboard", href: "/admin/dashboard", icon: IoHomeOutline },
   { name: "Add Slot", href: "/admin/add-slot", icon: IoCalendarOutline },
   { name: "Calendar", href: "/admin/calendar", icon: IoCalendar },
-  { name: "Settings", href: "/admin/dashboard", icon: IoSettingsOutline },
+  { name: "Users", href: "/admin/profile", icon: User2 },
 ];
 
 export default function Sidebar({

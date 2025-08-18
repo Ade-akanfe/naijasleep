@@ -1,16 +1,9 @@
-// import AddCreditCard from "@/components/dashboard/account/add-card";
-// import StripeProvider from "@/components/stripe-provider";
-
-// export default function AddCardPage() {
-//   return (
-//     <>
-//       <StripeProvider>
-//         <AddCreditCard />
-//       </StripeProvider>
-//     </>
-//   );
-// }
+import AddCardPageComponent from "@/components/dashboard/account/add-card/add-card";
 
 export default function AddCardPage() {
-  return <>This page is under development</>;
+  return (
+    <div className="w-full h-[50rem] min-h-[35rem] flex justify-center items-center"> 
+      <AddCardPageComponent />
+    </div>
+  );
 }

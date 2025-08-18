@@ -9,4 +9,6 @@ export default interface Bookings {
   service?: string;
   id?: string;
   booked_by?: string;
+  client_message?: string;
+  amount_billed?:number|string;
 }

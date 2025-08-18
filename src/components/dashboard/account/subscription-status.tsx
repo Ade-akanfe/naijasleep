@@ -54,7 +54,7 @@ export default function SubscriptionStatus({ user }: { user: ActiveUser }) {
       {!isPremium && (
         <button
           onClick={handleAddCard}
-          className="bg-purple-600 text-white px-4 py-2 rounded-xl font-semibold cursor-pointer hover:bg-purple-700 transition-colors"
+          className="bg-purple-600 text-white px-4 py-2 rounded-xl font-semibold  hover:bg-purple-700 transition-colors cursor-pointer" 
         >
           Add Credit Card & Upgrade
         </button>
@@ -62,8 +62,8 @@ export default function SubscriptionStatus({ user }: { user: ActiveUser }) {
 
       {isPremium && (
         <button
-          onClick={() => router.push("/account/add-card")}
-          className="bg-gray-200 text-gray-800 px-4 py-2 rounded font-semibold"
+          onClick={() => router.push("/account/cards")}
+          className="bg-gray-200 text-gray-800 px-4 py-2 rounded font-semibold cursor-pointer"
         >
           Manage Credit Cards
         </button>
