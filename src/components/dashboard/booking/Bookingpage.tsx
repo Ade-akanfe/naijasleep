@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { Loader } from "lucide-react";
+import { ProfileUser } from "@/types/user-type";
 
 interface BookingTimeSlot {
   start_time?: string;
@@ -60,6 +61,71 @@ export default function BookingPageComponent() {
     fetchAvailableSlots();
   }, [selectedDate]);
 
+  // const handleBooking = async () => {
+  //   if (!selectedDate || !selectedTime || !selectedSlot || !user) return;
+
+  //   if (
+  //     !selectedReason ||
+  //     (selectedReason === "custom" && !customReason.trim())
+  //   ) {
+  //     toast.error("Please select a booking reason");
+  //     return;
+  //   }
+
+  //   const { data: availableData } = await supabase
+  //     .from("calendar_slots")
+  //     .select()
+  //     .eq("booked_by", user)
+  //     .eq("completed", false)
+  //     .eq("status", "pending")
+  //     .single();
+
+  //   if (availableData) {
+  //     toast.warning("You have an active booking");
+  //     return;
+  //   }
+
+  //   setIsBooking(true);
+
+  //   const reasonToSave =
+  //     selectedReason === "custom" ? customReason.trim() : selectedReason;
+
+  //   const { error } = await supabase
+  //     .from("calendar_slots")
+  //     .update({
+  //       booked_by: user,
+  //       status: "confirmed",
+  //       type: reasonToSave,
+  //       client_message: clientMessage.trim(), // NEW
+  //     })
+  //     .eq("id", selectedSlot?.id)
+  //     .single();
+
+  //   if (error) {
+  //     toast.error(error.message || "Unable to book date");
+  //   } else {
+  //     setSelectedDate(undefined);
+  //     setSelectedTime(null);
+  //     setSelectedReason("");
+  //     setCustomReason("");
+  //     await fetchAvailableSlots();
+  //   }
+
+  //   // Send mail
+  //   const response = await fetch("/api/send-booking", {
+  //     method: "POST",
+  //     body: JSON.stringify({ id: selectedSlot?.id, message: clientMessage }),
+  //   });
+
+  //   if (!response.ok) {
+  //     const result = await response.json();
+  //     toast.error(result.message || "Something went wrong");
+  //   }
+
+  //   toast.success("Your booking was successful!");
+  //   setIsBooking(false);
+  // };
+
   const handleBooking = async () => {
     if (!selectedDate || !selectedTime || !selectedSlot || !user) return;
 
@@ -71,6 +137,49 @@ export default function BookingPageComponent() {
       return;
     }
 
+    // 🔹 Check profile completeness
+    const { data, error: profileError } = await supabase
+      .from("profiles")
+      .select(
+        "full_name, phone, language, state, city, address1, email,is_premium"
+      )
+      .eq("id", user) // assuming user is user.id
+      .single();
+
+    const profile = data as ProfileUser | null;
+
+    if (profileError || !profile) {
+      toast.error("Unable to fetch profile. Please try again.");
+      return;
+    }
+
+    const requiredFields = [
+      "full_name",
+      "phone",
+      "language",
+      "state",
+      "city",
+      "address1",
+      "email",
+    ];
+
+    const incomplete = requiredFields.some(
+      (field) => !profile[field as keyof ProfileUser]
+    );
+
+    if (incomplete) {
+      toast.error(
+        "Please complete your profile before booking an appointment."
+      );
+      return;
+    }
+
+    if (profile.is_premium === false) {
+      toast.error("Please add a payment card before booking an appointment.");
+      return;
+    }
+
+    // 🔹 Check if they already have an active booking
     const { data: availableData } = await supabase
       .from("calendar_slots")
       .select()
@@ -95,7 +204,7 @@ export default function BookingPageComponent() {
         booked_by: user,
         status: "confirmed",
         type: reasonToSave,
-        client_message: clientMessage.trim(), // NEW
+        client_message: clientMessage.trim(),
       })
       .eq("id", selectedSlot?.id)
       .single();
@@ -110,7 +219,7 @@ export default function BookingPageComponent() {
       await fetchAvailableSlots();
     }
 
-    // Send mail
+    // 🔹 Send mail
     const response = await fetch("/api/send-booking", {
       method: "POST",
       body: JSON.stringify({ id: selectedSlot?.id, message: clientMessage }),

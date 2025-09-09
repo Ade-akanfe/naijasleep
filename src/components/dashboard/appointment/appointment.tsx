@@ -37,7 +37,6 @@ type Slot = {
   };
 };
 
-
 export default function ClientAppointments() {
   const supabase = createClient();
   const [appointments, setAppointments] = useState<Slot[] | []>([]);
@@ -49,6 +48,7 @@ export default function ClientAppointments() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [cancelMessage, setCancelMessage] = useState(""); // New state for reason
+  const [cancelling, setCancelling] = useState(false);
 
   const handleCancelClick = (slotId: string) => {
     setSelectedSlot(slotId);
@@ -58,6 +58,7 @@ export default function ClientAppointments() {
 
   const cancelSlot = async () => {
     if (!selectedSlot) return;
+    setCancelling(true);
 
     // Update status in Supabase
     const { error } = await supabase
@@ -68,6 +69,7 @@ export default function ClientAppointments() {
     if (error) {
       console.error("Error cancelling slot:", error);
       toast.error("Failed to cancel appointment");
+      setCancelling(false);
       return;
     }
 
@@ -77,7 +79,6 @@ export default function ClientAppointments() {
         appt.id === selectedSlot ? { ...appt, status: "cancelled" } : appt
       )
     );
-    setShowConfirm(false);
 
     // Send cancellation request to API
     const response = await fetch("/api/cancel", {
@@ -88,10 +89,13 @@ export default function ClientAppointments() {
     if (!response.ok) {
       const result = await response.json();
       toast.error(result.message || "Something went wrong");
+      setCancelling(false);
       return;
     }
 
     toast.success("Appointment cancelled successfully");
+    setShowConfirm(false);
+    setCancelling(false);
     setSelectedSlot(null);
   };
 
@@ -180,7 +184,8 @@ export default function ClientAppointments() {
               >
                 {appt.completed
                   ? "Completed"
-                  : appt.status!.charAt(0).toUpperCase() + appt.status!.slice(1)}
+                  : appt.status!.charAt(0).toUpperCase() +
+                    appt.status!.slice(1)}
               </p>
             </div>
 
@@ -189,7 +194,7 @@ export default function ClientAppointments() {
               {!appt.completed && appt.status !== "cancelled" && (
                 <>
                   <Link
-                    href={`/appointments/reschedule/${appt.id}`}
+                    href={`/bookings/reschedule?id=${appt.id}`}
                     className="bg-purple-500 text-white px-3 py-1 rounded-md text-sm text-center hover:bg-purple-600 font-semibold"
                   >
                     Reschedule
@@ -242,6 +247,7 @@ export default function ClientAppointments() {
           </>
         }
         onConfirm={cancelSlot}
+        cancelling={cancelling}
         onCancel={() => setShowConfirm(false)}
       />
     </div>

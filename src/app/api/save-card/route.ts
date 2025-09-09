@@ -88,6 +88,15 @@ export async function POST(req: Request) {
     },
   ]);
 
+  const { error: premium_error } = await supabase
+    .from("profiles")
+    .update({ is_premium: true })
+    .eq("id", user.id);
+
+  if (premium_error) {
+    return NextResponse.json({ error: premium_error.message }, { status: 500 });
+  }
+
   if (insertErr) {
     return NextResponse.json({ error: insertErr.message }, { status: 500 });
   }

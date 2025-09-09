@@ -104,7 +104,7 @@ function CardForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-[30%] max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md space-y-4"
+      className="w-[60%]  max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md space-y-4"
     >
       <h2 className="text-xl font-bold">Add Credit Card</h2>
 

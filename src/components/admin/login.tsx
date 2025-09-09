@@ -36,7 +36,7 @@ const passwordSchema = z.object({
 });
 
 export default function AuthPage() {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -44,11 +44,6 @@ export default function AuthPage() {
   const emailForm = useForm({
     resolver: zodResolver(emailSchema),
     defaultValues: { email: "" },
-  });
-
-  const codeForm = useForm({
-    resolver: zodResolver(codeSchema),
-    defaultValues: { code: "" },
   });
 
   const passwordForm = useForm({
@@ -69,27 +64,9 @@ export default function AuthPage() {
       setLoading(false);
       return;
     }
-    toast.success("Code sent to your email");
+    toast.success("please enter your password to sign in");
     setEmail(data.email);
     setStep(2);
-    setLoading(false);
-  };
-
-  const handleCodeSubmit = async (data: z.infer<typeof codeSchema>) => {
-    setLoading(true);
-    const res = await fetch("/api/verify-code", {
-      method: "POST",
-      body: JSON.stringify({ email, code: data.code }),
-      headers: { "Content-Type": "application/json" },
-    });
-    const result = await res.json();
-    if (!res.ok) {
-      toast.error(result.message || "Invalid code");
-      setLoading(false);
-      return;
-    }
-    toast.success("Code verified");
-    setStep(3);
     setLoading(false);
   };
 
@@ -159,7 +136,7 @@ export default function AuthPage() {
             <h1 className="text-3xl font-bold text-purple-700 text-center mb-4">
               Sign In
             </h1>
-            <p className="text-center text-gray-500 mb-6">Step {step} of 3</p>
+            <p className="text-center text-gray-500 mb-6">Step {step} of 2</p>
 
             {step === 1 && (
               <Form {...emailForm}>
@@ -196,7 +173,7 @@ export default function AuthPage() {
               </Form>
             )}
 
-            {step === 2 && (
+            {/* {step === 2 && (
               <Form {...codeForm}>
                 <form
                   onSubmit={codeForm.handleSubmit(handleCodeSubmit)}
@@ -229,9 +206,9 @@ export default function AuthPage() {
                   </Button>
                 </form>
               </Form>
-            )}
+            )} */}
 
-            {step === 3 && (
+            {step === 2 && (
               <Form {...passwordForm}>
                 <form
                   onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)}

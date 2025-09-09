@@ -45,10 +45,34 @@ export default function CardsPageComponent() {
   }, [supabase]);
 
   const deleteCard = async (id: string) => {
+    const user = await supabase.auth.getUser();
     if (!confirm("Are you sure you want to delete this card?")) return;
 
     const { error } = await supabase.from("cards").delete().eq("id", id);
 
+    const { data: cardVal, error: CardErrVal } = await supabase
+      .from("cards")
+      .select("*")
+      .eq("user_id", user.data.user?.id);
+
+    if (CardErrVal || !cardVal) {
+      toast.error("Failed to fetch card details");
+      return;
+    }
+
+    console.log(cardVal);
+
+    if (cardVal.length === 0) {
+      const { error: updateErr } = await supabase
+        .from("profiles")
+        .update({ is_premium: false })
+        .neq("id", id);
+
+      if (updateErr) {
+        toast.error("Failed to update profile");
+        return;
+      }
+    }
     if (error) {
       toast.error("Failed to delete card");
     } else {
@@ -76,7 +100,7 @@ export default function CardsPageComponent() {
       ) : cards.length === 0 ? (
         <p className="text-gray-500">You have no saved cards.</p>
       ) : (
-        <div className="">
+        <div className="grid gap-6">
           {cards.map((card) => (
             <div
               key={card.id}

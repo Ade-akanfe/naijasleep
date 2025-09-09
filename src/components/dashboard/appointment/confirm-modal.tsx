@@ -5,6 +5,7 @@ export default function ConfirmModal({
   title,
   message,
   onConfirm,
+  cancelling,
   onCancel,
 }: {
   isOpen: boolean;
@@ -12,6 +13,7 @@ export default function ConfirmModal({
   message: ReactNode; // <- change from string to ReactNode
   onConfirm: () => void;
   onCancel: () => void;
+  cancelling?: boolean;
 }) {
   if (!isOpen) return null;
 
@@ -29,9 +31,10 @@ export default function ConfirmModal({
           </button>
           <button
             onClick={onConfirm}
-            className="px-4 py-2 bg-purple-500 text-white rounded-md hover:bg-purple-600 font-semibold cursor-pointer"
+            disabled={cancelling}
+            className="px-4 py-2 bg-purple-500 text-white rounded-md hover:bg-purple-600 font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Yes, Cancel
+            {cancelling ? "Cancelling ..." : "Yes, Cancel"}
           </button>
         </div>
       </div>

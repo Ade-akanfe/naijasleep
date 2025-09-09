@@ -44,37 +44,37 @@ export async function POST(req: Request) {
   }
 
   // 2. Generate code and expiry time
-  const code = Math.floor(100000 + Math.random() * 900000).toString();
-  const expires_at = new Date(Date.now() + 60 * 60 * 1000); // +1 hour
+  // const code = Math.floor(100000 + Math.random() * 900000).toString();
+  // const expires_at = new Date(Date.now() + 60 * 60 * 1000); // +1 hour
 
-  // 3. Upsert code into `code` table
-  const { error: codeInsertError } = await supabase.from("code").upsert(
-    {
-      email,
-      code,
-      expires_at,
-    },
-    { onConflict: "email" }
-  );
+  // // 3. Upsert code into `code` table
+  // const { error: codeInsertError } = await supabase.from("code").upsert(
+  //   {
+  //     email,
+  //     code,
+  //     expires_at,
+  //   },
+  //   { onConflict: "email" }
+  // );
 
-  if (codeInsertError) {
-    console.error("Error inserting code:", codeInsertError.message);
-    return NextResponse.json(
-      { message: "Could not save code" },
-      { status: 500 }
-    );
-  }
+  // if (codeInsertError) {
+  //   console.error("Error inserting code:", codeInsertError.message);
+  //   return NextResponse.json(
+  //     { message: "Could not save code" },
+  //     { status: 500 }
+  //   );
+  // }
 
   // 4. Send email using Resend
   try {
-    await resend.emails.send({
-      from: "Admin Login <admin@switexas.com>",
-      to: email,
-      subject: "Your Admin Login Code",
-      html: `<p>Your login code is: <strong>${code}</strong></p><p>This code will expire in 1 hour.</p>`,
-    });
+    // await resend.emails.send({
+    //   from: "Admin Login <admin@switexas.com>",
+    //   to: email,
+    //   subject: "Your Admin Login Code",
+    //   html: `<p>Your login code is: <strong>${code}</strong></p><p>This code will expire in 1 hour.</p>`,
+    // });
 
-    return NextResponse.json({ message: "Code sent successfully" });
+    return NextResponse.json({ message: "Please enter password" });
   } catch (err) {
     console.error("Resend error:", err);
     return NextResponse.json(
