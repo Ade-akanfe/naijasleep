@@ -8,11 +8,13 @@ import { toast } from "sonner";
 import Bookings from "@/types/booking-type";
 import { IoCalendarOutline } from "react-icons/io5";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function UpcomingAppointments({ userId }: { userId?: string }) {
   const supabase = createClient();
   const [appointment, setAppointment] = useState<Bookings | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   // Fetch next confirmed appointment
   useEffect(() => {
@@ -82,7 +84,9 @@ export default function UpcomingAppointments({ userId }: { userId?: string }) {
           <Button
             size="sm"
             className="bg-blue-600 hover:bg-blue-700 text-white"
-            onClick={() => window.location.assign("/book")}
+            onClick={() => {
+              router.push("/bookings");
+            }}
           >
             Book an appointment
           </Button>

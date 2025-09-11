@@ -4,10 +4,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useRouter } from "next/navigation";
 
 const services = [
-  { name: "Consultation", path: "/book?service=consultation" },
-  { name: "Wellness Coaching", path: "/book?service=wellness" },
-  { name: "Sleep Study", path: "/book?service=sleep-study" },
-  { name: "Custom Request", path: "/book?service=custom" },
+  { name: "Consultation", path: "/bookings?service=consultation" },
+  { name: "Wellness Coaching", path: "/bookings?service=wellness" },
+  { name: "Sleep Study", path: "/bookings?service=sleep-study" },
+  { name: "Custom Request", path: "/bookings?service=custom" },
 ];
 
 export default function ServiceShortcuts() {
