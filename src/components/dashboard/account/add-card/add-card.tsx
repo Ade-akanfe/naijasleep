@@ -12,6 +12,8 @@ import {
 } from "@stripe/react-stripe-js";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { FaStripe } from "react-icons/fa";
+// import { FaStripe } from "react-icons/fa"; // FontAwesome Stripe logo
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
@@ -104,7 +106,7 @@ function CardForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-[60%]  max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md space-y-4"
+      className="w-[60%] max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md space-y-4"
     >
       <h2 className="text-xl font-bold">Add Credit Card</h2>
 
@@ -149,6 +151,12 @@ function CardForm() {
       >
         {loading ? "Saving..." : "Save Card"}
       </button>
+
+      {/* Powered by Stripe */}
+      <div className="flex items-center justify-center gap-2 text-gray-500 text-sm mt-4">
+        <span>Powered by</span>
+        <FaStripe className="text-purple-600 text-lg" size={40} />
+      </div>
     </form>
   );
 }

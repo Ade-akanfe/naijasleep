@@ -167,7 +167,7 @@ export default function AuthPage() {
                     type="submit"
                     disabled={loading}
                   >
-                    {loading ? "Sending Code..." : "Send Code"}
+                    {loading ? "Checking Email" : "Enter Password"}
                   </Button>
                 </form>
               </Form>

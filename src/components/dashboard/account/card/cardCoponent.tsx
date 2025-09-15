@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import { toast } from "sonner";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { Loader } from "lucide-react";
+import { FaStripe } from "react-icons/fa"; // Stripe icon
 
 type Card = {
   id: string;
@@ -48,6 +48,22 @@ export default function CardsPageComponent() {
     const user = await supabase.auth.getUser();
     if (!confirm("Are you sure you want to delete this card?")) return;
 
+    // check if the person does not have a confirmed booking that is not completed
+    const { data: avaliableData, error: avaliableErr } = await supabase
+      .from("calendar_slots")
+      .select("*")
+      .eq("booked_by", user.data.user?.id)
+      .eq("status", "confirmed")
+      .neq("completed", true)
+      .single();
+
+    if (avaliableData) {
+      toast.warning(
+        "You have an active appointment, process can't be completed"
+      );
+      return;
+    }
+
     const { error } = await supabase.from("cards").delete().eq("id", id);
 
     const { data: cardVal, error: CardErrVal } = await supabase
@@ -59,8 +75,6 @@ export default function CardsPageComponent() {
       toast.error("Failed to fetch card details");
       return;
     }
-
-    console.log(cardVal);
 
     if (cardVal.length === 0) {
       const { error: updateErr } = await supabase
@@ -106,7 +120,7 @@ export default function CardsPageComponent() {
               key={card.id}
               className="relative bg-gradient-to-br from-purple-600 to-indigo-700 text-white rounded-xl p-5 shadow-lg transform hover:scale-105 transition-transform duration-200"
             >
-              {/* Card Brand Logo */}
+              {/* Card Brand */}
               <div className="flex justify-between items-start">
                 <span className="uppercase font-bold tracking-wide">
                   {card.name}
@@ -114,17 +128,6 @@ export default function CardsPageComponent() {
                 <span className="uppercase font-bold tracking-wide">
                   {card.card_brand}
                 </span>
-                {/* <img
-                  src={
-                    card.card_brand?.toLowerCase() === "visa"
-                      ? "/visa.svg"
-                      : card.card_brand?.toLowerCase() === "mastercard"
-                        ? "/mastercard.svg"
-                        : "/credit-card.svg"
-                  }
-                  alt="Card Brand"
-                  className="h-6"
-                /> */}
               </div>
 
               {/* Card Number */}
@@ -132,7 +135,7 @@ export default function CardsPageComponent() {
                 **** **** **** {card.card_last4}
               </p>
 
-              {/* Expiry */}
+              {/* Expiry & Delete */}
               <div className="mt-4 flex justify-between items-center text-sm opacity-90">
                 <span className="text-[16px] font-semibold">
                   Expires {card.exp_month}/{card.exp_year}
@@ -148,6 +151,12 @@ export default function CardsPageComponent() {
           ))}
         </div>
       )}
+
+      {/* Powered by Stripe */}
+      <div className="flex items-center justify-center gap-2 text-gray-500 text-sm mt-8">
+        <span>Powered by</span>
+        <FaStripe className="text-purple-600 text-lg" size={40} />
+      </div>
     </div>
   );
 }

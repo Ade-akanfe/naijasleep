@@ -49,7 +49,7 @@ export default function Dashboard() {
 
         <aside className="space-y-6">
           <StatsGrid user={user as User} />
-          <QuickActions />
+          {/* <QuickActions /> */}
           <Notifications userId={user?.id} />
           {/* <SupportHelp /> */}
         </aside>

@@ -8,7 +8,7 @@ import { createClient } from "@/utils/supabase/client";
 import { User } from "@supabase/supabase-js";
 
 export interface ActiveUser {
-  last_sign_in_at?: Date|string;
+  last_sign_in_at?: Date | string;
   id?: string;
   user_metadata?: {
     full_name?: string;
@@ -46,11 +46,11 @@ export default function StatsGrid({ user }: { user: User }) {
     <div className="flex flex-col  gap-4">
       <Card>
         <CardHeader>
-          <CardTitle>Subscription</CardTitle>
+          <CardTitle>Card Status:</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-lg font-semibold">
-            {isPremium ? "Premium" : "Free Tier"}
+            {isPremium ? "✅ Added" : "❌ Not Added"}
           </p>
         </CardContent>
       </Card>

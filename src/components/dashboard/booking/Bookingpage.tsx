@@ -244,7 +244,9 @@ export default function BookingPageComponent() {
 
   return (
     <div className="min-h-screen lg:p-6 bg-gray-100 flex flex-col items-center">
-      <h1 className="text-3xl font-bold text-purple-700 mb-6">Book a Call</h1>
+      <h1 className="text-3xl font-bold text-purple-700 mb-6">
+        Book an Appointment
+      </h1>
 
       <div className="bg-white rounded-xl shadow-md p-6 w-full max-w-xl">
         <h2 className="text-xl mb-4 font-semibold text-gray-800 text-center">
