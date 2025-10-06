@@ -59,6 +59,17 @@ export default function UpcomingAppointments({ userId }: { userId?: string }) {
     }
   };
 
+  const SwitchWords = (type: string) => {
+    switch (type) {
+      case "clinic":
+        return "Physical Clinic";
+      case "telemedicine":
+        return "Telemedicine";
+      default:
+        return "loading...";
+    }
+  };
+
   // Loading state
   if (loading)
     return (
@@ -109,7 +120,8 @@ export default function UpcomingAppointments({ userId }: { userId?: string }) {
           <div className="space-y-2">
             {/* Service Name */}
             <p className="text-xl font-bold text-gray-900">
-              {appointment.service}
+              {appointment.type?.toUpperCase()},{" "}
+              {SwitchWords(appointment.clinic_type!)}
             </p>
 
             {/* Appointment Date & Time */}

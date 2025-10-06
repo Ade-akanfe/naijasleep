@@ -19,6 +19,7 @@ interface AdminBookingEmailProps {
   googleCalendarUrl: string;
   clientMessage?: string;
   phone?: string;
+  clinic_type?: string;
 }
 
 export default function AdminBookingEmail({
@@ -30,6 +31,7 @@ export default function AdminBookingEmail({
   googleCalendarUrl,
   clientMessage,
   phone,
+  clinic_type,
 }: AdminBookingEmailProps) {
   return (
     <Html>
@@ -68,6 +70,8 @@ export default function AdminBookingEmail({
             <strong>Date:</strong> {appointmentDate}
             <br />
             <strong>Time:</strong> {appointmentTime}
+            <br />
+            <strong>Clinic Type:</strong> {clinic_type}
           </Text>
 
           <Text>

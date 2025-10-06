@@ -13,6 +13,13 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { User } from "@supabase/supabase-js";
 import Bookings from "@/types/booking-type";
 
@@ -24,6 +31,7 @@ export default function AdminSlotManagerPage() {
   const [creating, setCreating] = useState<boolean>(false);
   const [user, setUser] = useState<string | null>(null);
   const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false);
+  const [slotType, setSlotType] = useState<string | null>(null); // meeting type
 
   const supabase = createClient();
 
@@ -43,7 +51,7 @@ export default function AdminSlotManagerPage() {
 
     const { data, error } = await supabase
       .from("calendar_slots")
-      .select("start_time, end_time")
+      .select("start_time, end_time, clinic_type")
       .gte("start_time", start.toISOString())
       .lte("start_time", end.toISOString())
       .order("start_time", { ascending: true });
@@ -77,7 +85,7 @@ export default function AdminSlotManagerPage() {
   }, []);
 
   const handleCreateSlot = async () => {
-    if (!selectedDate || !selectedTime) return;
+    if (!selectedDate || !selectedTime || !slotType) return;
 
     const [time, period] = selectedTime.split(" ");
     const [hourStr, minuteStr] = time.split(":");
@@ -94,6 +102,7 @@ export default function AdminSlotManagerPage() {
       start_time: start.toISOString(),
       end_time: end.toISOString(),
       admin_id: user,
+      clinic_type: slotType,
     });
 
     if (error) {
@@ -101,7 +110,7 @@ export default function AdminSlotManagerPage() {
     } else {
       toast.success(`Slot added: ${selectedTime}`);
       setSelectedTime(null);
-
+      setSlotType(null);
       fetchBookedSlots(selectedDate); // Refresh after add
     }
 
@@ -184,10 +193,26 @@ export default function AdminSlotManagerPage() {
               })}
             </div>
 
+            {/* NEW: Slot Type Selector */}
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-gray-700 mb-2">
+                Slot Type
+              </h3>
+              <Select value={slotType || ""} onValueChange={setSlotType}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select slot type" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="telemedicine">Telemedicine</SelectItem>
+                  <SelectItem value="clinic">Physical Clinic</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
             <button
               onClick={() => setShowConfirmModal(true)}
-              disabled={!selectedTime || creating}
-              className="mt-6 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-3 rounded-lg transition"
+              disabled={!selectedTime || !slotType || creating} // must select slotType
+              className="mt-6 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-3 rounded-lg transition disabled:bg-purple-600 cursor-pointer disabled:cursor-not-allowed"
             >
               {creating ? "Creating..." : "Create Slot"}
             </button>
@@ -229,7 +254,11 @@ export default function AdminSlotManagerPage() {
           <DialogHeader>
             <DialogTitle>Confirm Slot Creation</DialogTitle>
             <DialogDescription>
-              Are you sure you want to create a slot on{" "}
+              Are you sure you want to create a{" "}
+              <span className="font-medium text-black">
+                {slotType || "Unknown type"}
+              </span>{" "}
+              slot on{" "}
               <span className="font-medium text-black">
                 {selectedDate instanceof Date && !isNaN(selectedDate.getTime())
                   ? format(selectedDate, "PPP")
@@ -248,6 +277,7 @@ export default function AdminSlotManagerPage() {
               Cancel
             </Button>
             <Button
+              disabled={!slotType || !selectedTime} // prevent confirm if not set
               onClick={async () => {
                 setShowConfirmModal(false);
                 await handleCreateSlot();

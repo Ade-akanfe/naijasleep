@@ -10,5 +10,6 @@ export default interface Bookings {
   id?: string;
   booked_by?: string;
   client_message?: string;
-  amount_billed?:number|string;
+  amount_billed?: number | string;
+  clinic_type?: string;
 }

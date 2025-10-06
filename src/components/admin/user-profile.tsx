@@ -10,6 +10,9 @@ import { toast } from "sonner";
 import Bookings from "@/types/booking-type";
 import { ProfileUser } from "@/types/user-type";
 import CardInterface from "@/types/card";
+import { Badge } from "@/components/ui/badge";
+import { Download } from "lucide-react";
+import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
 
 export default function ProfilePage() {
   const params = useParams();
@@ -113,6 +116,24 @@ export default function ProfilePage() {
 
   if (!profile)
     return <p className="p-6 text-center text-red-500">Profile not found.</p>;
+
+  const forms = [
+    { key: "hippa_pdf", label: "HIPAA Consent Form" },
+    { key: "sleep_bang_pdf", label: "Sleep Bang Form" },
+    { key: "sleep_auth_pdf", label: "Sleep Authorization Form" },
+    { key: "sleep_epworth_pdf", label: "Epworth Sleepiness Scale" },
+    {
+      key: "sleep_history_questionnaire_pdf",
+      label: "Sleep History Questionnaire",
+    },
+    { key: "consent_pdf", label: "Patient Consent Form" },
+    { key: "registration_pdf", label: "Registration Form" },
+    { key: "insurance_card", label: "Insurance Card" },
+  ];
+
+  const handleDownload = (url: string | null) => {
+    if (url) window.open(url);
+  };
 
   return (
     <div className="w-full mx-auto lg:p-6 space-y-8">
@@ -272,6 +293,47 @@ export default function ProfilePage() {
           </div>
         )}
       </div>
+
+      {/* This is the slot to show all consent form and status plus download button  */}
+
+      <Card className="w-full mx-auto mt-6">
+        <CardHeader>
+          <CardTitle className="text-xl font-semibold">
+            Form Completion Status
+          </CardTitle>
+        </CardHeader>
+
+        <CardContent className="space-y-4">
+          {forms.map((form) => {
+            const filled = profile && profile[form.key as keyof ProfileUser];
+            console.log(filled);
+            return (
+              <div
+                key={form.key}
+                className="flex justify-between items-center border rounded-lg p-3"
+              >
+                <div className="flex flex-col">
+                  <span className="font-medium">{form.label}</span>
+                  <Badge
+                    className={`w-fit mt-1 ${filled ? "bg-green-100 text-green-800" : "bg-red-100 text-yellow-200"}`}
+                  >
+                    {filled ? "Completed" : "Pending"}
+                  </Badge>
+                </div>
+
+                <Button
+                  variant="outline"
+                  disabled={!filled}
+                  onClick={() => handleDownload(filled as string)}
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Download
+                </Button>
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
     </div>
   );
 }

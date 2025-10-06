@@ -12,6 +12,7 @@ import { ProfileUser } from "@/types/user-type";
 interface BookingTimeSlot {
   start_time?: string;
   id?: string;
+  clinic_type?: string;
 }
 
 export default function BookingPageComponent() {
@@ -40,7 +41,7 @@ export default function BookingPageComponent() {
 
     const { data: bookedSlots, error } = await supabase
       .from("calendar_slots")
-      .select("id, start_time")
+      .select("id, start_time, clinic_type")
       .gte("start_time", `${dateStr}T00:00:00`)
       .lt("start_time", `${dateStr}T23:59:59`)
       .is("booked_by", null);
@@ -242,6 +243,28 @@ export default function BookingPageComponent() {
     fetchUser();
   }, []);
 
+  const getClinicType = (type: string) => {
+    switch (type) {
+      case "clinic":
+        return " block bg-blue-100 text-blue-800 px-2";
+      case "telemedicine":
+        return "block bg-purple-100 text-purple-800 px-2";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const SwitchWords = (type: string) => {
+    switch (type) {
+      case "clinic":
+        return "Physical Clinic";
+      case "telemedicine":
+        return "Telemedicine";
+      default:
+        return "loading...";
+    }
+  };
+
   return (
     <div className="min-h-screen lg:p-6 bg-gray-100 flex flex-col items-center">
       <h1 className="text-3xl font-bold text-purple-700 mb-6">
@@ -290,6 +313,15 @@ export default function BookingPageComponent() {
                     }`}
                   >
                     {format(new Date(slot.start_time!), "hh:mm a")}
+                    {slot?.clinic_type ? (
+                      <span className={getClinicType(slot.clinic_type)}>
+                        {SwitchWords(slot.clinic_type)}
+                      </span>
+                    ) : (
+                      <span className="bg-gray-100 text-gray-800 px-2">
+                        Loading...
+                      </span>
+                    )}
                   </div>
                 ))
               )}
@@ -339,8 +371,10 @@ export default function BookingPageComponent() {
         )}
 
         <Button
-          className="mt-8 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold"
-          disabled={!selectedDate || !selectedTime || isBooking}
+          className="mt-8 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold disabled:bg-purple-400 disabled:hover:bg-purple-500 disabled:cursor-not-allowed cursor-pointer "
+          disabled={
+            !selectedDate || !selectedTime || isBooking || !selectedReason
+          }
           onClick={handleBooking}
         >
           {isBooking ? "Booking..." : "Confirm Booking"}

@@ -15,6 +15,7 @@ interface ClientBookingEmailProps {
   appointmentDate: string; // YYYY-MM-DD
   appointmentTime: string; // hh:mm a
   googleCalendarUrl: string;
+  clinic_type: string;
 }
 
 export default function ClientBookingEmail({
@@ -22,6 +23,7 @@ export default function ClientBookingEmail({
   appointmentDate,
   appointmentTime,
   googleCalendarUrl,
+  clinic_type,
 }: ClientBookingEmailProps) {
   return (
     <Html>
@@ -64,6 +66,8 @@ export default function ClientBookingEmail({
             <strong>Date:</strong> {appointmentDate}
             <br />
             <strong>Time:</strong> {appointmentTime}
+            <br />
+            <strong>Clinic Type:</strong> {clinic_type}
           </Text>
 
           <Button

@@ -1,4 +1,6 @@
-export interface ProfileUser {
+import { Profile } from "@/components/dashboard/dashboard/dashboard";
+
+export interface ProfileUser extends Profile {
   id: string;
   email: string;
   phone?: string;
@@ -14,5 +16,5 @@ export interface ProfileUser {
   address?: string;
   created_at?: string;
   updated_at?: string;
-  full_name?:string;
+  full_name?: string;
 }

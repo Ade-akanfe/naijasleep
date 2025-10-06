@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 interface BookingTimeSlot {
   start_time?: string;
   id?: string;
+  clinic_type?: string;
 }
 
 export default function ReschedulePageComponent() {
@@ -83,7 +84,7 @@ export default function ReschedulePageComponent() {
 
     const { data: slots, error } = await supabase
       .from("calendar_slots")
-      .select("id, start_time")
+      .select("id, start_time, clinic_type")
       .gte("start_time", `${dateStr}T00:00:00`)
       .lt("start_time", `${dateStr}T23:59:59`)
       .is("booked_by", null);
@@ -162,6 +163,28 @@ export default function ReschedulePageComponent() {
     );
   }
 
+  const getClinicType = (type: string) => {
+    switch (type) {
+      case "clinic":
+        return " block bg-blue-100 text-blue-800 px-2";
+      case "telemedicine":
+        return "block bg-purple-100 text-purple-800 px-2";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const SwitchWords = (type: string) => {
+    switch (type) {
+      case "clinic":
+        return "Physical Clinic";
+      case "telemedicine":
+        return "Telemedicine";
+      default:
+        return "loading...";
+    }
+  };
+
   return (
     <div className="min-h-screen lg:p-6 bg-gray-100 flex flex-col items-center">
       <h1 className="text-3xl font-bold text-purple-700 mb-6">
@@ -210,6 +233,13 @@ export default function ReschedulePageComponent() {
                     }`}
                   >
                     {format(new Date(slot.start_time!), "hh:mm a")}
+                    <span
+                      className={getClinicType(
+                        slot?.clinic_type ?? "loading..."
+                      )}
+                    >
+                      {SwitchWords(slot?.clinic_type ?? "loading...")}
+                    </span>
                   </div>
                 ))
               )}

@@ -1,94 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import NotificationTypes from "@/types/notification";
+import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { Profile } from "./dashboard";
 
-export default function Notifications({ userId }: { userId?: string }) {
-  const supabase = createClient();
-  const [notifications, setNotifications] = useState<NotificationTypes[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!userId) return;
-    const fetchNotifications = async () => {
-      setLoading(true);
-      const { data } = await supabase
-        .from("notifications")
-        .select("*")
-        .eq("user_id", userId)
-        .order("created_at", { ascending: false })
-        .limit(20);
-      setNotifications(data ?? []);
-      setLoading(false);
-    };
-    fetchNotifications();
-  }, [userId]);
-
-  const markAsRead = async (id: string) => {
-    const { error } = await supabase
-      .from("notifications")
-      .update({ read: true })
-      .eq("id", id);
-    if (error) return toast.error("Failed to mark read");
-    setNotifications((s) =>
-      s.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
-  };
-
-  const archive = async (id: string) => {
-    const { error } = await supabase
-      .from("notifications")
-      .delete()
-      .eq("id", id);
-    if (error) return toast.error("Failed to archive");
-    setNotifications((s) => s.filter((n) => n.id !== id));
-    toast.success("Archived");
-  };
+export default function FormNotifications({
+  formHeader,
+}: {
+  formHeader: Profile;
+}) {
+  const formList = [
+    { key: "hippa_pdf", label: "HIPPA Form" },
+    { key: "sleep_bang_pdf", label: "Sleep BANG" },
+    { key: "sleep_auth_pdf", label: "Sleep Auth" },
+    { key: "sleep_epworth_pdf", label: "Sleep Epworth" },
+    {
+      key: "sleep_history_questionnaire_pdf",
+      label: "Sleep History Questionnaire",
+    },
+    { key: "consent_pdf", label: "Consent Form" },
+    { key: "registration_pdf", label: "Registration Form" },
+    { key: "insurance_card", label: "Insurance Card" },
+  ];
 
   return (
-    <Card>
+    <Card className="shadow-sm">
       <CardHeader>
-        <CardTitle>Notifications</CardTitle>
+        <CardTitle className="text-lg font-semibold">
+          Form Completion Status
+        </CardTitle>
       </CardHeader>
       <CardContent>
-        {loading ? (
-          <p>Loading...</p>
-        ) : notifications.length === 0 ? (
-          <p className="text-muted-foreground">No new notifications.</p>
-        ) : (
-          <ul className="space-y-3">
-            {notifications.map((n) => (
-              <li key={n.id} className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-medium">{n.title}</p>
-                  <p className="text-sm text-muted-foreground">{n.body}</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {new Date(n.created_at!).toLocaleString()}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  {!n.read && (
-                    <Button size="sm" onClick={() => markAsRead(n.id)}>
-                      Mark read
-                    </Button>
-                  )}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => archive(n.id)}
-                  >
-                    Archive
-                  </Button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <table className="w-full text-sm border-collapse">
+          <thead>
+            <tr className="border-b bg-gray-50">
+              <th className="text-left py-3 px-4">Form</th>
+              <th className="text-left py-3 px-4">Status</th>
+              <th className="text-left py-3 px-4">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {formList.map((form) => {
+              const isCompleted = !!formHeader[form.key as keyof Profile];
+              return (
+                <tr
+                  key={form.key}
+                  className="border-b hover:bg-gray-50 transition-colors"
+                >
+                  <td className="py-1 px-4 font-medium">{form.label}</td>
+                  <td className="py-1 px-4">
+                    {isCompleted ? (
+                      <Badge className="bg-green-100 text-green-800 hover:bg-green-200">
+                        Completed
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">
+                        Pending
+                      </Badge>
+                    )}
+                  </td>
+                  <td className="py-3 px-4">
+                    <Link
+                      href={`/dashboard/consents/${form.key}`}
+                      className="text-blue-600 font-medium hover:underline"
+                    >
+                      {isCompleted ? "Edit" : "Fill now"}
+                    </Link>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </CardContent>
     </Card>
   );

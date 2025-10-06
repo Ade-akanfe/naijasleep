@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { User as UserSupabase } from "@supabase/supabase-js";
+import Bookings from "@/types/booking-type";
 
 interface Booking {
   id: string;
@@ -47,6 +48,7 @@ interface Booking {
   notes: string;
   status: "confirmed" | "pending" | "cancelled";
   type: "consultation" | "follow-up" | "sleep-study";
+  clinic_type?: "clinic" | "telemedicine" | "loading...";
 }
 
 interface CalendarSlot {
@@ -54,10 +56,6 @@ interface CalendarSlot {
   start_time: string;
   end_time: string;
   is_booked: boolean;
-}
-
-interface CustomError {
-  message?: string;
 }
 
 export default function AdminCalendarPageComponent() {
@@ -194,6 +192,18 @@ export default function AdminCalendarPageComponent() {
     }
   };
 
+  // type color for clinice type
+  const getClinicType = (type: string) => {
+    switch (type) {
+      case "clinic":
+        return "bg-blue-100 text-blue-800 px-2";
+      case "telemedicine":
+        return "bg-purple-100 text-purple-800 px-2";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
   const calendarDays = getCalendarDays();
 
   const fetchSelectedBookingDetails = async (bookingId: string) => {
@@ -228,6 +238,17 @@ export default function AdminCalendarPageComponent() {
       fetchSelectedBookingDetails(selectedBooking.booked_by);
     }
   }, [selectedBooking?.booked_by]);
+
+  const SwitchWords = (type: string) => {
+    switch (type) {
+      case "clinic":
+        return "Physical Clinic";
+      case "telemedicine":
+        return "Telemedicine";
+      default:
+        return "loading...";
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
@@ -409,10 +430,25 @@ export default function AdminCalendarPageComponent() {
                                   -{" "}
                                   {format(new Date(booking.end_time), "HH:mm")}
                                 </span>
+                                {booking?.clinic_type ? (
+                                  <span
+                                    className={getClinicType(
+                                      booking.clinic_type
+                                    )}
+                                  >
+                                    {SwitchWords(booking.clinic_type)}
+                                  </span>
+                                ) : (
+                                  <span className="bg-gray-100 text-gray-800 px-2">
+                                    Loading...
+                                  </span>
+                                )}
                               </div>
                               <div className="flex items-center gap-2">
                                 <User className="h-4 w-4 text-gray-500" />
-                                <span>{booking.patient_name}</span>
+                                <span>
+                                  {booking.booked_by ? "✅✅" : "❌❌"}
+                                </span>
                               </div>
                             </div>
                             <div className="flex flex-col gap-1">

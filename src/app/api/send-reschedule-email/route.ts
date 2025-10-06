@@ -11,6 +11,17 @@ export interface ErrorMessage {
   message?: string;
 }
 
+const SwitchWords = (type: string) => {
+  switch (type) {
+    case "clinic":
+      return "Physical Clinic";
+    case "telemedicine":
+      return "Telemedicine";
+    default:
+      return "loading...";
+  }
+};
+
 const resend = new Resend(process.env.RESEND_API_KEY!);
 
 function generateGoogleCalendarLink(
@@ -75,7 +86,7 @@ export async function POST(req: Request) {
 
     const { data: booking, error: bookingError } = await supabase
       .from("calendar_slots")
-      .select("booked_by, admin_id, start_time, end_time")
+      .select("booked_by, admin_id, start_time, end_time,clinic_type")
       .eq("id", id)
       .single();
 
@@ -85,7 +96,7 @@ export async function POST(req: Request) {
         { status: 404 }
       );
 
-    const { booked_by, admin_id, start_time, end_time } = booking;
+    const { booked_by, admin_id, start_time, end_time, clinic_type } = booking;
 
     const [adminRes, clientRes] = await Promise.all([
       supabase
@@ -114,14 +125,14 @@ export async function POST(req: Request) {
       "Appointment at SWITexas",
       start_time,
       end_time,
-      "Your appointment with Sleep and Wellness Institute of Texas"
+      `Your appointment with Sleep and Wellness Institute of Texas (${SwitchWords(clinic_type)})`
     );
 
     const icsFile = generateICSFile(
       "Appointment at SWI Texas",
       start_time,
       end_time,
-      "Your appointment with Sleep and Wellness Institute of Texas",
+      `Your appointment with Sleep and Wellness Institute of Texas (${SwitchWords(clinic_type)})`,
       "Sleep and Wellness Institute of Texas"
     );
 
@@ -136,6 +147,7 @@ export async function POST(req: Request) {
         clientMessage: message || "",
         googleCalendarUrl,
         phone: clientRes.data.phone,
+        clinic_type:SwitchWords(clinic_type)
       })
     );
 
@@ -146,6 +158,7 @@ export async function POST(req: Request) {
         appointmentDate: date,
         appointmentTime: time,
         googleCalendarUrl,
+        clinic_type:SwitchWords(clinic_type)
       })
     );
 

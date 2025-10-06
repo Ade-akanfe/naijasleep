@@ -15,6 +15,7 @@ interface ClientBookingEmailProps {
   appointmentDate: string; // YYYY-MM-DD
   appointmentTime: string; // hh:mm a
   googleCalendarUrl: string;
+  clinic_type: string;
 }
 
 export default function ClientBookingEmail({
@@ -22,6 +23,7 @@ export default function ClientBookingEmail({
   appointmentDate,
   appointmentTime,
   googleCalendarUrl,
+  clinic_type,
 }: ClientBookingEmailProps) {
   return (
     <Html>
@@ -56,14 +58,16 @@ export default function ClientBookingEmail({
           <Text style={{ fontSize: "16px", color: "#555" }}>
             Hi {clientName},
             <br />
-            Thank you for rescheduling your booking with the Sleep and Wellness Institute of
-            Texas! We’ve reserved your slot as follows:
+            Thank you for rescheduling your booking with the Sleep and Wellness
+            Institute of Texas! We’ve reserved your slot as follows:
           </Text>
 
           <Text>
             <strong>Date:</strong> {appointmentDate}
             <br />
             <strong>Time:</strong> {appointmentTime}
+            <br />
+            <strong>Clinic Type:</strong> {clinic_type}
           </Text>
 
           <Button

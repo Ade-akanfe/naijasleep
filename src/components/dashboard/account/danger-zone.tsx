@@ -22,7 +22,7 @@ export default function DangerZone() {
 
   return (
     <div className="border rounded-xl p-5 shadow-sm border-red-500">
-      <h2 className="text-xl font-semibold mb-4 text-red-600">Danger Zone</h2>
+      <h2 className="text-xl font-semibold mb-4 text-red-600">Actions</h2>
       <div className="flex gap-4">
         <button
           onClick={logout}
