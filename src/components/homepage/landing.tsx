@@ -23,6 +23,7 @@ export default function LandingHomePage() {
             width={1500}
             height={1500}
             priority
+            unoptimized
             className="w-full h-auto object-cover"
           />
         </div>

@@ -47,7 +47,6 @@ export default function BookingPageComponent() {
       .is("booked_by", null);
 
     if (error) {
-      console.error(error);
       toast.error("Failed to fetch available slots");
       setLoadingTimes(false);
       return;
@@ -142,7 +141,7 @@ export default function BookingPageComponent() {
     const { data, error: profileError } = await supabase
       .from("profiles")
       .select(
-        "full_name, phone, language, state, city, address1, email,is_premium"
+        "full_name, phone, language, state, city, address1, email,is_premium,hippa_pdf,sleep_bang_pdf,sleep_auth_pdf,sleep_epworth_pdf,sleep_history_questionnaire_pdf,registration_pdf,consent_pdf,insurance_card"
       )
       .eq("id", user) // assuming user is user.id
       .single();
@@ -150,6 +149,7 @@ export default function BookingPageComponent() {
     const profile = data as ProfileUser | null;
 
     if (profileError || !profile) {
+      console.log(profileError)
       toast.error("Unable to fetch profile. Please try again.");
       return;
     }
@@ -162,6 +162,14 @@ export default function BookingPageComponent() {
       "city",
       "address1",
       "email",
+      "hippa_pdf",
+      "sleep_bang_pdf",
+      "sleep_auth_pdf",
+      "sleep_epworth_pdf",
+      "sleep_history_questionnaire_pdf",
+      "registration_pdf",
+      "consent_pdf",
+      "insurance_card",
     ];
 
     const incomplete = requiredFields.some(
