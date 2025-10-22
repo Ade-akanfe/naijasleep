@@ -5,23 +5,35 @@ export const metadata: Metadata = {
   description:
     "Sleep and Wellness Institute of Texas specializes in comprehensive sleep care and holistic wellness solutions, including sleep apnea treatment, weight management, and lifestyle programs.",
   keywords: [
+    "sleep and wellness",
+    "clinics around me",
     "sleep clinic Texas",
     "sleep disorders treatment",
-    "sleep apnea doctor",
+    "apnea",
+    "sleep clinic",
+    "sleep app",
+    "sleep website",
+    "sleep disorder",
+    "snoring",
     "sleep study Texas",
     "insomnia treatment",
     "narcolepsy care",
+    "CPAP",
+    "snoring",
+    "sleep Apnea treatment",
     "restless leg syndrome treatment",
     "CPAP therapy Texas",
     "weight management program",
     "lifestyle management wellness",
+    "SWITexas",
+    "clinic",
   ],
   openGraph: {
     title:
       "Sleep and Wellness Institute of Texas | Better Sleep, Better Health",
     description:
       "Transform your health with expert sleep care and wellness programs in Texas. Book a consultation today for personalized sleep studies, CPAP therapy, and holistic treatments.",
-    url: "https://yourwebsite.com",
+    url: "https://switexas.com",
     siteName: "Sleep and Wellness Institute of Texas",
     images: [
       {
