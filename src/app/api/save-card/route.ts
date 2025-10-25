@@ -227,11 +227,12 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ message: "Card saved successfully" });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Stripe Error:", err);
-    return NextResponse.json(
-      { error: err.message || "Internal Server Error" },
-      { status: 500 }
-    );
+
+    let message = "Internal Server Error";
+    if (err instanceof Error) message = err.message;
+
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
