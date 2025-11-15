@@ -334,6 +334,90 @@ export default function ProfilePage() {
           })}
         </CardContent>
       </Card>
+
+      <Card className="w-full mx-auto mt-6">
+        <CardHeader>
+          <CardTitle className="text-xl font-semibold">Bill</CardTitle>
+        </CardHeader>
+
+        {/* Have a form with enter amount to bill again with a button*/}
+
+        <CardContent className="space-y-4">
+          {/* let's select a card to bill */}
+          <div className="flex flex-col space-y-2">
+            <label htmlFor="select_card" className="font-medium">
+              Select Card to Bill
+            </label>
+            <select
+              id="select_card"
+              className="border rounded-lg p-2 w-full"
+              value={selectedCardId || ""}
+              onChange={(e) => setSelectedCardId(e.target.value)}
+            >
+              <option value="" disabled>
+                -- Select a Card --
+              </option>
+              {cards.map((card) => (
+                <option key={card.id} value={card.id}>
+                  {card.card_brand} ****{card.card_last4} (Exp: {card.exp_month}
+                  /{card.exp_year})
+                </option>
+              ))}
+            </select>
+          </div>
+          {/* pick the slot to bill for */}
+          <div className="flex flex-col space-y-2">
+            <label htmlFor="select_slot" className="font-medium">
+              Select Appointment to Bill
+            </label>
+            <select
+              id="select_slot"
+              className="border rounded-lg p-2 w-full"
+              value={selectedSlotId || ""}
+              onChange={(e) => setSelectedSlotId(e.target.value)}
+            >
+              <option value="" disabled>
+                -- Select an Appointment --
+              </option>
+              {slots.map((slot) => (
+                <option key={slot.id} value={slot.id}>
+                  {new Date(slot.start_time!).toLocaleString()} -{" "}
+                  {new Date(slot.end_time!).toLocaleString()} (
+                  {slot.type || "—"})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col space-y-2">
+            <label htmlFor="re_bill_amount" className="font-medium">
+              Enter Amount to Bill Again
+            </label>
+            <input
+              type="number"
+              id="re_bill_amount"
+              className="border rounded-lg p-2 w-full"
+              value={billingAmount}
+              onChange={(e) => setBillingAmount(+e.target.value)}
+              min={0}
+            />
+          </div>
+          <Button
+            onClick={() => {
+              const card = cards.find((c) => c.id === selectedCardId);
+              if (card) billCard(card);
+            }}
+            disabled={
+              isBilling ||
+              !selectedSlotId ||
+              billingAmount <= 0 ||
+              !selectedCardId
+            }
+            className="bg-purple-500 hover:bg-purple-600 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isBilling ? "Billing..." : "Bill Again"}
+          </Button>
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       .select("email, full_name, customer_id")
       .eq("id", slot.booked_by)
       .single();
-    console.log(userErr);
+
     if (userErr || !user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
@@ -93,7 +93,7 @@ export async function POST(req: Request) {
     const { error: updateErr } = await supabase
       .from("calendar_slots")
       .update({
-        amount_billed: amount * 100,
+        amount_billed: amount * 100 + (+slot.amount_billed || 0),
         completed: true,
       })
       .eq("id", slotId);
