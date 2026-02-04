@@ -89,8 +89,12 @@ const Footer = () => {
       </div>
 
       {/* Bottom Note */}
-      <div className="border-t border-gray-700 mt-6 text-center text-sm text-gray-500 w-full py-5">
+      {/* <div className="border-t border-gray-700 mt-6 text-center text-sm text-gray-500 w-full py-5">
         © 2025 Sleep and Wellness Institute of Texas. All rights reserved.
+      </div> */}
+      <div className="border-t border-gray-700 mt-6 text-center text-sm text-gray-500 w-full py-5">
+        © {new Date().getFullYear()} Sleep and Wellness Institute of Texas. All
+        rights reserved.
       </div>
     </footer>
   );
