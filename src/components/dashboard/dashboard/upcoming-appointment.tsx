@@ -42,16 +42,45 @@ export default function UpcomingAppointments({ userId }: { userId?: string }) {
   }, [userId]);
 
   const cancelAppointment = async (id: string) => {
+    if (!appointment || !appointment.start_time) return;
+
     try {
-      // Update appointment status to cancelled
+      const startTime = new Date(appointment.start_time);
+      const now = new Date();
+      const diffInHours =
+        (startTime.getTime() - now.getTime()) / (1000 * 60 * 60);
+
+      let updateData: Bookings = { status: "cancelled" };
+      let isReleasing = false;
+
+      if (diffInHours >= 24) {
+        updateData = { booked_by: "", status: "pending" };
+        isReleasing = true;
+      }
+
+      // Update appointment status to cancelled or pending
       const { error } = await supabase
         .from("calendar_slots")
-        .update({ status: "cancelled" })
+        .update(updateData)
         .eq("id", id);
 
       if (error) throw error;
 
-      toast.success("Appointment cancelled successfully");
+      // Send cancellation request to API (for emails)
+      const response = await fetch("/api/cancel", {
+        method: "POST",
+        body: JSON.stringify({ id, message: "" }), // No custom message in this view yet
+      });
+
+      if (!response.ok) {
+        console.error("Failed to send cancellation email");
+      }
+
+      toast.success(
+        isReleasing
+          ? "Appointment cancelled and slot released"
+          : "Appointment cancelled successfully"
+      );
       setAppointment(null); // Clear the current appointment
     } catch (err) {
       console.error(err);

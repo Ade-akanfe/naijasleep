@@ -27,10 +27,6 @@ export default function RootLayout({
           name="google-site-verification"
           content="PE3LbY1S9XMLKwx3CiRL72_dyfwjbZ0VbBHQsNTr88A"
         />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-LJB56P9MVQ"
-        ></script>
       </head>
       <body className="antialiased bg-gray-50 text-gray-900">{children}</body>
     </html>

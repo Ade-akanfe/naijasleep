@@ -8,6 +8,7 @@ import Link from "next/link";
 import ConfirmModal from "./confirm-modal";
 import { toast } from "sonner";
 import PastAppointment from "@/types/past-appointment";
+import Bookings from "@/types/booking-type";
 
 type Slot = {
   id: string;
@@ -58,12 +59,27 @@ export default function ClientAppointments() {
 
   const cancelSlot = async () => {
     if (!selectedSlot) return;
+    const appt = appointments.find((a) => a.id === selectedSlot);
+    if (!appt || !appt.start_time) return;
+
     setCancelling(true);
+
+    const startTime = new Date(appt.start_time);
+    const now = new Date();
+    const diffInHours = (startTime.getTime() - now.getTime()) / (1000 * 60 * 60);
+
+    let updateData: Bookings = { status: "cancelled" };
+    let isReleasing = false;
+
+    if (diffInHours >= 24) {
+      updateData = { booked_by: "", status: "pending" };
+      isReleasing = true;
+    }
 
     // Update status in Supabase
     const { error } = await supabase
       .from("calendar_slots")
-      .update({ status: "cancelled" })
+      .update(updateData)
       .eq("id", selectedSlot);
 
     if (error) {
@@ -73,14 +89,7 @@ export default function ClientAppointments() {
       return;
     }
 
-    // Update local state
-    setAppointments((prev) =>
-      prev.map((appt) =>
-        appt.id === selectedSlot ? { ...appt, status: "cancelled" } : appt
-      )
-    );
-
-    // Send cancellation request to API
+    // Send cancellation request to API (for emails)
     const response = await fetch("/api/cancel", {
       method: "POST",
       body: JSON.stringify({ id: selectedSlot, message: cancelMessage }),
@@ -88,12 +97,28 @@ export default function ClientAppointments() {
 
     if (!response.ok) {
       const result = await response.json();
-      toast.error(result.message || "Something went wrong");
-      setCancelling(false);
-      return;
+      toast.error(result.message || "Something went wrong sending email");
+      // weave: we still proceed because the DB update was successful
     }
 
-    toast.success("Appointment cancelled successfully");
+    // Update local state
+    if (isReleasing) {
+      // If released, remove from list
+      setAppointments((prev) => prev.filter((a) => a.id !== selectedSlot));
+    } else {
+      // If just cancelled (short notice), update status
+      setAppointments((prev) =>
+        prev.map((a) =>
+          a.id === selectedSlot ? { ...a, status: "cancelled" } : a
+        )
+      );
+    }
+
+    toast.success(
+      isReleasing
+        ? "Appointment cancelled and slot released"
+        : "Appointment cancelled"
+    );
     setShowConfirm(false);
     setCancelling(false);
     setSelectedSlot(null);
@@ -123,11 +148,11 @@ export default function ClientAppointments() {
       const { data, error } = await supabase
         .from("calendar_slots")
         .select(
-          `id,end_time,status,completed,profiles!admin_id(id,full_name,email)`
+          `id,start_time,end_time,status,completed,profiles!admin_id(id,full_name,email)`
         )
         .eq("booked_by", authData.user.id)
         .range(from, to)
-        .order("end_time", { ascending: true });
+        .order("start_time", { ascending: false });
 
       if (error) {
         console.error(error);
@@ -174,18 +199,17 @@ export default function ClientAppointments() {
                 {new Date(appt.end_time!).toLocaleString()}
               </p>
               <p
-                className={`mt-1 text-xs font-semibold ${
-                  appt.completed
-                    ? "text-green-600"
-                    : appt.status === "cancelled"
-                      ? "text-red-600"
-                      : "text-yellow-600"
-                }`}
+                className={`mt-1 text-xs font-semibold ${appt.completed
+                  ? "text-green-600"
+                  : appt.status === "cancelled"
+                    ? "text-red-600"
+                    : "text-yellow-600"
+                  }`}
               >
                 {appt.completed
                   ? "Completed"
                   : appt.status!.charAt(0).toUpperCase() +
-                    appt.status!.slice(1)}
+                  appt.status!.slice(1)}
               </p>
             </div>
 

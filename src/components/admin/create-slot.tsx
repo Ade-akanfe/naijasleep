@@ -32,6 +32,9 @@ export default function AdminSlotManagerPage() {
   const [user, setUser] = useState<string | null>(null);
   const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false);
   const [slotType, setSlotType] = useState<string | null>(null); // meeting type
+  const [editing, setEditing] = useState<boolean>(false);
+  const [editingSlotId, setEditingSlotId] = useState<string | null>(null);
+  const [originalTime, setOriginalTime] = useState<string | null>(null);
 
   const supabase = createClient();
 
@@ -51,10 +54,10 @@ export default function AdminSlotManagerPage() {
 
     const { data, error } = await supabase
       .from("calendar_slots")
-      .select("start_time, end_time, clinic_type")
+      .select("id, start_time, end_time, clinic_type, booked_by")
       .gte("start_time", start.toISOString())
       .lte("start_time", end.toISOString())
-      .order("start_time", { ascending: true });
+      .order("start_time", { ascending: false });
 
     if (error) {
       toast.error("Failed to fetch slots");
@@ -62,9 +65,8 @@ export default function AdminSlotManagerPage() {
     }
 
     const booked = data.map((slot) =>
-      format(new Date(slot.start_time), "hh:mm a")
+      format(new Date(slot.start_time), "hh:mm a"),
     );
-
     setBookedTimes(booked);
     setScheduledEvents(data); // Save full event info
   };
@@ -73,6 +75,10 @@ export default function AdminSlotManagerPage() {
     if (selectedDate) {
       fetchBookedSlots(selectedDate);
       setSelectedTime(null); // Reset time selection
+      setEditing(false);
+      setEditingSlotId(null);
+      setOriginalTime(null);
+      setSlotType(null);
     }
   }, [selectedDate]);
 
@@ -84,7 +90,7 @@ export default function AdminSlotManagerPage() {
     fetchUser();
   }, []);
 
-  const handleCreateSlot = async () => {
+  const handleSaveSlot = async () => {
     if (!selectedDate || !selectedTime || !slotType) return;
 
     const [time, period] = selectedTime.split(" ");
@@ -98,23 +104,50 @@ export default function AdminSlotManagerPage() {
     const end = new Date(start.getTime() + 30 * 60000); // 30 minutes
 
     setCreating(true);
-    const { error } = await supabase.from("calendar_slots").insert({
-      start_time: start.toISOString(),
-      end_time: end.toISOString(),
-      admin_id: user,
-      clinic_type: slotType,
-    });
+
+    let error;
+    if (editing && editingSlotId) {
+      const { error: updateError } = await supabase
+        .from("calendar_slots")
+        .update({
+          start_time: start.toISOString(),
+          end_time: end.toISOString(),
+          clinic_type: slotType,
+        })
+        .eq("id", editingSlotId);
+      error = updateError;
+    } else {
+      const { error: insertError } = await supabase.from("calendar_slots").insert({
+        start_time: start.toISOString(),
+        end_time: end.toISOString(),
+        admin_id: user,
+        clinic_type: slotType,
+        status: "pending",
+      });
+      error = insertError;
+    }
 
     if (error) {
-      toast.error("Failed to create slot");
+      toast.error(editing ? "Failed to update slot" : "Failed to create slot");
     } else {
-      toast.success(`Slot added: ${selectedTime}`);
+      toast.success(editing ? `Slot updated: ${selectedTime}` : `Slot added: ${selectedTime}`);
       setSelectedTime(null);
       setSlotType(null);
-      fetchBookedSlots(selectedDate); // Refresh after add
+      setEditing(false);
+      setEditingSlotId(null);
+      setOriginalTime(null);
+      fetchBookedSlots(selectedDate); // Refresh after add/edit
     }
 
     setCreating(false);
+  };
+
+  const resetSelection = () => {
+    setSelectedTime(null);
+    setSlotType(null);
+    setEditing(false);
+    setEditingSlotId(null);
+    setOriginalTime(null);
   };
 
   const isFutureTime = (time: string): boolean => {
@@ -129,6 +162,15 @@ export default function AdminSlotManagerPage() {
     candidate.setHours(parsedTime.getHours(), parsedTime.getMinutes(), 0, 0);
 
     return isAfter(candidate, now);
+  };
+
+  const editHandler = (id: string, time: Date, clinic_type: string) => {
+    setEditing(true);
+    setEditingSlotId(id);
+    const timeStr = format(time, "hh:mm a");
+    setSelectedTime(timeStr);
+    setOriginalTime(timeStr);
+    setSlotType(clinic_type);
   };
 
   return (
@@ -163,22 +205,24 @@ export default function AdminSlotManagerPage() {
               {timeSlots.map((time) => {
                 const isBooked = bookedTimes.includes(time);
                 const isSelected = selectedTime === time;
+                const isOriginalTime = editing && originalTime === time;
                 const isInFuture = isFutureTime(time);
 
                 if (!isInFuture && isToday(selectedDate)) return null;
+
+                const displayAsBooked = isBooked && !isOriginalTime;
 
                 return (
                   <div
                     key={time}
                     className={`w-full rounded-lg px-4 py-3 text-sm md:text-base font-medium border transition-all
-              ${
-                isBooked
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : isSelected
-                    ? "bg-purple-600 text-white shadow-md"
-                    : "bg-white hover:bg-purple-50 cursor-pointer"
-              }`}
-                    onClick={() => !isBooked && setSelectedTime(time)}
+              ${displayAsBooked
+                        ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                        : isSelected
+                          ? "bg-purple-600 text-white shadow-md"
+                          : "bg-white hover:bg-purple-50 cursor-pointer"
+                      }`}
+                    onClick={() => !displayAsBooked && setSelectedTime(time)}
                   >
                     <div className="flex items-center justify-between">
                       <span>{time}</span>
@@ -209,13 +253,23 @@ export default function AdminSlotManagerPage() {
               </Select>
             </div>
 
-            <button
-              onClick={() => setShowConfirmModal(true)}
-              disabled={!selectedTime || !slotType || creating} // must select slotType
-              className="mt-6 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-3 rounded-lg transition disabled:bg-purple-600 cursor-pointer disabled:cursor-not-allowed"
-            >
-              {creating ? "Creating..." : "Create Slot"}
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setShowConfirmModal(true)}
+                disabled={!selectedTime || !slotType || creating} // must select slotType
+                className="mt-6 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-3 rounded-lg transition disabled:bg-purple-600 cursor-pointer disabled:cursor-not-allowed"
+              >
+                {creating ? (editing ? "Updating..." : "Creating...") : (editing ? "Edit Slot" : "Create Slot")}
+              </button>
+              {editing && (
+                <button
+                  onClick={resetSelection}
+                  className="mt-6 w-1/3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 rounded-lg transition cursor-pointer"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>
@@ -238,8 +292,20 @@ export default function AdminSlotManagerPage() {
                       {format(new Date(event.start_time!), "hh:mm a")} –{" "}
                       {format(new Date(event.end_time!), "hh:mm a")}
                     </div>
-                    <div className="text-sm text-gray-500 mt-2 md:mt-0">
-                      {format(new Date(event.start_time!), "p")}
+                    <div className=" flex flex-col text-sm text-gray-500 mt-2 md:mt-0">
+                      {/* add edit button here */}
+                      {/* disable it if the time is passed */}
+
+                      <button
+                        disabled={
+                          new Date(Date.now()) > new Date(event.start_time!) || event.booked_by != null
+                        }
+                        onClick={() => editHandler(event.id!, event.start_time!, event.clinic_type!)}
+                        className="text-lg hover:red rounded-lg shadow-sm disabled:bg-gray-400 bg-rose-400 text-white px-5 cursor-pointer font-semibold py-1 disabled:cursor-not-allowed"
+                      >
+                        Edit
+                      </button>
+                      {/* {format(new Date(event.start_time!), "p")} */}
                     </div>
                   </div>
                 </div>
@@ -252,11 +318,11 @@ export default function AdminSlotManagerPage() {
       <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Confirm Slot Creation</DialogTitle>
+            <DialogTitle>{editing ? "Confirm Slot Update" : "Confirm Slot Creation"}</DialogTitle>
             <DialogDescription>
-              Are you sure you want to create a{" "}
+              Are you sure you want to {editing ? "update this" : "create a"}{" "}
               <span className="font-medium text-black">
-                {slotType || "Unknown type"}
+                {slotType === "clinic" ? "Physical Clinic" : slotType || "Unknown type"}
               </span>{" "}
               slot on{" "}
               <span className="font-medium text-black">
@@ -280,7 +346,7 @@ export default function AdminSlotManagerPage() {
               disabled={!slotType || !selectedTime} // prevent confirm if not set
               onClick={async () => {
                 setShowConfirmModal(false);
-                await handleCreateSlot();
+                await handleSaveSlot();
               }}
               className="bg-purple-700 hover:bg-purple-800 text-white"
             >

@@ -251,7 +251,8 @@ export default function ProfilePage() {
 
               const isSlotAlreadyBilled =
                 (selectedSlotObj?.amount_billed as number) > 0 ||
-                selectedSlotObj?.completed;
+                selectedSlotObj?.completed ||
+                selectedSlotObj?.status === "cancelled";
 
               return (
                 <div
@@ -277,9 +278,8 @@ export default function ProfilePage() {
                       billingAmount <= 0 ||
                       isSlotAlreadyBilled
                     }
-                    className={`bg-blue-500 hover:bg-blue-600 text-white disabled:opacity-50 disabled:cursor-not-allowed ${
-                      isSlotAlreadyBilled ? "cursor-not-allowed" : ""
-                    }`}
+                    className={`bg-blue-500 hover:bg-blue-600 text-white disabled:opacity-50 disabled:cursor-not-allowed ${isSlotAlreadyBilled ? "cursor-not-allowed" : ""
+                      }`}
                   >
                     {isSlotAlreadyBilled
                       ? "Already Billed"
@@ -379,13 +379,15 @@ export default function ProfilePage() {
               <option value="" disabled>
                 -- Select an Appointment --
               </option>
-              {slots.map((slot) => (
-                <option key={slot.id} value={slot.id}>
-                  {new Date(slot.start_time!).toLocaleString()} -{" "}
-                  {new Date(slot.end_time!).toLocaleString()} (
-                  {slot.type || "—"})
-                </option>
-              ))}
+              {slots
+                .filter((s) => s.status !== "cancelled")
+                .map((slot) => (
+                  <option key={slot.id} value={slot.id}>
+                    {new Date(slot.start_time!).toLocaleString()} -{" "}
+                    {new Date(slot.end_time!).toLocaleString()} (
+                    {slot.type || "—"})
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-col space-y-2">

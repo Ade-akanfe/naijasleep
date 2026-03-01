@@ -113,7 +113,7 @@ export default function ReschedulePageComponent() {
       // 1️⃣ Clear old slot
       const { error: oldError } = await supabase
         .from("calendar_slots")
-        .update({ booked_by: null, status: "available" })
+        .update({ booked_by: null, status: "pending" })
         .eq("id", currentAppointment.id);
 
       if (oldError) throw oldError;
@@ -226,11 +226,10 @@ export default function ReschedulePageComponent() {
                       setSelectedTime(slot.start_time!);
                       setSelectedSlot(slot);
                     }}
-                    className={`cursor-pointer text-center py-3 px-4 rounded-lg border transition hover:shadow-md ${
-                      selectedTime === slot.start_time
+                    className={`cursor-pointer text-center py-3 px-4 rounded-lg border transition hover:shadow-md ${selectedTime === slot.start_time
                         ? "bg-purple-600 text-white border-purple-600"
                         : "bg-white text-gray-700 border-gray-300"
-                    }`}
+                      }`}
                   >
                     {format(new Date(slot.start_time!), "hh:mm a")}
                     <span

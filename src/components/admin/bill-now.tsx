@@ -41,6 +41,14 @@ export default function BillNow({ slot, onPriceSelect }: BillNowProps) {
     }
   }, [selectedPlan, customAmount]);
 
+  if (slot.status === "cancelled") {
+    return (
+      <span className="text-red-500 font-semibold italic">
+        N/A (Cancelled)
+      </span>
+    );
+  }
+
   if (slot.amount_billed && (slot.amount_billed as number) > 0) {
     return (
       <span className="text-green-600 font-semibold">

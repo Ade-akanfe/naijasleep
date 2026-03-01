@@ -31,6 +31,7 @@ export async function POST(req: Request) {
     .select("id, email, admin")
     .eq("email", email)
     .single();
+      
 
   if (profileError || !profile) {
     return NextResponse.json({ message: "User not found" }, { status: 404 });
