@@ -35,6 +35,8 @@ export default function AdminSlotManagerPage() {
   const [editing, setEditing] = useState<boolean>(false);
   const [editingSlotId, setEditingSlotId] = useState<string | null>(null);
   const [originalTime, setOriginalTime] = useState<string | null>(null);
+  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
+  const [slotToDelete, setSlotToDelete] = useState<{ id: string; time: string } | null>(null);
 
   const supabase = createClient();
 
@@ -140,6 +142,24 @@ export default function AdminSlotManagerPage() {
     }
 
     setCreating(false);
+  };
+
+  const handleDeleteSlot = async () => {
+    if (!slotToDelete) return;
+
+    const { error } = await supabase
+      .from("calendar_slots")
+      .delete()
+      .eq("id", slotToDelete.id);
+
+    if (error) {
+      toast.error("Failed to delete slot");
+    } else {
+      toast.success(`Slot deleted: ${slotToDelete.time}`);
+      if (selectedDate) fetchBookedSlots(selectedDate);
+    }
+    setShowDeleteModal(false);
+    setSlotToDelete(null);
   };
 
   const resetSelection = () => {
@@ -288,9 +308,14 @@ export default function AdminSlotManagerPage() {
                   className=" max-w-xl w-full lg:w-[30%] border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                    <div className="text-lg font-medium text-gray-800">
-                      {format(new Date(event.start_time!), "hh:mm a")} –{" "}
-                      {format(new Date(event.end_time!), "hh:mm a")}
+                    <div className="flex flex-col">
+                      <div className="text-lg font-medium text-gray-800">
+                        {format(new Date(event.start_time!), "hh:mm a")} –{" "}
+                        {format(new Date(event.end_time!), "hh:mm a")}
+                      </div>
+                      <div className="text-sm font-semibold text-purple-700 mt-1 uppercase">
+                        {event.clinic_type === "clinic" ? "Physical Clinic" : "Telemedicine"}
+                      </div>
                     </div>
                     <div className=" flex flex-col text-sm text-gray-500 mt-2 md:mt-0">
                       {/* add edit button here */}
@@ -301,9 +326,21 @@ export default function AdminSlotManagerPage() {
                           new Date(Date.now()) > new Date(event.start_time!) || event.booked_by != null
                         }
                         onClick={() => editHandler(event.id!, event.start_time!, event.clinic_type!)}
-                        className="text-lg hover:red rounded-lg shadow-sm disabled:bg-gray-400 bg-rose-400 text-white px-5 cursor-pointer font-semibold py-1 disabled:cursor-not-allowed"
+                        className="text-lg hover:purple-800 rounded-lg shadow-sm disabled:bg-gray-400 bg-purple-700 text-white px-5 cursor-pointer font-semibold py-1 disabled:cursor-not-allowed mb-2"
                       >
                         Edit
+                      </button>
+                      <button
+                        disabled={
+                          new Date(Date.now()) > new Date(event.start_time!) || event.booked_by != null
+                        }
+                        onClick={() => {
+                          setSlotToDelete({ id: event.id!, time: format(new Date(event.start_time!), "hh:mm a") });
+                          setShowDeleteModal(true);
+                        }}
+                        className="text-lg rounded-lg shadow-sm disabled:bg-gray-400 bg-rose-500 hover:bg-rose-600 text-white px-5 cursor-pointer font-semibold py-1 disabled:cursor-not-allowed"
+                      >
+                        Delete
                       </button>
                       {/* {format(new Date(event.start_time!), "p")} */}
                     </div>
@@ -351,6 +388,40 @@ export default function AdminSlotManagerPage() {
               className="bg-purple-700 hover:bg-purple-800 text-white"
             >
               Confirm
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={showDeleteModal} onOpenChange={setShowDeleteModal}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Confirm Slot Deletion</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete the slot at{" "}
+              <span className="font-medium text-black">
+                {slotToDelete?.time}
+              </span>{" "}
+              on{" "}
+              <span className="font-medium text-black">
+                {selectedDate && format(selectedDate, "PPP")}
+              </span>
+              ? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex justify-end gap-2 mt-4">
+            <Button
+              variant="outline"
+              onClick={() => setShowDeleteModal(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleDeleteSlot}
+              className="bg-rose-500 hover:bg-rose-600 text-white"
+            >
+              Delete
             </Button>
           </div>
         </DialogContent>

@@ -9,6 +9,7 @@ import {
   IoPersonOutline,
   IoCalendar,
   IoPeopleOutline,
+  IoBarChartOutline,
 } from "react-icons/io5";
 import { MdOutlineLogout } from "react-icons/md";
 import { FiChevronRight, FiChevronLeft } from "react-icons/fi";
@@ -31,6 +32,7 @@ const navItemsAdmin = [
   { name: "Add Slot", href: "/admin/add-slot", icon: IoCalendarOutline },
   { name: "Calendar", href: "/admin/calendar", icon: IoCalendar },
   { name: "Users", href: "/admin/profile", icon: User2 },
+  { name: "Analytics", href: "/admin/analytics", icon: IoBarChartOutline },
 ];
 
 export default function Sidebar({

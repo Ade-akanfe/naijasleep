@@ -1,0 +1,177 @@
+
+> sleep@0.1.0 build C:\Users\NEW USER\Desktop\Projects\sleep
+> next build
+
+   ▲ Next.js 15.4.2
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 12.0s
+   Linting and checking validity of types ...
+
+./src/action/sign-in.ts
+14:17  Warning: '_' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+24:9  Warning: 'resend' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/action/sign-up.ts
+13:17  Warning: '_' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/(app)/dashboard/consents/registration_pdf/page.tsx
+1:8  Warning: 'HIPAAPrivacyNotice' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/api/send-code/route.ts
+11:7  Warning: 'resend' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/all-user.tsx
+58:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/admin/bill-now.tsx
+42:6  Warning: React Hook useEffect has missing dependencies: 'onPriceSelect', 'pricingPlans', and 'slot.id'. Either include them or remove the dependency array. If 'onPriceSelect' changes too often, find the parent component that defines it and wrap that definition in useCallback.  react-hooks/exhaustive-deps
+
+./src/components/admin/calendar-component.tsx
+22:3  Warning: 'AlertCircle' is defined but never used.  @typescript-eslint/no-unused-vars
+38:8  Warning: 'Bookings' is defined but never used.  @typescript-eslint/no-unused-vars
+125:6  Warning: React Hook useEffect has a missing dependency: 'supabase.auth'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+131:6  Warning: React Hook useEffect has a missing dependency: 'fetchCalendarData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+240:6  Warning: React Hook useEffect has a missing dependency: 'fetchSelectedBookingDetails'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+334:21  Warning: 'hasAvailableSlots' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/create-slot.tsx
+23:10  Warning: 'User' is defined but never used.  @typescript-eslint/no-unused-vars
+85:6  Warning: React Hook useEffect has a missing dependency: 'fetchBookedSlots'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+93:6  Warning: React Hook useEffect has a missing dependency: 'fetchUser'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/admin/dashboard.tsx
+26:10  Warning: 'user' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+132:6  Warning: React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/admin/login.tsx
+3:20  Warning: 'useEffect' is defined but never used.  @typescript-eslint/no-unused-vars
+29:7  Warning: 'codeSchema' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/user-profile.tsx
+64:6  Warning: React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/auth/reset-password-helper.tsx
+45:10  Warning: '_' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+73:6  Warning: React Hook useEffect has a missing dependency: 'supabase.auth'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/consent/consent-file.tsx
+164:19  Warning: 'uploadData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/consent/epworth-scale.tsx
+304:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/consent/hippa.tsx
+21:10  Warning: 'pdfUrl' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+21:18  Warning: 'setPdfUrl' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/consent/registration.tsx
+536:17  Warning: 'width' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/consent/sleep-auth-release.tsx
+65:10  Warning: 'pdfUrl' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+65:18  Warning: 'setPdfUrl' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+380:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/consent/sleep-stop-bang.tsx
+175:9  Warning: 'calculateScore' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+182:9  Warning: 'riskLevel' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/consent/upload.tsx
+111:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/dashboard/account/account-setting.tsx
+8:43  Warning: 'user' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/dashboard/account/account.tsx
+55:6  Warning: React Hook useEffect has a missing dependency: 'supabase.auth'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/account/add-card/add-card.tsx
+99:14  Warning: 'err' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/dashboard/account/card/cardCoponent.tsx
+52:41  Warning: 'avaliableErr' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/dashboard/account/subscription-status.tsx
+7:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+36:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/appointment/appointment.tsx
+10:8  Warning: 'PastAppointment' is defined but never used.  @typescript-eslint/no-unused-vars
+44:10  Warning: 'user' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+174:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/booking/Bookingpage.tsx
+62:6  Warning: React Hook useEffect has a missing dependency: 'fetchAvailableSlots'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+252:6  Warning: React Hook useEffect has a missing dependency: 'supabase.auth'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/booking/reschedule/reshedule.tsx
+50:6  Warning: React Hook useEffect has a missing dependency: 'supabase.auth'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+76:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+105:6  Warning: React Hook useEffect has a missing dependency: 'fetchAvailableSlots'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/dashboard/dashboard.tsx
+9:8  Warning: 'QuickActions' is defined but never used.  @typescript-eslint/no-unused-vars
+15:8  Warning: 'SupportHelp' is defined but never used.  @typescript-eslint/no-unused-vars
+47:6  Warning: React Hook useEffect has a missing dependency: 'supabase.auth'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+67:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/dashboard/history-reports.tsx
+30:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/dashboard/service-shortcut.tsx
+14:9  Warning: 'router' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/dashboard/dashboard/StatsGrid.tsx
+36:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/dashboard/upcoming-appointment.tsx
+42:6  Warning: React Hook useEffect has a missing dependency: 'supabase'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/dashboard/sideBar.tsx
+8:3  Warning: 'IoSettingsOutline' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/dashboard/topbar.tsx
+11:19  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/homepage/pricing-card.tsx
+3:17  Warning: 'useState' is defined but never used.  @typescript-eslint/no-unused-vars
+15:7  Warning: 'pricingPlans' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+74:5  Warning: The attribute aria-expanded is not supported by the role region.  jsx-a11y/role-supports-aria-props
+
+./src/components/homepage/pricing.tsx
+3:27  Warning: 'useRef' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/emails/client-email.tsx
+7:3  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/emails/reschedule-email-client.tsx
+7:3  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/middleware.ts
+2:39  Warning: 'NextResponse' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/utils/supabase/middleware.ts
+7:3  Warning: '_event' is defined but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+Failed to compile.
+
+./src/components/admin/analytics.tsx:140:27
+Type error: Argument of type '{ id: any; start_time: any; clinic_type: any; booked_by: any; profiles: { full_name: any; email: any; }[]; }[]' is not assignable to parameter of type 'SetStateAction<(DetailUser | DetailBooking)[]>'.
+  Type '{ id: any; start_time: any; clinic_type: any; booked_by: any; profiles: { full_name: any; email: any; }[]; }[]' is not assignable to type '(DetailUser | DetailBooking)[]'.
+    Type '{ id: any; start_time: any; clinic_type: any; booked_by: any; profiles: { full_name: any; email: any; }[]; }' is not assignable to type 'DetailUser | DetailBooking'.
+      Type '{ id: any; start_time: any; clinic_type: any; booked_by: any; profiles: { full_name: any; email: any; }[]; }' is not assignable to type 'DetailBooking'.
+        Types of property 'profiles' are incompatible.
+          Type '{ full_name: any; email: any; }[]' is missing the following properties from type '{ full_name: string; email: string; }': full_name, email
+
+[0m [90m 138 |[39m                 [33m.[39morder([32m"start_time"[39m[33m,[39m { ascending[33m:[39m [36mfalse[39m })
+ [90m 139 |[39m                 [33m.[39mrange(start[33m,[39m end)[33m;[39m
+[31m[1m>[22m[39m[90m 140 |[39m             setDetailList(data [33m||[39m [])[33m;[39m
+ [90m     |[39m                           [31m[1m^[22m[39m
+ [90m 141 |[39m             setTotalItems(count [33m||[39m [35m0[39m)[33m;[39m
+ [90m 142 |[39m         } [36melse[39m [36mif[39m (type [33m===[39m [32m"booked_users"[39m) {
+ [90m 143 |[39m             [90m// Get unique booked_by IDs first[39m[0m
+Next.js build worker exited with code: 1 and signal: null
+ ELIFECYCLE  Command failed with exit code 1.
