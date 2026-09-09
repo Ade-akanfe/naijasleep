@@ -2,7 +2,7 @@
 
 // next-sitemap.config.js
 module.exports = {
-  siteUrl: 'https://switexas.com',
+  siteUrl: 'https://naijasleep.com',
   generateRobotsTxt: true,
   sitemapSize: 5000,
 }

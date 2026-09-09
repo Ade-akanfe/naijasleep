@@ -175,7 +175,7 @@ importers:
         specifier: ^8.0.417
         version: 8.0.417(@types/node@20.19.17)
       eslint:
-        specifier: ^9
+        specifier: ^9.0.0
         version: 9.36.0(jiti@2.6.0)
       eslint-config-next:
         specifier: 15.4.2
