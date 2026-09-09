@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { CheckCircle2, Activity, ShieldAlert, Settings, PhoneCall, ArrowLeft } from "lucide-react";
+import { CheckCircle2, ShieldAlert, Settings, PhoneCall, ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 const CPAPSection = () => {
   const router = useRouter()

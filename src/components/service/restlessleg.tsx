@@ -79,7 +79,7 @@ const RestlessLegSection = () => {
             </div>
             <h2 className="text-2xl font-bold text-slate-800 mb-6">Signs and Symptoms</h2>
             <p className="text-slate-600 leading-relaxed mb-6">
-              The primary symptom is the uncomfortable sensations felt in an individual's leg during inactivity paired with an urge to move their legs until the feeling subsides. Sensations may include:
+              The primary symptom is the uncomfortable sensations felt in an individual&apos;s leg during inactivity paired with an urge to move their legs until the feeling subsides. Sensations may include:
             </p>
             <div className="grid grid-cols-2 gap-4">
               {[
@@ -138,7 +138,7 @@ const RestlessLegSection = () => {
           >
             <h2 className="text-xl font-bold text-red-900 mb-4">Are There Any Associated Health Risks?</h2>
             <p className="text-red-800/80 leading-relaxed">
-              If left untreated, symptoms can become more severe, causing more suffering and a possibility of acquiring other associated health risks. Those who are severely affected may receive less than 5 hours of sleep at night due to common interruptions. Over time the loss of sleep can reduce an individual's quality of life.
+              If left untreated, symptoms can become more severe, causing more suffering and a possibility of acquiring other associated health risks. Those who are severely affected may receive less than 5 hours of sleep at night due to common interruptions. Over time the loss of sleep can reduce an individual&apos;s quality of life.
             </p>
         </motion.div>
 

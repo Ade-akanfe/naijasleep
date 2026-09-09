@@ -6,10 +6,11 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 interface Service {
-  title?: string;
-  description?: string;
-  image?: string;
-  link?: string;
+  title: string;
+  slug: string;
+  description: string;
+  image: string;
+  link: string;
 }
 
 const services = [
@@ -114,7 +115,7 @@ const services = [
 export default function ServicesComponent() {
   const router = useRouter();
 
-  const handleClick = (service: any) => {
+  const handleClick = (service: Service) => {
     router.push(`/services/${service.slug}`);
   };
 

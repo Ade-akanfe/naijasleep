@@ -1,5 +1,5 @@
 // middleware.ts
-import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
+import { NextFetchEvent, NextRequest } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
 
 // Run auth checks only for these routes

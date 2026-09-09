@@ -1,10 +1,9 @@
-﻿import {
+import {
   Html,
   Head,
   Body,
   Container,
   Text,
-  Link,
   Hr,
   Img,
   Button,

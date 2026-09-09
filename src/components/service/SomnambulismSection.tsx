@@ -79,7 +79,7 @@ const SomnambulismSection = () => {
             </div>
             <h2 className="text-2xl font-bold text-slate-800 mb-6">What Causes Sleepwalking?</h2>
             <p className="text-slate-600 leading-relaxed mb-6">
-              Sleepwalking in children is linked to the brain's inability to control sleep and wake cycles, often caused by an arousal from non-rapid eye movement (NREM) sleep. Other causes include:
+              Sleepwalking in children is linked to the brain&apos;s inability to control sleep and wake cycles, often caused by an arousal from non-rapid eye movement (NREM) sleep. Other causes include:
             </p>
             <ul className="space-y-4">
               {[

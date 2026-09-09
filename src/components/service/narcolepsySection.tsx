@@ -112,7 +112,7 @@ const NarcolepsySection = () => {
                 </div>
                 <h2 className="text-2xl font-bold text-slate-800 mb-4">What Are the Health Risks?</h2>
                 <p className="text-slate-600 leading-relaxed">
-                  The condition is known to develop with age and can be associated with other health risks as it progresses. Having this sleep disorder can impact every aspect of an individual's life. Operating machinery and motor vehicles can be dangerous and life-threatening as a sleep attack can occur at any moment.
+                  The condition is known to develop with age and can be associated with other health risks as it progresses. Having this sleep disorder can impact every aspect of an individual&apos;s life. Operating machinery and motor vehicles can be dangerous and life-threatening as a sleep attack can occur at any moment.
                 </p>
               </div>
 
