@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { Resend } from "resend";
 import { render } from "@react-email/render";
@@ -114,7 +114,7 @@ export async function POST(req: Request) {
 
     // Generate optional Google Calendar link
     const googleCalendarUrl = generateGoogleCalendarLink(
-      "Appointment at SWITexas",
+      "Appointment at NaijaSleep",
       start_time,
       end_time,
       "This appointment has been cancelled"
@@ -126,7 +126,7 @@ export async function POST(req: Request) {
       start_time,
       end_time,
       "This appointment has been cancelled",
-      "Sleep and Wellness Institute of Texas"
+      "NaijaSleep"
     );
 
     // Render admin cancellation email
@@ -136,7 +136,7 @@ export async function POST(req: Request) {
         clientEmail: clientRes.data.email,
         appointmentDate: date,
         appointmentTime: time,
-        dashboardUrl: "https://switexas.com/admin/dashboard",
+        dashboardUrl: "https://naijasleep.com/admin/dashboard",
         clientMessage: message || "",
         googleCalendarUrl,
         phone: clientRes.data.phone,
@@ -149,7 +149,7 @@ export async function POST(req: Request) {
         clientName: clientRes.data.full_name,
         appointmentDate: date,
         appointmentTime: time,
-        dashboardUrl: "https://switexas.com/client/dashboard",
+        dashboardUrl: "https://naijasleep.com/client/dashboard",
         clientMessage: message || "",
         phone: clientRes.data.phone,
       })
@@ -158,7 +158,7 @@ export async function POST(req: Request) {
     // Send both emails
     await Promise.all([
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@switexas.com>",
+        from: "Sleep and Wellness Institute <no-reply@NaijaSleep.com>",
         to: adminRes.data.email,
         subject: "Booking Cancelled",
         html: adminEmailHtml,
@@ -170,7 +170,7 @@ export async function POST(req: Request) {
         ],
       }),
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@switexas.com>",
+        from: "Sleep and Wellness Institute <no-reply@NaijaSleep.com>",
         to: clientRes.data.email,
         subject: "Your Booking Has Been Cancelled",
         html: clientEmailHtml,

@@ -3,152 +3,314 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useState } from "react";
+import HomeHeader from "../homepage/header";
+import { MdAccessTime, MdArrowForward } from "react-icons/md";
+import { FaTag } from "react-icons/fa";
 
+// ── Blog data using real images from /public/images ──────────────────
 const blogs = [
   {
     id: 1,
     title: "Do You Practice Sleep Hygiene?",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/10/do-you-practice-sleep-hygiene.png",
-    excerpt: `Sleep hygiene refers to a set of practices and habits that promote a good night's sleep and overall quality of sleep. It involves adopting a consistent sleep schedule, creating a relaxing sleep environment, and practicing habits that prepare the body and mind for sleep. These practices can include establishing a regular bedtime and wake-up time, avoiding stimulants like caffeine and electronic devices before bedtime, and creating a comfortable and quiet sleep environment by keeping the room dark, cool, and free from distractions.
-    In addition to these foundational practices, there are several other recommendations for maintaining good sleep hygiene. Regular exercise, for example, has been shown to improve both the quantity and quality of sleep. Engaging in physical activity during the day can help regulate the body’s natural sleep-wake cycle, making it easier to fall asleep and stay asleep throughout the night. However, it is important to avoid exercising too close to bedtime, as the stimulating effects of exercise can make it difficult to unwind and may interfere with sleep.
-    Another aspect of sleep hygiene is mindful eating. Consuming heavy meals or snacks close to bedtime can cause discomfort and may disrupt sleep. It is generally recommended to have dinner a few hours before bed and to choose lighter, easily digestible foods. Furthermore, it is advisable to limit the intake of alcohol, as it can interfere with the sleep cycle and lead to fragmented or restless sleep.
-    Creating a calming bedtime routine can also contribute to better sleep hygiene. Engaging in relaxing activities, such as reading a book, listening to soothing music, or taking a warm bath, can signal to the body and mind that it is time to wind down and prepare for rest. Incorporating these activities into a consistent nightly routine can help establish a sense of ritual and promote better sleep quality.
-    Lastly, managing stress levels and prioritizing relaxation are crucial elements of sleep hygiene. High levels of stress and anxiety can make it difficult to fall asleep and stay asleep. Taking time for self-care, practicing relaxation techniques such as deep breathing or meditation, and, if needed, seeking support from a healthcare professional or therapist can all help reduce stress and promote better sleep.
-    By following these guidelines and incorporating them into your daily routine, you can cultivate healthy sleep hygiene habits that will positively impact your sleep and overall well-being.`,
+    image: "/images/blog-1.webp",
+    category: "Sleep Health",
+    readTime: "5 min read",
+    excerpt:
+      "Sleep hygiene refers to a set of practices and habits that promote a good night's sleep. It involves a consistent schedule, a relaxing environment, and daily habits that prepare your body and mind for rest.",
   },
   {
     id: 2,
     title: "Are You a Sleep Walker?",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/11/are-you-a-sleep-walker.png",
-    excerpt: `Sleepwalking, also known as somnambulism, is a peculiar sleep disorder characterized by complex and automatic motor behaviors performed during sleep. It typically occurs during the deeper stages of non-REM sleep, where the individual is neither fully awake nor fully asleep. While the exact cause of sleepwalking is still not fully understood, it is believed to involve a combination of genetic, environmental, and psychological factors.
-    The symptoms of sleepwalking can vary from person to person. Typically, a sleepwalker will sit up in bed and appear to be awake, with their eyes open but glazed. They may wander aimlessly around the house, performing routine tasks such as getting dressed, eating, or even driving a car, all while being unaware of their actions. Sleepwalkers may also engage in more complex behaviors, such as rearranging furniture or attempting to leave the house. It is essential to ensure a safe environment for sleepwalkers to prevent accidents and injuries.
-    During a sleepwalking episode, the individual is usually unresponsive or only partially responsive to attempts to communicate with them. Their movements may be clumsy or purposeless, and they may be difficult to awaken. In most cases, sleepwalkers have no memory of their activities upon waking up, although some may have vague recollections or dream-like impressions.
-    Although sleepwalking is relatively common in children, it can also affect adults. It is usually benign and tends to resolve on its own as the individual grows older. However, if sleepwalking episodes become frequent, disruptive, or associated with daytime sleepiness or other health concerns, it is recommended to consult a healthcare professional.
-    In conclusion, sleepwalking is a fascinating yet mysterious sleep disorder characterized by automatic motor behaviors during sleep. While it can be unsettling for both the sleepwalker and their loved ones, understanding the symptoms and taking appropriate measures can help ensure a safe and secure sleep environment.
-
-`,
+    image: "/images/sleepwalking.jpg",
+    category: "Sleep Disorders",
+    readTime: "4 min read",
+    excerpt:
+      "Sleepwalking, or somnambulism, is a sleep disorder where complex motor behaviours occur during deep non-REM sleep. Learn about its causes, symptoms, and how to create a safe environment.",
   },
   {
     id: 3,
     title: "Do You Snore?",
-    image: "https://switexas.com/wp-content/uploads/2023/11/do-you-snore.png",
-    excerpt: `Snoring is a common sleep-related issue that affects many individuals around the world. It occurs when there is an obstruction or restriction in the airway during sleep, resulting in the vibration of tissues in the throat. This vibration generates the characteristic sound that we associate with snoring.
-    There are several factors that can contribute to snoring. One of the main causes is the relaxation of the muscles in the throat and tongue during sleep, which can lead to the narrowing of the airway. This narrowing increases the speed at which air passes through the throat, causing the surrounding tissues to vibrate and produce the snoring sound.
-    Additionally, certain lifestyle choices and conditions can increase the likelihood of snoring. Excessive alcohol consumption, smoking, obesity, and sleeping on your back are all factors that can contribute to or worsen snoring.
-    Snoring can have various effects on both the person who snores and their sleeping partner. For the person who snores, it can result in poor sleep quality, daytime fatigue, and increased risk of certain health issues such as high blood pressure and cardiovascular diseases. For the sleeping partner, the noise generated by snoring can lead to disruptions in their own sleep, potentially causing irritability and daytime sleepiness.
-    Fortunately, there are several ways to address snoring and improve sleep quality. Lifestyle changes, such as maintaining a healthy weight, avoiding alcohol before bedtime, and sleeping on your side, can help reduce the likelihood of snoring. In some cases, medical interventions such as nasal strips, oral appliances, or even surgery may be recommended to address underlying issues contributing to snoring.
-    It’s important to consult with a healthcare professional if you or someone you know is experiencing persistent snoring. They can provide a proper diagnosis, identify any underlying causes, and recommend appropriate treatment options.
-    Remember, snoring can be a manageable condition, and taking steps to address it can lead to better sleep and overall well-being.`,
+    image: "/images/snoring.jpg",
+    category: "Sleep Disorders",
+    readTime: "4 min read",
+    excerpt:
+      "Snoring affects millions worldwide. It occurs when airway tissues vibrate during sleep. Discover the causes, health risks, and effective strategies to reduce or eliminate snoring.",
   },
   {
     id: 4,
     title: "Sign Up for Sleep and Wellness Programs",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/10/sign-up-for-sleep-and-wellness-programs.png",
+    image: "/images/blog-2.webp",
+    category: "Wellness",
+    readTime: "3 min read",
     excerpt:
-      "Sleep and wellness programs offer numerous benefits for individuals seeking to improve...",
+      "Sleep and wellness programs offer numerous benefits for individuals seeking to improve their daily energy, mental clarity, and long-term health outcomes.",
   },
   {
     id: 5,
     title: "Benefits of Lifestyle Management",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/09/benefits-of-lifestyle-management.png",
+    image: "/images/pexels-photo-7241292.webp",
+    category: "Lifestyle",
+    readTime: "5 min read",
     excerpt:
-      "When it comes to lifestyle management, there are numerous benefits to consider...",
+      "When it comes to lifestyle management, there are numerous benefits to consider — from better sleep quality to reduced chronic disease risk and improved mental wellbeing.",
   },
   {
     id: 6,
     title: "How To Get Sleep and Be Productive This Holiday Season",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/12/how-to-get-sleep-and-be-productive-this-holiday-season.png",
-    excerpt: `The holiday season can be a time of excitement and busyness, making it difficult to get enough sleep. However, it’s essential to prioritize sleep to maintain productivity and overall well-being. Here are some tips to help you get enough rest and stay productive during this holiday season: Remember, restorative sle`,
+    image: "/images/mansitting.jpg",
+    category: "Productivity",
+    readTime: "5 min read",
+    excerpt:
+      "The holiday season can make it difficult to get enough sleep. Prioritising rest is essential for maintaining energy, focus, and productivity through the celebrations.",
   },
   {
     id: 7,
-    title: "Sleep and Productivity Tips For Those Working During The Holidays",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/12/how-to-get-sleep-and-be-productive-this-holiday-season.png",
-    excerpt: `The holiday season often brings a mix of excitement and stress, especially for those who continue to work during this time. Finding a balance between work and personal life, including getting enough sleep, is crucial for maintaining productivity. Here are some tips to help you navigate work and rest during the holiday season:`,
+    title: "Sleep and Productivity Tips for Those Working During the Holidays",
+    image: "/images/insomnia.jpg",
+    category: "Productivity",
+    readTime: "4 min read",
+    excerpt:
+      "Finding balance between work and rest during the holidays is crucial. These practical tips will help you stay sharp, sleep well, and avoid burnout.",
   },
   {
     id: 8,
     title: "Sleep and Holistic Wellness",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/12/how-to-get-sleep-and-be-productive-this-holiday-season.png",
-    excerpt: `Sleep plays a crucial role in our overall holistic wellness. It is a fundamental biological need that allows our bodies and minds to restore, rejuvenate, and heal. Here are some key aspects to consider for a holistic approach to sleep and wellness:`,
+    image: "/images/doctor-1.jpg",
+    category: "Wellness",
+    readTime: "6 min read",
+    excerpt:
+      "Sleep plays a crucial role in holistic wellness. It is a fundamental biological need that allows our bodies and minds to restore, rejuvenate, and heal.",
   },
   {
     id: 9,
     title: "Get Enough Sleep This Holiday Season",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/12/how-to-get-sleep-and-be-productive-this-holiday-season.png",
-    excerpt: `Getting enough sleep is crucial for your overall well-being, especially during the holiday season when your schedule might be packed with various activities. It is important to prioritize sleep and ensure you are allowing yourself enough time for rest and rejuvenation. O`,
+    image: "/images/narcolepsy.jpg",
+    category: "Sleep Health",
+    readTime: "3 min read",
+    excerpt:
+      "Getting enough sleep is crucial for your overall wellbeing, especially during the holiday season when your schedule might be packed with various activities.",
   },
   {
     id: 10,
     title: "Maintain a Fun and Balanced Lifestyle",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/11/maintain-a-fun-and-balanced-lifestyle.png",
-    excerpt: `Maintaining a fun and balanced lifestyle is essential for overall well-being. Here are 10 tips to help you achieve just that:`,
+    image: "/images/istockphoto-2161867527-2048x2048.jpg",
+    category: "Lifestyle",
+    readTime: "4 min read",
+    excerpt:
+      "Maintaining a fun and balanced lifestyle is essential for overall wellbeing. Here are 10 actionable tips to help you find harmony between work, play, and rest.",
   },
   {
     id: 11,
     title: "Holistic Wellness Solutions",
-    image:
-      "https://switexas.com/wp-content/uploads/2023/11/holistic-wellness-solutions.png",
-    excerpt: `Holistic wellness is an approach to health and well-being that considers the whole person – body, mind, and spirit. Here are 20 holistic wellness solutions that can help you achieve a balanced and healthy lifestyle:
-`,
+    image: "/images/sleepapnea.jpeg",
+    category: "Wellness",
+    readTime: "7 min read",
+    excerpt:
+      "Holistic wellness is an approach to health that considers the whole person — body, mind, and spirit. Explore 20 solutions for a balanced and healthy lifestyle.",
   },
 ];
 
-export default function BlogLandingPageContent() {
+const categories = ["All", "Sleep Health", "Sleep Disorders", "Wellness", "Lifestyle", "Productivity"];
+
+const categoryColors: Record<string, string> = {
+  "Sleep Health": "bg-emerald-100 text-emerald-700",
+  "Sleep Disorders": "bg-rose-100 text-rose-700",
+  "Wellness": "bg-teal-100 text-teal-700",
+  "Lifestyle": "bg-amber-100 text-amber-700",
+  "Productivity": "bg-blue-100 text-blue-700",
+};
+
+// ── Component ────────────────────────────────────────────────────────
+export default function BlogPage() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filtered =
+    activeCategory === "All"
+      ? blogs
+      : blogs.filter((b) => b.category === activeCategory);
+
+  const [featured, ...rest] = filtered;
+
   return (
     <main className="w-full bg-white">
-      {/* Blog Grid */}
-      <section className="max-w-7xl mx-auto px-6 py-10">
-        <h2 className="text-3xl font-bold text-purple-700 mb-8 text-center">
-          Latest Articles
-        </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogs.map((blog, index) => (
-            <motion.div
-              key={blog.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden group"
-            >
-              {/* Blog Image */}
-              <div className="relative w-full h-52">
-                <Image
-                  src={blog.image}
-                  alt={blog.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
+      {/* Header */}
+      <div className="w-full bg-gray-50">
+        <HomeHeader />
+      </div>
 
-              {/* Blog Content */}
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-gray-800 group-hover:text-purple-700">
-                  {blog.title}
-                </h3>
-                <p className="text-gray-600 text-sm mt-3 line-clamp-3">
-                  {blog.excerpt}
-                </p>
-                <Link
-                  href={`/blog/${blog.id}`}
-                  className="inline-block mt-4 text-purple-700 font-semibold hover:underline"
-                >
-                  Read More →
-                </Link>
-              </div>
-            </motion.div>
-          ))}
+      {/* ── Hero ──────────────────────────────────────────────────── */}
+      <section className="relative w-full overflow-hidden bg-emerald-900 py-20 md:py-28">
+        <div className="absolute -top-20 -left-20 w-80 h-80 bg-emerald-700/40 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-teal-600/30 rounded-full blur-3xl pointer-events-none" />
+        <div
+          className="absolute inset-0 opacity-10 pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-block py-1 px-4 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/30 text-sm font-semibold mb-5 tracking-widest uppercase"
+          >
+            Sleep &amp; Wellness
+          </motion.span>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight"
+          >
+            Our Blog
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="text-emerald-100/90 text-lg md:text-xl max-w-xl mx-auto leading-relaxed"
+          >
+            Expert insights on sleep health, wellness, and lifestyle — written
+            by our board-certified specialists.
+          </motion.p>
         </div>
+      </section>
+
+      {/* ── Body ──────────────────────────────────────────────────── */}
+      <section className="max-w-[90%] lg:max-w-7xl mx-auto py-16">
+
+        {/* Category filter */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex flex-wrap gap-2 mb-12"
+        >
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-5 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
+                activeCategory === cat
+                  ? "bg-emerald-700 text-white border-emerald-700 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200 hover:border-emerald-300 hover:text-emerald-700"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </motion.div>
+
+        {filtered.length === 0 && (
+          <p className="text-center text-slate-400 py-20">No articles in this category yet.</p>
+        )}
+
+        {/* ── Featured post (first card) ── */}
+        {featured && (
+          <motion.div
+            key={featured.id}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-12 group"
+          >
+            <Link href={`/blog/${featured.id}`} className="grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-lg transition-all duration-300">
+              {/* Image */}
+              <div className="relative h-64 md:h-auto min-h-[300px]">
+                <Image
+                  src={featured.image}
+                  alt={featured.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+              </div>
+              {/* Content */}
+              <div className="bg-white p-8 md:p-10 flex flex-col justify-center">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${categoryColors[featured.category] ?? "bg-slate-100 text-slate-600"}`}>
+                    <FaTag className="w-2.5 h-2.5" /> {featured.category}
+                  </span>
+                  <span className="flex items-center gap-1 text-slate-400 text-xs">
+                    <MdAccessTime className="w-3.5 h-3.5" /> {featured.readTime}
+                  </span>
+                </div>
+                <h2 className="text-2xl md:text-3xl font-black text-slate-800 mb-4 leading-snug group-hover:text-emerald-700 transition-colors">
+                  {featured.title}
+                </h2>
+                <p className="text-slate-500 leading-relaxed mb-6 line-clamp-4">
+                  {featured.excerpt}
+                </p>
+                <span className="inline-flex items-center gap-2 text-emerald-700 font-bold text-sm group-hover:gap-3 transition-all duration-200">
+                  Read Article <MdArrowForward className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+          </motion.div>
+        )}
+
+        {/* ── Article grid ── */}
+        {rest.length > 0 && (
+          <>
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-xl font-black text-slate-800">More Articles</h2>
+              <div className="flex-1 h-px bg-slate-100" />
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {rest.map((blog, index) => (
+                <motion.div
+                  key={blog.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.07 }}
+                  className="group"
+                >
+                  <Link
+                    href={`/blog/${blog.id}`}
+                    className="flex flex-col h-full bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-200 transition-all duration-300"
+                  >
+                    {/* Image */}
+                    <div className="relative w-full h-48 overflow-hidden">
+                      <Image
+                        src={blog.image}
+                        alt={blog.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
+                      {/* Category badge on image */}
+                      <span className={`absolute top-3 left-3 inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full backdrop-blur-sm ${categoryColors[blog.category] ?? "bg-white/80 text-slate-600"}`}>
+                        {blog.category}
+                      </span>
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-5 flex flex-col flex-1">
+                      <div className="flex items-center gap-1.5 text-slate-400 text-xs mb-3">
+                        <MdAccessTime className="w-3.5 h-3.5" /> {blog.readTime}
+                      </div>
+                      <h3 className="text-base font-bold text-slate-800 mb-3 leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2">
+                        {blog.title}
+                      </h3>
+                      <p className="text-slate-500 text-sm leading-relaxed line-clamp-3 flex-1">
+                        {blog.excerpt}
+                      </p>
+                      <div className="mt-4 flex items-center gap-1.5 text-emerald-700 text-xs font-bold group-hover:gap-2.5 transition-all duration-200">
+                        Read More <MdArrowForward className="w-3.5 h-3.5" />
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </>
+        )}
       </section>
     </main>
   );

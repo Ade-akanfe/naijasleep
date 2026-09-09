@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 import { createClient } from "@supabase/supabase-js";
@@ -69,7 +69,7 @@ export async function POST(req: Request) {
   // 4. Send email using Resend
   try {
     // await resend.emails.send({
-    //   from: "Admin Login <admin@switexas.com>",
+    //   from: "Admin Login <admin@naijasleep.com>",
     //   to: email,
     //   subject: "Your Admin Login Code",
     //   html: `<p>Your login code is: <strong>${code}</strong></p><p>This code will expire in 1 hour.</p>`,

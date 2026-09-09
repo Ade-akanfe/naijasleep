@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -59,13 +59,13 @@ export default function AuthLandingPage() {
           >
             <Link
               href="/auth#signin"
-              className="bg-purple-700 hover:bg-purple-800 px-8  py-3 rounded-lg font-semibold shadow-lg transition"
+              className="bg-emerald-700 hover:bg-emerald-800 px-8  py-3 rounded-lg font-semibold shadow-sm transition"
             >
               Sign In
             </Link>
             <Link
               href="/signup"
-              className="bg-white text-purple-700 hover:bg-purple-50 px-6 py-3 rounded-lg font-semibold shadow-lg transition"
+              className="bg-white text-emerald-700 hover:bg-emerald-50 px-6 py-3 rounded-lg font-semibold shadow-sm transition"
             >
               Create Account
             </Link>

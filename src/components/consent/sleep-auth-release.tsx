@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -554,7 +554,7 @@ export default function SleepAuthReleaseForm() {
         name="facility"
         placeholder="Hospital/Facility/Practice Name"
         disabled
-        value={"Sleep and Wellness Institute of Texas"}
+        value={"NaijaSleep"}
       />
       <p>May release the above information to</p>
       <Label>Address and Phone</Label>
@@ -633,7 +633,7 @@ export default function SleepAuthReleaseForm() {
 
       <Button
         onClick={handleGeneratePdf}
-        className="w-full bg-purple-600 text-white hover:bg-purple-700 cursor-pointer disabled:bg-purple-400"
+        className="w-full bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer disabled:bg-emerald-400"
       >
         {loading ? "Submitting..." : "Submit"}
       </Button>

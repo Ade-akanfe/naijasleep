@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, DragEvent } from "react";
 import Image from "next/image";
@@ -178,9 +178,9 @@ export default function InsuranceCardUpload() {
       {/* Submit button */}
       <button
         onClick={handleSubmit}
-        className={`w-full py-3 rounded-lg font-semibold transition mb-8 disabled:bg-purple-400 ${
+        className={`w-full py-3 rounded-lg font-semibold transition mb-8 disabled:bg-emerald-400 ${
           file
-            ? "bg-purple-600 text-white hover:bg-purple-700 cursor-pointer"
+            ? "bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
             : "bg-gray-300 text-gray-600 cursor-not-allowed"
         }`}
         disabled={!file || loading}

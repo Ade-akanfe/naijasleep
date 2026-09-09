@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,9 +44,9 @@ export default function ContactPage() {
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
-          className="w-full md:w-1/2 bg-white rounded-xl shadow-lg p-8"
+          className="w-full md:w-1/2 bg-white rounded-xl shadow-sm p-8"
         >
-          <h2 className="text-3xl font-bold text-purple-700 mb-6">
+          <h2 className="text-3xl font-bold text-emerald-700 mb-6">
             Get in Touch
           </h2>
           <p className="text-gray-600 mb-6 text-lg">
@@ -56,40 +56,40 @@ export default function ContactPage() {
           <ul className="space-y-4 text-gray-700 text-lg">
             <li>
               <strong>Office Phone:</strong>{" "}
-              <span className="text-purple-700">281.667.9289</span>
+              <span className="text-emerald-700">281.667.9289</span>
             </li>
             <li>
               <strong>Fax:</strong>{" "}
-              <span className="text-purple-700">281.783.2832</span>
+              <span className="text-emerald-700">281.783.2832</span>
             </li>
             <li>
               <strong>Email:</strong>{" "}
               <a
-                href="mailto:admin@switexas.com"
-                className="text-purple-700 hover:underline"
+                href="mailto:admin@naijasleep.com"
+                className="text-emerald-700 hover:underline"
               >
-                admin@switexas.com
+                admin@naijasleep.com
               </a>
             </li>
             <li className="flex gap-4 mt-6">
               <Link
-                href="https://www.facebook.com/switexas/"
+                href="https://www.facebook.com/NaijaSleep/"
                 aria-label="Facebook"
-                className="text-purple-700 hover:text-purple-900 text-2xl transition"
+                className="text-emerald-700 hover:text-emerald-900 text-2xl transition"
               >
                 <FaFacebookF />
               </Link>
               <Link
                 href="https://x.com/dr4_sleep?t=alJrQjNGvuK2SIEJVFJTYQ&s=09"
                 aria-label="Twitter"
-                className="text-purple-700 hover:text-purple-900 text-2xl transition"
+                className="text-emerald-700 hover:text-emerald-900 text-2xl transition"
               >
                 <FaTwitter />
               </Link>
               <Link
                 href="https://www.instagram.com/sleepdoc22/?igsh=MXd5YWM2Yzh4d2xsMw%3D%3D&utm_source=qr"
                 aria-label="Instagram"
-                className="text-purple-700 hover:text-purple-900 text-2xl transition"
+                className="text-emerald-700 hover:text-emerald-900 text-2xl transition"
               >
                 <FaInstagram />
               </Link>
@@ -102,10 +102,10 @@ export default function ContactPage() {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
-          className="w-full md:w-1/2 bg-white rounded-xl shadow-lg p-8"
+          className="w-full md:w-1/2 bg-white rounded-xl shadow-sm p-8"
         >
           <h2
-            className="text-3xl font-bold text-purple-700 mb-6"
+            className="text-3xl font-bold text-emerald-700 mb-6"
             id="contact-form"
           >
             Send Us a Message
@@ -156,7 +156,7 @@ export default function ContactPage() {
             {/* Submit Button */}
             <Button
               type="submit"
-              className="w-full h-14 text-lg bg-purple-700 hover:bg-purple-800"
+              className="w-full h-14 text-lg bg-emerald-700 hover:bg-emerald-800"
             >
               Send Message
             </Button>

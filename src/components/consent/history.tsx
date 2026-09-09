@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import jsPDF from "jspdf";
@@ -1415,7 +1415,7 @@ export default function SleepHistoryForm() {
           type="button"
           onClick={handleDownloadPDF}
           disabled={loading}
-          className="px-6 py-2 bg-purple-600 text-white font-semibold rounded-md shadow hover:bg-purple-700"
+          className="px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md shadow hover:bg-emerald-700"
         >
           {loading ? "Submitting..." : "Submit"}
         </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -75,7 +75,7 @@ export default function ConsentHomepage() {
   if (loading)
     return (
       <div className="flex items-center justify-center h-[80vh]">
-        <Loader className="animate-spin text-purple-600" size={32} />
+        <Loader className="animate-spin text-emerald-600" size={32} />
       </div>
     );
 

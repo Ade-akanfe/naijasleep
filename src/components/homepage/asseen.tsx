@@ -13,19 +13,19 @@ export default function AsSeen() {
   ];
 
   return (
-    <section className="bg-gray-50 py-12">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 text-center">
+    <section className="bg-emerald-50/60 py-12">
+      <div className="mx-auto max-w-6xl px-6 text-center sm:px-10">
         <motion.h3
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: false, amount: 0.5 }}
-          className="text-2xl sm:text-3xl font-bold text-gray-800 mb-10"
+          className="mb-10 text-2xl font-bold text-emerald-900 sm:text-3xl"
         >
-          As Seen On
+          Trusted by wellness communities
         </motion.h3>
 
-        <div className="flex flex-wrap justify-center items-center gap-8">
+        <div className="flex flex-wrap items-center justify-center gap-8">
           {logos.map((src, i) => (
             <motion.div
               key={i}
@@ -40,14 +40,14 @@ export default function AsSeen() {
                 delay: i * 0.2,
               }}
               viewport={{ once: false, amount: 0.5 }}
-              className="h-12 w-auto grayscale hover:grayscale-0 transition duration-300 bg-gray-500"
+              className="h-24 w-auto rounded-xl p-3 shadow-sm transition duration-300 hover:grayscale-0"
             >
               <Image
                 src={src}
                 alt={`Brand ${i + 1}`}
-                width={120}
-                height={48}
-                className="object-contain h-full w-auto"
+                width={500}
+                height={508}
+                className="h-full w-full object-contain bg-green-500"
               />
             </motion.div>
           ))}

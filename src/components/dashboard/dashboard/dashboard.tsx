@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Loader } from "lucide-react";
@@ -69,7 +69,7 @@ export default function Dashboard() {
   if (loading)
     return (
       <div className="flex items-center justify-center h-[80vh]">
-        <Loader className="animate-spin text-purple-600" size={32} />
+        <Loader className="animate-spin text-emerald-600" size={32} />
       </div>
     );
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createClient } from "@/utils/supabase/client";
 import { Loader } from "lucide-react";
@@ -62,7 +62,7 @@ const AdminGuard = ({ children }: Props) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <Loader className="animate-spin text-purple-600" size={32} />
+        <Loader className="animate-spin text-emerald-600" size={32} />
       </div>
     );
   }

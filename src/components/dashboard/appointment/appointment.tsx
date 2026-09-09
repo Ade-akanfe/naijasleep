@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
@@ -219,7 +219,7 @@ export default function ClientAppointments() {
                 <>
                   <Link
                     href={`/bookings/reschedule?id=${appt.id}`}
-                    className="bg-purple-500 text-white px-3 py-1 rounded-md text-sm text-center hover:bg-purple-600 font-semibold"
+                    className="bg-emerald-500 text-white px-3 py-1 rounded-md text-sm text-center hover:bg-emerald-600 font-semibold"
                   >
                     Reschedule
                   </Link>

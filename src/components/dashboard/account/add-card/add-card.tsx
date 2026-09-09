@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
@@ -146,7 +146,7 @@ function CardForm() {
         type="submit"
         disabled={!stripe || loading}
         className={`${
-          loading ? "bg-gray-400" : "bg-purple-600 hover:bg-purple-700"
+          loading ? "bg-gray-400" : "bg-emerald-600 hover:bg-emerald-700"
         } text-white px-4 py-2 rounded-md w-full font-semibold cursor-pointer`}
       >
         {loading ? "Saving..." : "Save Card"}
@@ -155,7 +155,7 @@ function CardForm() {
       {/* Powered by Stripe */}
       <div className="flex items-center justify-center gap-2 text-gray-500 text-sm mt-4">
         <span>Powered by</span>
-        <FaStripe className="text-purple-600 text-lg" size={40} />
+        <FaStripe className="text-emerald-600 text-lg" size={40} />
       </div>
     </form>
   );

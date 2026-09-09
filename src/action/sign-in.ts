@@ -16,6 +16,8 @@ export async function SignInAccount(formData: FormData, admin?: boolean) {
     password,
   });
 
+  console.log(error, "Ademola");
+
   if (error) {
     console.error("Sign-in Error:", error);
     return { message: error.message, success: false };

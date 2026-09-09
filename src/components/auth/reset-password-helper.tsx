@@ -18,7 +18,6 @@ import {
 import { createClient } from "@/utils/supabase/client";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 
 const emailSchema = z.object({
@@ -86,7 +85,7 @@ export default function ResetPasswordPageHelper() {
     setIsLoading(true);
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `https://www.switexas.com/auth/reset-password`,
+      redirectTo: `https://www.naijasleep.com/auth/reset-password`,
     });
 
     setIsLoading(false);
@@ -152,7 +151,7 @@ export default function ResetPasswordPageHelper() {
           </p>
           <Button
             onClick={ClickedReset}
-            className="inline-block bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-xl transition"
+            className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-6 rounded-xl transition"
           >
             Back to Reset Password
           </Button>
@@ -162,130 +161,169 @@ export default function ResetPasswordPageHelper() {
   }
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden flex">
+    <div className="w-full py-8 sm:py-12 md:py-16 px-4 sm:px-6 flex items-center justify-center">
       <motion.div
-        initial={{ scale: 1 }}
-        animate={{ scale: 1.1 }}
-        transition={{ duration: 8, repeat: Infinity, repeatType: "reverse" }}
-        className="absolute inset-0"
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl border border-slate-100 bg-white grid lg:grid-cols-12 min-h-[560px]"
       >
-        <Image
-          src="https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg"
-          alt="Auth Background"
-          fill
-          className="object-cover"
-          priority
-        />
-      </motion.div>
-      <div className="absolute inset-0 bg-black/50"></div>
+        {/* Left Column: Brand Info */}
+        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 p-8 sm:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute -top-20 -left-20 w-64 h-64 bg-emerald-600/25 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-teal-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div
+            className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{
+              backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
+          />
 
-      <div className="relative z-10 flex flex-col lg:flex-row w-full">
-        <div className="flex justify-center items-center lg:w-1/2 w-full text-center px-8 py-12">
-          <div className="text-white max-w-lg">
-            <motion.h1
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              className="text-4xl md:text-5xl font-bold mb-6"
-            >
-              Reset Your Password
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 1 }}
-              className="text-lg md:text-xl mb-8"
-            >
-              Can’t remember your password? No worries, we can help you reset
-              it.
-            </motion.p>
+          <div className="relative z-10 space-y-6">
+            <div className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+              <span>🇳🇬</span>
+              <span>Account Security</span>
+            </div>
+
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                {showResetForm ? "Create New Password" : "Reset Your Password"}
+              </h1>
+              <p className="text-emerald-100/80 text-sm sm:text-base leading-relaxed mt-3">
+                {showResetForm
+                  ? "Enter a strong new password below to secure your patient account."
+                  : "Can't remember your password? Enter your email address and we'll send you a secure recovery link."}
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+              🔒 Your patient privacy is fully encrypted and protected under healthcare privacy standards.
+            </div>
+          </div>
+
+          <div className="relative z-10 pt-8 border-t border-emerald-800/60 mt-8">
             <Link
               href="/auth"
-              className="hidden lg:inline-block bg-white text-purple-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-emerald-300 transition-colors"
             >
-              Sign-in Instead
+              <span>← Back to Sign In</span>
             </Link>
           </div>
         </div>
-        <div className="flex justify-center items-center w-full lg:w-3/5 p-6">
-          <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
-            <h1 className="text-2xl font-semibold text-center text-purple-700 mb-6">
-              {showResetForm ? "Set New Password" : "Reset Password"}
-            </h1>
 
-            {showResetForm ? (
-              <Form {...passwordForm}>
-                <form
-                  onSubmit={passwordForm.handleSubmit(handleNewPassword)}
-                  className="space-y-5"
-                >
-                  <FormField
-                    control={passwordForm.control}
-                    name="password"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>New Password</FormLabel>
-                        <FormControl>
-                          <Input type="password" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={passwordForm.control}
-                    name="confirmPassword"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Confirm Password</FormLabel>
-                        <FormControl>
-                          <Input type="password" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <Button className="w-full bg-purple-700" disabled={isLoading}>
-                    {isLoading ? "Updating..." : "Update Password"}
-                  </Button>
-                </form>
-              </Form>
-            ) : (
-              <Form {...emailForm}>
-                <form
-                  onSubmit={emailForm.handleSubmit(sendResetEmail)}
-                  className="space-y-5"
-                >
-                  <FormField
-                    control={emailForm.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input type="email" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="text-right">
-                    <Link
-                      href="/auth"
-                      className="text-sm text-black/60 hover:underline hover:text-black/80"
-                    >
-                      Sign-in instead
-                    </Link>
-                  </div>
-                  <Button className="w-full bg-purple-700" disabled={isLoading}>
-                    {isLoading ? "Sending..." : "Send Reset Email"}
-                  </Button>
-                </form>
-              </Form>
-            )}
+        {/* Right Column: Form */}
+        <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center bg-white">
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+              {showResetForm ? "Set New Password" : "Recover Password"}
+            </h2>
+            <p className="text-slate-500 text-sm mt-1.5">
+              {showResetForm
+                ? "Choose a secure password of at least 6 characters."
+                : "We will email you a secure link to reset your account credentials."}
+            </p>
           </div>
+
+          {showResetForm ? (
+            <Form {...passwordForm}>
+              <form
+                onSubmit={passwordForm.handleSubmit(handleNewPassword)}
+                className="space-y-5"
+              >
+                <FormField
+                  control={passwordForm.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        New Password
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="password"
+                          placeholder="••••••••"
+                          className="h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs text-rose-500" />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={passwordForm.control}
+                  name="confirmPassword"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Confirm New Password
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="password"
+                          placeholder="••••••••"
+                          className="h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs text-rose-500" />
+                    </FormItem>
+                  )}
+                />
+                <Button
+                  className="w-full h-12 text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl shadow-md shadow-emerald-700/20 transition-all duration-200 disabled:opacity-60 cursor-pointer"
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Updating Password..." : "Update Password"}
+                </Button>
+              </form>
+            </Form>
+          ) : (
+            <Form {...emailForm}>
+              <form
+                onSubmit={emailForm.handleSubmit(sendResetEmail)}
+                className="space-y-5"
+              >
+                <FormField
+                  control={emailForm.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Registered Email
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          placeholder="name@example.com"
+                          className="h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs text-rose-500" />
+                    </FormItem>
+                  )}
+                />
+                <div className="flex items-center justify-between text-xs pt-1">
+                  <Link
+                    href="/auth"
+                    className="text-emerald-700 hover:text-emerald-800 font-semibold hover:underline"
+                  >
+                    Remember your password? Sign In
+                  </Link>
+                </div>
+                <Button
+                  className="w-full h-12 text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl shadow-md shadow-emerald-700/20 transition-all duration-200 disabled:opacity-60 cursor-pointer"
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Sending Recovery Link..." : "Send Reset Email"}
+                </Button>
+              </form>
+            </Form>
+          )}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

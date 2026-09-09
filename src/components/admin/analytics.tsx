@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
@@ -173,7 +173,7 @@ const AnalyticsPage = () => {
     if (loading || !data) {
         return (
             <div className="flex flex-col items-center justify-center h-[60vh]">
-                <Loader2 className="animate-spin text-purple-600 mb-4" size={48} />
+                <Loader2 className="animate-spin text-emerald-600 mb-4" size={48} />
                 <p className="text-gray-500 font-medium">Gathering insights...</p>
             </div>
         );
@@ -190,7 +190,7 @@ const AnalyticsPage = () => {
 
     const stats = [
         { id: "users", label: "Total Registered Users", value: data.totalUsers, icon: Users, color: "text-blue-600", bg: "bg-blue-100" },
-        { id: "bookings", label: "Total Bookings", value: data.totalBookings, icon: CalendarCheck, color: "text-purple-600", bg: "bg-purple-100" },
+        { id: "bookings", label: "Total Bookings", value: data.totalBookings, icon: CalendarCheck, color: "text-emerald-600", bg: "bg-emerald-100" },
         { id: "booked_users", label: "Unique Booked Users", value: data.uniqueBookedUsers, icon: UserCheck, color: "text-green-600", bg: "bg-green-100" },
     ];
 
@@ -214,7 +214,7 @@ const AnalyticsPage = () => {
                         onClick={() => handleCardClick(stat.id as "users" | "bookings" | "booked_users")}
                         className="cursor-pointer"
                     >
-                        <Card className={`hover:shadow-md transition-all ${activeDetail === stat.id ? "ring-2 ring-purple-500 shadow-lg" : ""}`}>
+                        <Card className={`hover:shadow-md transition-all ${activeDetail === stat.id ? "ring-2 ring-purple-500 shadow-sm" : ""}`}>
                             <CardContent className="pt-6">
                                 <div className="flex items-center justify-between">
                                     <div className={`p-3 rounded-xl ${stat.bg}`}>
@@ -256,7 +256,7 @@ const AnalyticsPage = () => {
                     <Card className="h-full">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2 text-lg">
-                                <TrendingUp size={20} className="text-purple-600" />
+                                <TrendingUp size={20} className="text-emerald-600" />
                                 Monthly Trends
                             </CardTitle>
                         </CardHeader>
@@ -272,7 +272,7 @@ const AnalyticsPage = () => {
                                                     initial={{ height: 0 }}
                                                     animate={{ height }}
                                                     transition={{ duration: 0.8, delay: 0.5 + (idx * 0.1) }}
-                                                    className="w-full bg-purple-500 rounded-t-sm group-hover:bg-purple-600 transition-colors relative"
+                                                    className="w-full bg-emerald-500 rounded-t-sm group-hover:bg-emerald-600 transition-colors relative"
                                                 >
                                                     <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
                                                         {trend.count}
@@ -315,7 +315,7 @@ const AnalyticsPage = () => {
                             <div className="space-y-2">
                                 <div className="flex justify-between text-xs">
                                     <div className="flex items-center gap-2">
-                                        <Stethoscope size={14} className="text-purple-500" />
+                                        <Stethoscope size={14} className="text-emerald-500" />
                                         <span>Telemedicine</span>
                                     </div>
                                     <span className="font-bold">{data.clinicTypeBreakdown.telemedicine}</span>
@@ -325,7 +325,7 @@ const AnalyticsPage = () => {
                                         initial={{ width: 0 }}
                                         animate={{ width: `${data.totalBookings > 0 ? (data.clinicTypeBreakdown.telemedicine / data.totalBookings) * 100 : 0}%` }}
                                         transition={{ duration: 1, delay: 0.8 }}
-                                        className="h-full bg-purple-500"
+                                        className="h-full bg-emerald-500"
                                     />
                                 </div>
                             </div>
@@ -336,11 +336,11 @@ const AnalyticsPage = () => {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.6 }}
-                        className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl p-5 text-white shadow-lg overflow-hidden relative"
+                        className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl p-5 text-white shadow-sm overflow-hidden relative"
                     >
                         <div className="relative z-10">
                             <h3 className="text-md font-bold mb-1">Insights 💡</h3>
-                            <p className="text-xs text-purple-100 leading-relaxed">
+                            <p className="text-xs text-emerald-100 leading-relaxed">
                                 {data.uniqueBookedUsers < data.totalUsers / 2
                                     ? "A significant portion of your users haven't booked yet. Consider an engagement nudge!"
                                     : "Great engagement! More than half of your registered users have made a booking."}
@@ -374,7 +374,7 @@ const AnalyticsPage = () => {
                         <CardContent>
                             {detailLoading ? (
                                 <div className="flex justify-center py-10">
-                                    <Loader2 className="animate-spin text-purple-500" />
+                                    <Loader2 className="animate-spin text-emerald-500" />
                                 </div>
                             ) : (
                                 <div className="space-y-4">
@@ -416,7 +416,7 @@ const AnalyticsPage = () => {
                                                                         })()}
                                                                     </td>
                                                                     <td className="px-6 py-4">
-                                                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${bookingItem.clinic_type === "clinic" ? "bg-blue-100 text-blue-700" : "bg-purple-100 text-purple-700"
+                                                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${bookingItem.clinic_type === "clinic" ? "bg-blue-100 text-blue-700" : "bg-emerald-100 text-emerald-700"
                                                                             }`}>
                                                                             {bookingItem.clinic_type}
                                                                         </span>
@@ -451,7 +451,7 @@ const AnalyticsPage = () => {
                                             <button
                                                 disabled={currentPage === totalPages}
                                                 onClick={() => setCurrentPage(p => p + 1)}
-                                                className="px-4 py-2 text-sm bg-purple-100 text-purple-700 hover:bg-purple-200 rounded-md disabled:opacity-50 transition-colors font-semibold"
+                                                className="px-4 py-2 text-sm bg-emerald-100 text-emerald-700 hover:bg-emerald-200 rounded-md disabled:opacity-50 transition-colors font-semibold"
                                             >
                                                 Next
                                             </button>

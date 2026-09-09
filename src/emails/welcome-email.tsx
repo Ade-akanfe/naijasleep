@@ -1,4 +1,4 @@
-
+﻿
 import {
   Html,
   Head,
@@ -15,7 +15,7 @@ import {
 import React from "react";
 
 const logoUrl =
-  "https://switexas.com/wp-content/uploads/2023/10/switexas-logo-transparent.png";
+  "/images/naijasleep-logo.png";
 
 export default function WelcomeEmail({
   name,
@@ -49,7 +49,7 @@ export default function WelcomeEmail({
           </Text>
 
           <Section style={{ textAlign: "center", marginTop: 30 }}>
-            <a href="https://switexas.com/dashboard" style={button}>
+            <a href="https://naijasleep.com/dashboard" style={button}>
               Visit Your Dashboard
             </a>
           </Section>
@@ -58,7 +58,7 @@ export default function WelcomeEmail({
 
           <Text style={footer}>
             If you have any questions, feel free to reply to this email or visit
-            our <Link href="https://switexas.com/contact">contact page</Link>.
+            our <Link href="https://naijasleep.com/contact">contact page</Link>.
           </Text>
 
           <Text style={footer}>Sweet Texas Sleep Institute © 2025</Text>

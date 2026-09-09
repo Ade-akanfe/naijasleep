@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const resources = [
   {
     title: "Sleep hygiene tips",
-    href: "/document/SWITEXAS-Sleep-Hygiene-Leaflet.pdf",
+    href: "/document/NAIJASLEEP-Sleep-Hygiene-Leaflet.pdf",
   },
   {
     title: "Patient Instruction – Sleep Study",

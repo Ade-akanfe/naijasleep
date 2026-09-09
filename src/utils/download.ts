@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -18,7 +18,7 @@ const generatePDFReport = async (appt: PastAppointment) => {
 
   // Company Info & Logo
   const companyName = "Sleep and Wellness Institute";
-  const companyEmail = "admin@switexas.com";
+  const companyEmail = "admin@naijasleep.com";
   const companyPhone = "281.667.9289";
   const companyAddress = "123 Wellness Ave, Texas, USA";
   const logoUrl = "/images/logo.jpg";

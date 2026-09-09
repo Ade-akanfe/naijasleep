@@ -1,106 +1,108 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { MdDownload } from "react-icons/md";
 
 const downloadableResources = [
   {
-    doc: "/document/SWITEXAS-Sleep-Hygiene-Leaflet.pdf",
+    doc: "/document/NAIJASLEEP-Sleep-Hygiene-Leaflet.pdf",
     text: "Healthy Sleep Habits",
-    src: "https://switexas.com/wp-content/uploads/2023/10/healthy-sleep-habits.png",
+    desc: "A practical guide to building routines that promote restful, restorative sleep.",
   },
   {
     doc: "/document/SWIT-STUDY-PRESLEEP.pdf",
     text: "Home Sleep Study Pre-Sleep Questionnaire",
-    src: "https://switexas.com/wp-content/uploads/2023/10/home-sleep-study.png",
+    desc: "Complete this form before your home sleep study for accurate results.",
   },
   {
     doc: "/document/patient-instruction-sleep-study.pdf",
     text: "Patient Instruction – Sleep Study",
-    src: "https://switexas.com/wp-content/uploads/2023/10/patient-instruction.png",
+    desc: "Step-by-step instructions to prepare for your overnight sleep study.",
   },
   {
     doc: "/document/patient-sleep-study-checklist.pdf",
     text: "Patient Sleep Study Checklist",
-    src: "https://switexas.com/wp-content/uploads/2023/10/patient-sleep-study-checklist.png",
+    desc: "A handy checklist of everything you need to bring on study night.",
   },
   {
     doc: "/document/sleep-hygiene.pdf",
     text: "Sleep Hygiene",
-    src: "https://switexas.com/wp-content/uploads/2023/10/sleep-hygiene.png",
+    desc: "Evidence-based tips and habits to improve your overall sleep quality.",
   },
   {
-    doc: "/document/SWITEXAS-Sleep-Diary.pdf",
-    text: "Sleep Diary ",
-    src: "https://switexas.com/wp-content/uploads/2023/10/sleep-diary.png",
+    doc: "/document/NAIJASLEEP-Sleep-Diary.pdf",
+    text: "Sleep Diary",
+    desc: "Track your sleep patterns over time to help your care team spot trends.",
   },
-
   {
     doc: "/document/SWIT-Epworth.pdf",
     text: "Epworth Sleepiness Scale",
-    src: "https://switexas.com/wp-content/uploads/2025/04/sleepiness-scale.jpg",
+    desc: "Measure your level of daytime sleepiness with this clinical assessment.",
   },
   {
     doc: "/document/SWIT-STOP-BANG.pdf",
     text: "Stop Bang",
-    src: "https://switexas.com/wp-content/uploads/2025/04/stop-bang.jpg",
+    desc: "A quick screening tool used to identify risk of obstructive sleep apnea.",
   },
 ];
 
 export default function DownloadableResources() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
-      <motion.h2
+    <section>
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="text-3xl font-bold text-purple-700 mb-6"
+        className="mb-10"
       >
-        Downloadable Resources
-      </motion.h2>
+        <span className="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-3">
+          <MdDownload className="w-4 h-4" /> Section 03
+        </span>
+        <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">
+          Downloadable Resources
+        </h2>
+        <p className="text-slate-500 max-w-2xl leading-relaxed">
+          Access important forms and guides for better sleep and health — click
+          any card to open the PDF.
+        </p>
+      </motion.div>
 
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        viewport={{ once: true }}
-        className="text-gray-600 mb-10"
-      >
-        Access important forms and guides for better sleep and health:
-      </motion.p>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {downloadableResources.map((item, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ amount: 0.2 }}
-            transition={{ duration: 0.6, delay: index * 0.05 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.4, delay: index * 0.06 }}
           >
             <Link
               href={item.doc}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden"
+              className="group flex flex-col h-full bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 rounded-2xl p-5 transition-all duration-200"
             >
-              {/* Image Preview */}
-              <div className="relative w-full h-56">
-                <Image
-                  src={item.src}
-                  alt={item.text}
-                  fill
-                  priority
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+              {/* Icon */}
+              <div className="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-200 shrink-0">
+                <MdDownload className="w-5 h-5" />
               </div>
-              {/* Text */}
-              <div className="p-4 text-center">
-                <h3 className="text-gray-800 font-semibold text-lg group-hover:text-purple-700">
-                  {item.text}
-                </h3>
+
+              {/* Title */}
+              <h3 className="text-slate-800 font-semibold text-sm leading-snug mb-2 group-hover:text-emerald-700 transition-colors">
+                {item.text}
+              </h3>
+
+              {/* Description */}
+              <p className="text-slate-400 text-xs leading-relaxed flex-1">
+                {item.desc}
+              </p>
+
+              {/* Download label */}
+              <div className="mt-4 flex items-center gap-1.5 text-emerald-600 text-xs font-semibold group-hover:gap-2.5 transition-all duration-200">
+                <MdDownload className="w-3.5 h-3.5" />
+                Open PDF
               </div>
             </Link>
           </motion.div>

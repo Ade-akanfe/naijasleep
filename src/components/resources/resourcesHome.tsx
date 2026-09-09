@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
-import {  FaBook, FaCalculator } from "react-icons/fa";
+import { FaBook, FaCalculator, FaExternalLinkAlt } from "react-icons/fa";
+import { MdHealthAndSafety, MdOutlineAssessment, MdDownload } from "react-icons/md";
 import HomeHeader from "../homepage/header";
 import DownloadableResources from "./downloadable-resources";
 
@@ -10,18 +10,59 @@ const calculators = [
   {
     title: "Body Mass Index (BMI)",
     url: "https://www.nhlbi.nih.gov/calculate-your-bmi",
+    desc: "Calculate your BMI to understand healthy weight ranges.",
   },
   {
     title: "Epworth Sleepiness Scale (ESS)",
     url: "https://www.mdapp.co/epworth-sleepiness-scale-calculator-201/",
+    desc: "Measure your daytime sleepiness with this standard clinical tool.",
   },
   {
     title: "Calorie Calculator",
     url: "https://www.calculator.net/calorie-calculator.html",
+    desc: "Estimate your daily caloric needs based on activity level.",
   },
   {
     title: "STOP-BANG Calculator",
     url: "https://www.mdcalc.com/calc/3992/stop-bang-score-obstructive-sleep-apnea",
+    desc: "Screen for obstructive sleep apnea risk with this validated tool.",
+  },
+];
+
+const questionnaires = [
+  "Patient Health Questionnaire",
+  "SF-36 Questionnaire",
+  "Eating Attitude Test (EAT 26)",
+  "Send Your Testimonials",
+];
+
+const whyQuestionnaires = [
+  {
+    title: "Assessment & Risk Management",
+    desc: "Help healthcare professionals evaluate overall health and identify potential risks or conditions.",
+  },
+  {
+    title: "Efficient & Accurate",
+    desc: "Streamline data collection, saving time and ensuring accurate information for diagnosis.",
+  },
+  {
+    title: "Early Detection & Prevention",
+    desc: "Aid in identifying health issues early and facilitating timely interventions.",
+  },
+];
+
+const whyCalculators = [
+  {
+    title: "Health Assessment",
+    desc: "By inputting specific measurements, individuals obtain valuable information about their health status.",
+  },
+  {
+    title: "Monitoring Progress",
+    desc: "Enable individuals to make necessary adjustments and stay committed to long-term health improvement.",
+  },
+  {
+    title: "Risk Evaluation",
+    desc: "Help assess the risk of developing certain health conditions, prompting healthier choices.",
   },
 ];
 
@@ -33,118 +74,224 @@ export default function ResourcesPage() {
         <HomeHeader />
       </div>
 
-      {/* Hero Section */}
-      <section className="relative w-full h-[400px]">
-        <Image
-          src="https://switexas.com/wp-content/uploads/2023/09/pexels-photo-7241292.jpeg"
-          alt="Resources Hero"
-          layout="fill"
-          className="object-cover"
-          priority
+      {/* Hero Section — no image, pure design */}
+      <section className="relative w-full overflow-hidden bg-emerald-900 py-20 md:py-28">
+        {/* Decorative blobs */}
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-700/40 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-teal-600/30 rounded-full blur-3xl pointer-events-none" />
+        {/* Dot grid overlay */}
+        <div
+          className="absolute inset-0 opacity-10 pointer-events-none"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, #fff 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
         />
-        <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="text-white text-4xl md:text-6xl font-bold text-center"
+            transition={{ duration: 0.5 }}
+            className="inline-block py-1 px-4 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/30 text-sm font-semibold mb-5 tracking-widest uppercase"
           >
-            Resources
+            Sleep Health Hub
+          </motion.span>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight"
+          >
+            Resources &amp; Tools
           </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="text-emerald-100/90 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
+          >
+            Everything you need to understand, assess, and improve your sleep
+            health — questionnaires, calculators, and downloadable guides all in
+            one place.
+          </motion.p>
+
+          {/* Quick jump pills */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="flex flex-wrap justify-center gap-3 mt-10"
+          >
+            {[
+              { label: "Questionnaires", icon: <MdOutlineAssessment className="w-4 h-4" />, href: "#questionnaires" },
+              { label: "Calculators", icon: <FaCalculator className="w-3.5 h-3.5" />, href: "#calculators" },
+              { label: "Downloads", icon: <MdDownload className="w-4 h-4" />, href: "#downloads" },
+            ].map((pill) => (
+              <a
+                key={pill.label}
+                href={pill.href}
+                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-medium px-5 py-2 rounded-full transition-all duration-200 backdrop-blur-sm"
+              >
+                {pill.icon}
+                {pill.label}
+              </a>
+            ))}
+          </motion.div>
         </div>
       </section>
 
-      {/* Content Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16 space-y-16">
-        {/* Section 1: Health Questionnaires */}
-        <div>
-          <h2 className="text-3xl font-bold text-purple-700 mb-4">
-            Health Questionnaires
-          </h2>
-          <p className="text-gray-600 mb-4">
-            Health questionnaires are important for the following reasons:
-          </p>
-          <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-            <li>
-              <strong>Assessment and Risk Management:</strong> They help
-              healthcare professionals evaluate overall health and identify
-              potential risks or conditions.
-            </li>
-            <li>
-              <strong>Efficient and Accurate:</strong> Questionnaires streamline
-              data collection, saving time and ensuring accurate information for
-              diagnosis.
-            </li>
-            <li>
-              <strong>Early Detection and Prevention:</strong> They aid in
-              identifying health issues early and facilitating timely
-              interventions and prevention strategies.
-            </li>
-          </ul>
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              "Patient Health Questionnaire",
-              "SF-36 Questionnaire",
-              "Eating Attitude Test (EAT 26)",
-              "Send Your Testimonials",
-            ].map((item, index) => (
-              <li
-                key={index}
-                className="bg-white shadow-lg rounded-xl p-6 flex items-center gap-4 hover:shadow-xl transition"
+      {/* Content */}
+      <section className="max-w-[90%] lg:max-w-7xl mx-auto py-20 space-y-24">
+
+        {/* ── Section 1: Health Questionnaires ── */}
+        <div id="questionnaires">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-10"
+          >
+            <span className="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-3">
+              <MdOutlineAssessment className="w-4 h-4" /> Section 01
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">
+              Health Questionnaires
+            </h2>
+            <p className="text-slate-500 max-w-2xl leading-relaxed">
+              Health questionnaires are vital tools that help clinicians gather
+              accurate data quickly, enabling better diagnosis and personalised
+              care.
+            </p>
+          </motion.div>
+
+          {/* Why cards */}
+          <div className="grid md:grid-cols-3 gap-6 mb-10">
+            {whyQuestionnaires.map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-6"
               >
-                <FaBook className="text-purple-600 text-2xl" />
-                <span className="text-gray-800 font-medium">{item}</span>
-              </li>
+                <div className="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-4">
+                  <MdHealthAndSafety className="w-5 h-5" />
+                </div>
+                <h3 className="font-bold text-slate-800 mb-2">{item.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Questionnaire items */}
+          <ul className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {questionnaires.map((item, index) => (
+              <motion.li
+                key={index}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.07 }}
+                className="bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 rounded-2xl p-5 flex items-center gap-4 transition-all duration-200 cursor-pointer group"
+              >
+                <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-emerald-100 transition-colors">
+                  <FaBook className="w-4 h-4" />
+                </div>
+                <span className="text-slate-700 font-medium text-sm leading-snug">{item}</span>
+              </motion.li>
             ))}
           </ul>
         </div>
 
-        {/* Section 2: Health Calculators */}
-        <div>
-          <h2 className="text-3xl font-bold text-purple-700 mb-4">
-            Health Calculators
-          </h2>
-          <p className="text-gray-600 mb-4">
-            Health calculators are very beneficial and here’s why:
-          </p>
-          <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-            <li>
-              <strong>Health Assessment:</strong> By inputting specific
-              measurements, individuals can obtain valuable information about
-              their health status.
-            </li>
-            <li>
-              <strong>Monitoring Progress:</strong> Calculators enable
-              individuals to make necessary adjustments and stay committed to
-              long-term health improvement.
-            </li>
-            <li>
-              <strong>Risk Evaluation:</strong> They help assess the risk of
-              developing certain health conditions or diseases, prompting people
-              to pursue medical advice and adopt healthier choices.
-            </li>
-          </ul>
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Divider */}
+        <div className="border-t border-slate-100" />
+
+        {/* ── Section 2: Health Calculators ── */}
+        <div id="calculators">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-10"
+          >
+            <span className="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-3">
+              <FaCalculator className="w-3.5 h-3.5" /> Section 02
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">
+              Health Calculators
+            </h2>
+            <p className="text-slate-500 max-w-2xl leading-relaxed">
+              Use these validated calculators to assess your health metrics, track
+              progress, and understand your risk profile.
+            </p>
+          </motion.div>
+
+          {/* Why cards */}
+          <div className="grid md:grid-cols-3 gap-6 mb-10">
+            {whyCalculators.map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="bg-blue-50/60 border border-blue-100 rounded-2xl p-6"
+              >
+                <div className="w-9 h-9 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4">
+                  <FaCalculator className="w-4 h-4" />
+                </div>
+                <h3 className="font-bold text-slate-800 mb-2">{item.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Calculator cards */}
+          <ul className="grid md:grid-cols-2 gap-5">
             {calculators.map((item, index) => (
-              <li key={index}>
+              <motion.li
+                key={index}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+              >
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white shadow-lg rounded-xl p-6 flex items-center gap-4 hover:shadow-xl transition hover:bg-purple-50"
+                  className="group flex items-start gap-4 bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 rounded-2xl p-5 transition-all duration-200"
                 >
-                  <FaCalculator className="text-purple-600 text-2xl" />
-                  <span className="text-gray-800 font-medium">
-                    {item.title}
-                  </span>
+                  <div className="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-200">
+                    <FaCalculator className="w-4 h-4" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-800 font-semibold text-sm leading-snug group-hover:text-emerald-700 transition-colors">
+                        {item.title}
+                      </span>
+                      <FaExternalLinkAlt className="w-3 h-3 text-slate-300 group-hover:text-emerald-500 shrink-0 transition-colors" />
+                    </div>
+                    <p className="text-slate-400 text-xs mt-1 leading-relaxed">{item.desc}</p>
+                  </div>
                 </a>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
 
-        {/* Section 3: Downloadable Resources */}
-        <DownloadableResources />
+        {/* Divider */}
+        <div className="border-t border-slate-100" />
+
+        {/* ── Section 3: Downloadable Resources ── */}
+        <div id="downloads">
+          <DownloadableResources />
+        </div>
       </section>
     </main>
   );

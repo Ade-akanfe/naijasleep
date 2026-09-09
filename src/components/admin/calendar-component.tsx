@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import {
@@ -184,7 +184,7 @@ export default function AdminCalendarPageComponent() {
       case "consultation":
         return "bg-blue-100 text-blue-800";
       case "follow-up":
-        return "bg-purple-100 text-purple-800";
+        return "bg-emerald-100 text-emerald-800";
       case "sleep-study":
         return "bg-indigo-100 text-indigo-800";
       default:
@@ -198,7 +198,7 @@ export default function AdminCalendarPageComponent() {
       case "clinic":
         return "bg-blue-100 text-blue-800 px-2";
       case "telemedicine":
-        return "bg-purple-100 text-purple-800 px-2";
+        return "bg-emerald-100 text-emerald-800 px-2";
       default:
         return "bg-gray-100 text-gray-800";
     }
@@ -346,7 +346,7 @@ export default function AdminCalendarPageComponent() {
                     selectedDate &&
                       format(date, "yyyy-MM-dd") ===
                         format(selectedDate, "yyyy-MM-dd") &&
-                      "bg-purple-100"
+                      "bg-emerald-100"
                   )}
                   onClick={() => setSelectedDate(date)}
                 >
@@ -404,7 +404,7 @@ export default function AdminCalendarPageComponent() {
               <CardContent>
                 {isLoading ? (
                   <div className="text-center py-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto"></div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mx-auto"></div>
                     <p className="mt-2 text-gray-600">
                       Loading appointments...
                     </p>

@@ -9,9 +9,9 @@ export const metadata = AboutMetadata;
 export default function AboutPage() {
   return (
     <main className="w-full bg-white">
-      <HomeHeader />
-
-      {/* <AboutPageComponent /> */}
+      <div className="w-full bg-gray-50 border-b border-gray-100">
+        <HomeHeader />
+      </div>
       <AboutPageHome />
       <Footer />
     </main>

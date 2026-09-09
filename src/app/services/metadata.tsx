@@ -1,4 +1,4 @@
-export const metadata = {
+﻿export const metadata = {
   title: "Comprehensive Sleep Disorder Treatments | Sleep Apnea & More",
   description:
     "Discover expert diagnosis and treatment for sleep disorders, including sleep apnea, insomnia, narcolepsy, restless leg syndrome, hypersomnia, bruxism, and more. Start your journey to better sleep today.",
@@ -21,7 +21,7 @@ export const metadata = {
     url: "https://yourwebsite.com/services",
     images: [
       {
-        url: "https://switexas.com/wp-content/uploads/2023/09/sleep-study.png",
+        url: "/images/2023/09/sleep-study.png",
         width: 1200,
         height: 630,
         alt: "Sleep Disorder Services",
@@ -34,6 +34,6 @@ export const metadata = {
     title: "Comprehensive Sleep Disorder Treatments",
     description:
       "Expert diagnosis and treatment for sleep apnea, insomnia, narcolepsy, restless leg syndrome, and more.",
-    images: ["https://switexas.com/wp-content/uploads/2023/09/sleep-study.png"],
+    images: ["/images/2023/09/sleep-study.png"],
   },
 };

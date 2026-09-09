@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
@@ -54,7 +54,7 @@ export default function PaymentMethodStatus({ user }: { user: ActiveUser }) {
 
       <p className="mb-4">
         You currently{" "}
-        <span className="font-bold text-purple-600">
+        <span className="font-bold text-emerald-600">
           {hasCard ? "have card saved" : "do not have any card saved"}
         </span>{" "}
         for bookings.
@@ -63,7 +63,7 @@ export default function PaymentMethodStatus({ user }: { user: ActiveUser }) {
       {!hasCard && (
         <button
           onClick={handleAddCard}
-          className="bg-purple-600 text-white px-4 py-2 rounded-xl font-semibold hover:bg-purple-700 transition-colors cursor-pointer"
+          className="bg-emerald-600 text-white px-4 py-2 rounded-xl font-semibold hover:bg-emerald-700 transition-colors cursor-pointer"
         >
           Add Credit Card
         </button>

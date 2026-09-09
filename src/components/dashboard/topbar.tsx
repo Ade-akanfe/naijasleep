@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FiChevronDown } from "react-icons/fi";
 import { useState } from "react";
@@ -63,16 +63,16 @@ export default function Topbar({
       <div className="relative">
         <button
           onClick={() => setOpenProfile(!openProfile)}
-          className="flex items-center gap-2 p-2 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200 transition"
+          className="flex items-center gap-2 p-2 rounded-full bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition"
         >
-          <span className="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center font-semibold">
+          <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-semibold">
             {profle}
           </span>
           <FiChevronDown />
         </button>
 
         {openProfile && (
-          <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-50 border">
+          <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-sm py-2 z-50 border">
             <Link
               href={"/account"}
               className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-gray-700"

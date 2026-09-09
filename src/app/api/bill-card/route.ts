@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { Resend } from "resend";
@@ -111,12 +111,12 @@ export async function POST(req: Request) {
         last4,
         amount,
         slotId: slot.id,
-        dashboardUrl: "https://switexas.com/dashboard",
+        dashboardUrl: "https://naijasleep.com/dashboard",
       })
     );
 
     await resend.emails.send({
-      from: "Sleep and Wellness Institute <no-reply@switexas.com>",
+      from: "Sleep and Wellness Institute <no-reply@NaijaSleep.com>",
       to: user.email,
       subject: "Payment Confirmation",
       html: billingEmailHtml,

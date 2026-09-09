@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Dialog,
@@ -92,7 +92,7 @@ export function PaymentModal({
         <Button
           disabled={!method || loading}
           onClick={handleCheckout}
-          className="w-full bg-purple-600 hover:bg-purple-700"
+          className="w-full bg-emerald-600 hover:bg-emerald-700"
         >
           {loading ? "Processing..." : "Continue"}
         </Button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import jsPDF from "jspdf";
@@ -32,7 +32,7 @@ export default function ConsentForm() {
     // ---------------- Header ----------------
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(14);
-    pdf.text("Sleep & Wellness Institute of Texas", 105, y, {
+    pdf.text("NaijaSleep", 105, y, {
       align: "center",
     });
     y += 7;
@@ -47,7 +47,7 @@ export default function ConsentForm() {
       align: "center",
     });
     y += 5;
-    pdf.text("Website: www.switexas.com | Email: admin@switexas.com", 105, y, {
+    pdf.text("Website: www.naijasleep.com | Email: admin@naijasleep.com", 105, y, {
       align: "center",
     });
 
@@ -72,7 +72,7 @@ export default function ConsentForm() {
       {
         key: "consent",
         label: "Consent for Medical Services and Treatment",
-        text: "I consent to treatment, diagnosis and/or therapeutic services as ordered and/or provided by physicians and ancillary providers of Sleep & Wellness Institute of Texas and/or its designee(s).",
+        text: "I consent to treatment, diagnosis and/or therapeutic services as ordered and/or provided by physicians and ancillary providers of NaijaSleep and/or its designee(s).",
       },
       {
         key: "appointment",
@@ -212,7 +212,7 @@ export default function ConsentForm() {
     {
       key: "consent",
       label: "Consent for Medical Services and Treatment",
-      text: "I consent to treatment, diagnosis and/or therapeutic services as ordered and/or provided by physicians and ancillary providers of Sleep & Wellness Institute of Texas and/or its designee(s).",
+      text: "I consent to treatment, diagnosis and/or therapeutic services as ordered and/or provided by physicians and ancillary providers of NaijaSleep and/or its designee(s).",
     },
     {
       key: "appointment",
@@ -248,11 +248,11 @@ export default function ConsentForm() {
         {/* Header */}
         <div className="text-center mb-6">
           <h1 className="font-bold text-lg text-black">
-            Sleep & Wellness Institute of Texas
+            NaijaSleep
           </h1>
           <p>7737 Southwest Freeway, Suite 965 | Houston, TX 77074</p>
           <p>Office: 281.667.9289 | Fax: 281.783.2832</p>
-          <p>Website: www.switexas.com | Email: admin@switexas.com</p>
+          <p>Website: www.naijasleep.com | Email: admin@naijasleep.com</p>
         </div>
 
         {/* Title */}
@@ -314,7 +314,7 @@ export default function ConsentForm() {
         <button
           onClick={handleDownloadPDF}
           disabled={loading}
-          className="px-6 py-2 bg-purple-600 text-white rounded-md shadow hover:bg-purple-700 disabled:bg-purple-400"
+          className="px-6 py-2 bg-emerald-600 text-white rounded-md shadow hover:bg-emerald-700 disabled:bg-emerald-400"
         >
           {loading ? "Submitting Consent" : "Submit Consent"}
         </button>

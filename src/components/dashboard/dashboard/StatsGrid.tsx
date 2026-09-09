@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect, useState } from "react";
@@ -38,7 +38,7 @@ export default function StatsGrid({ user }: { user: User }) {
   if (loading)
     return (
       <div className="flex items-center justify-center h-[80vh]">
-        <Loader className="animate-spin text-purple-600" size={32} />
+        <Loader className="animate-spin text-emerald-600" size={32} />
       </div>
     );
 
@@ -71,7 +71,7 @@ export default function StatsGrid({ user }: { user: User }) {
           <CardTitle>User ID</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm break-all">SWITexas-{user.id.split("-")[0]}</p>
+          <p className="text-sm break-all">NaijaSleep-{user.id.split("-")[0]}</p>
         </CardContent>
       </Card>
     </div>

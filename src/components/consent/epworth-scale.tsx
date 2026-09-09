@@ -1,4 +1,4 @@
-// "use client";
+﻿// "use client";
 
 // import { useState } from "react";
 // import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -408,7 +408,7 @@ export default function EpworthScale() {
           type="button"
           onClick={handleGeneratePdf}
           disabled={loading}
-          className="bg-purple-600 text-white hover:bg-purple-700 cursor-pointer disabled:bg-purple-400"
+          className="bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer disabled:bg-emerald-400"
         >
           {loading ? "Submitting..." : "Submit"}
         </Button>

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { Resend } from "resend";
 import { render } from "@react-email/render";
@@ -121,18 +121,18 @@ export async function POST(req: Request) {
     const time = format(zoned, "hh:mm a", { timeZone });
 
     const googleCalendarUrl = generateGoogleCalendarLink(
-      "Appointment at SWITexas",
+      "Appointment at NaijaSleep",
       start_time,
       end_time,
-      `Your appointment with Sleep and Wellness Institute of Texas (${SwitchWords(clinic_type)})`
+      `Your appointment with NaijaSleep (${SwitchWords(clinic_type)})`
     );
 
     const icsFile = generateICSFile(
       "Appointment at SWI Texas",
       start_time,
       end_time,
-      `Your appointment with Sleep and Wellness Institute of Texas (${SwitchWords(clinic_type)})`,
-      "Sleep and Wellness Institute of Texas"
+      `Your appointment with NaijaSleep (${SwitchWords(clinic_type)})`,
+      "NaijaSleep"
     );
 
     // Render admin email
@@ -142,7 +142,7 @@ export async function POST(req: Request) {
         clientEmail: clientRes.data.email,
         appointmentDate: date,
         appointmentTime: time,
-        dashboardUrl: "https://switexas.com/admin/dashboard",
+        dashboardUrl: "https://naijasleep.com/admin/dashboard",
         clientMessage: message || "",
         googleCalendarUrl,
         phone: clientRes.data.phone,
@@ -164,7 +164,7 @@ export async function POST(req: Request) {
     // Send emails
     await Promise.all([
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@switexas.com>",
+        from: "Sleep and Wellness Institute <no-reply@NaijaSleep.com>",
         to: adminRes.data.email,
         subject: "New Appointment Booking",
         html: adminEmailHtml,
@@ -176,7 +176,7 @@ export async function POST(req: Request) {
         ],
       }),
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@switexas.com>",
+        from: "Sleep and Wellness Institute <no-reply@NaijaSleep.com>",
         to: clientRes.data.email,
         subject: "Your Appointment Confirmation",
         html: clientEmailHtml,

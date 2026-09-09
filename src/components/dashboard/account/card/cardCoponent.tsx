@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -101,7 +101,7 @@ export default function CardsPageComponent() {
         <h1 className="text-2xl font-bold">My Saved Cards</h1>
         <Link
           href="/account/add-card"
-          className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md font-semibold"
+          className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-md font-semibold"
         >
           + Add Card
         </Link>
@@ -118,7 +118,7 @@ export default function CardsPageComponent() {
           {cards.map((card) => (
             <div
               key={card.id}
-              className="relative bg-gradient-to-br from-purple-600 to-indigo-700 text-white rounded-xl p-5 shadow-lg transform hover:scale-105 transition-transform duration-200"
+              className="relative bg-gradient-to-br from-purple-600 to-indigo-700 text-white rounded-xl p-5 shadow-sm transform hover:scale-105 transition-transform duration-200"
             >
               {/* Card Brand */}
               <div className="flex justify-between items-start">
@@ -155,7 +155,7 @@ export default function CardsPageComponent() {
       {/* Powered by Stripe */}
       <div className="flex items-center justify-center gap-2 text-gray-500 text-sm mt-8">
         <span>Powered by</span>
-        <FaStripe className="text-purple-600 text-lg" size={40} />
+        <FaStripe className="text-emerald-600 text-lg" size={40} />
       </div>
     </div>
   );

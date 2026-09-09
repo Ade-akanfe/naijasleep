@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -101,7 +101,7 @@ export default function UsersPage() {
                 key={user.id}
                 className="w-[100%] lg:w-[45%] 2xl:w-[32%]"
               >
-                <Card className="hover:shadow-lg transition-shadow duration-200 cursor-pointer  w-full ">
+                <Card className="hover:shadow-sm transition-shadow duration-200 cursor-pointer  w-full ">
                   <CardHeader className="flex flex-row items-center gap-4">
                     {user.avatar_url ? (
                       <Image
@@ -111,7 +111,7 @@ export default function UsersPage() {
                         className="w-12 h-12 rounded-full object-cover flex-shrink-0"
                       />
                     ) : (
-                      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-purple-700 text-white font-bold text-lg leading-none flex-shrink-0">
+                      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-emerald-700 text-white font-bold text-lg leading-none flex-shrink-0">
                         {initials}
                       </div>
                     )}

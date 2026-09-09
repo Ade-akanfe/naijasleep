@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import ProfileForm from "./profile-form";
@@ -57,7 +57,7 @@ export default function Account() {
   if (loading)
     return (
       <div className="flex items-center justify-center h-[80vh]">
-        <Loader className="animate-spin text-purple-600" size={32} />
+        <Loader className="animate-spin text-emerald-600" size={32} />
       </div>
     );
   if (!user) return <p className="text-red-500">User not found.</p>;

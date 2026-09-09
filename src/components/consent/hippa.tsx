@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -123,11 +123,11 @@ export default function HIPAAPrivacyNotice() {
       {/* Header */}
       <div className="text-center mb-6">
         <h1 className="font-bold text-lg">
-          Sleep & Wellness Institute of Texas
+          NaijaSleep
         </h1>
         <p>7737 Southwest Freeway, Suite 965 | Houston, TX 77074</p>
         <p>Office: 281.667.9289 | Fax: 281.783.2832</p>
-        <p>Website: www.switexas.com | Email: admin@switexas.com</p>
+        <p>Website: www.naijasleep.com | Email: admin@naijasleep.com</p>
       </div>
 
       {/* Title */}

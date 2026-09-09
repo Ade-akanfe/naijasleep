@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -75,13 +75,13 @@ export default function Sidebar({
               <Image
                 height={40}
                 width={40}
-                src="/images/logo.jpg"
+                src="/naijasleep-logo.png"
                 alt="Logo"
-                className="w-10 h-10 rounded-full object-cover"
+                className=" w-12 h-10 object-cover"
               />
               {!collapsed && (
-                <span className="text-xl font-bold text-purple-700">
-                  SWITexas
+                <span className="text-xl font-bold text-emerald-700">
+                  NaijaSleep
                 </span>
               )}
             </Link>
@@ -89,7 +89,7 @@ export default function Sidebar({
           {!collapsed && (
             <button
               onClick={() => setCollapsed(true)}
-              className="text-purple-600 hover:text-purple-800 cursor-pointer rounded-full p-2"
+              className="text-emerald-600 hover:text-emerald-800 cursor-pointer rounded-full p-2"
             >
               <FiChevronLeft size={22} />
             </button>
@@ -108,8 +108,8 @@ export default function Sidebar({
                   className={clsx(
                     "flex items-center justify-center md:justify-start gap-2 px-2 py-2 md:px-4 md:py-3 rounded-md transition-colors w-full",
                     isActive
-                      ? "bg-purple-100 text-purple-700 font-semibold"
-                      : "text-gray-700 hover:bg-purple-50",
+                      ? "bg-emerald-100 text-emerald-700 font-semibold"
+                      : "text-gray-700 hover:bg-emerald-50",
                     collapsed && "justify-center"
                   )}
                 >
@@ -144,7 +144,7 @@ export default function Sidebar({
           onClick={() => setCollapsed(false)}
           className="hidden md:block fixed left-16 top-1/2 z-20 bg-white shadow-md rounded-full p-2 border hover:bg-gray-100 transition-all cursor-pointer"
         >
-          <FiChevronRight className="text-purple-700" size={20} />
+          <FiChevronRight className="text-emerald-700" size={20} />
         </button>
       )}
     </>

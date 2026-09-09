@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -132,8 +132,8 @@ export default function AuthPage() {
 
         {/* Right Section */}
         <div className="flex justify-center items-center w-full lg:w-3/5 p-6">
-          <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
-            <h1 className="text-3xl font-bold text-purple-700 text-center mb-4">
+          <div className="w-full max-w-md bg-white shadow-sm rounded-xl p-8">
+            <h1 className="text-3xl font-bold text-emerald-700 text-center mb-4">
               Sign In
             </h1>
             <p className="text-center text-gray-500 mb-6">Step {step} of 2</p>

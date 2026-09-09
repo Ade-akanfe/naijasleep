@@ -1,4 +1,4 @@
-// "use client";
+﻿// "use client";
 
 // import { Input } from "@/components/ui/input";
 // import { Label } from "@/components/ui/label";
@@ -11,14 +11,14 @@
 //       {/* Header */}
 //       <div className="text-center">
 //         <h1 className="text-xl font-bold">
-//           Sleep & Wellness Institute of Texas
+//           NaijaSleep
 //         </h1>
 //         <p className="text-sm text-gray-600">
 //           7737 Southwest Freeway, Suite 965 | Houston, TX 77074 <br />
 //           Office: 281.667.9289 | Fax: 281.783.2832
 //         </p>
 //         <p className="text-sm text-gray-600">
-//           Website: www.switexas.com | Email: admin@switexas.com
+//           Website: www.naijasleep.com | Email: admin@naijasleep.com
 //         </p>
 //         <h2 className="mt-4 text-lg font-semibold">REGISTRATION</h2>
 //       </div>
@@ -192,7 +192,7 @@
 //         <h3 className="font-semibold mb-2">Assignment and Release</h3>
 //         <p className="text-sm text-gray-700 leading-relaxed mb-2">
 //           The above information is true to the best of my knowledge. I authorize
-//           Sleep & Wellness Institute of Texas to file my medical claims to my
+//           NaijaSleep to file my medical claims to my
 //           insurance and release medical information necessary to process any
 //           claim. I authorize payment of medical benefits to Sleep & Wellness
 //           Institute of Texas. I hereby acknowledge and understand that I am
@@ -390,7 +390,7 @@ export default function RegistrationForm() {
       };
 
       // ---------- HEADER ----------
-      page.drawText("Sleep & Wellness Institute of Texas", {
+      page.drawText("NaijaSleep", {
         x: 150,
         y: currentY,
         size: 16,
@@ -400,7 +400,7 @@ export default function RegistrationForm() {
 
       drawText("7737 Southwest Freeway, Suite 965 | Houston, TX 77074");
       drawText("Office: 281.667.9289 | Fax: 281.783.2832");
-      drawText("Website: www.switexas.com | Email: admin@switexas.com", "", {
+      drawText("Website: www.naijasleep.com | Email: admin@naijasleep.com", "", {
         gap: sectionSpacing,
       });
       drawText("REGISTRATION", "_________________________________________", {
@@ -525,7 +525,7 @@ export default function RegistrationForm() {
       // ---------- CONSENT ----------
       drawText("Assignment and Release", "", { size: 12, gap: sectionSpacing });
       drawText(
-        "The above information is true to the best of my knowledge. I authorize Sleep & Wellness Institute of Texas..."
+        "The above information is true to the best of my knowledge. I authorize NaijaSleep..."
       );
       drawText("Patient/Guardian Signature:", formData.signature);
       drawText("Date:", formData.signatureDate);

@@ -1,4 +1,4 @@
-import {
+﻿import {
   Html,
   Head,
   Body,
@@ -43,7 +43,7 @@ export default function BillingConfirmationEmail({
           }}
         >
           <Img
-            src="https://switexas.com/wp-content/uploads/2023/10/switexas-logo-transparent.png"
+            src="/images/naijasleep-logo.png"
             alt="SWI Texas Logo"
             width="150"
           />
@@ -95,7 +95,7 @@ export default function BillingConfirmationEmail({
 
           <Hr />
           <Text style={{ fontSize: "12px", color: "#888" }}>
-            Sleep and Wellness Institute of Texas © {new Date().getFullYear()}
+            NaijaSleep © {new Date().getFullYear()}
           </Text>
         </Container>
       </Body>

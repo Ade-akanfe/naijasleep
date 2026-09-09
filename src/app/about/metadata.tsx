@@ -1,29 +1,29 @@
 import { Metadata } from "next";
 
 export const AboutMetadata: Metadata = {
-  title: "About Our Sleep Specialists | Sleep & Wellness Institute of Texas",
+  title: "About Our Sleep Specialists | NaijaSleep",
   description:
-    "Meet Dr. Olatunji S. Olaoye, MD, and Nurse Practitioner Idowu, dedicated professionals at the Sleep & Wellness Institute of Texas. Learn about their expertise in treating sleep disorders like sleep apnea, insomnia, narcolepsy, and more.",
+    "Meet Dr. Olatunji S. Olaoye, MD, and Nurse Practitioner Idowu, dedicated professionals at the NaijaSleep. Learn about their expertise in treating sleep disorders like sleep apnea, insomnia, narcolepsy, and more.",
   keywords: [
-    "sleep specialists Texas",
+    "sleep specialists Nigeria",
     "Dr Olatunji Olaoye",
-    "sleep medicine doctor",
-    "sleep apnea specialist",
-    "narcolepsy treatment",
-    "insomnia doctor Texas",
+    "sleep medicine doctor Lagos",
+    "sleep apnea specialist Abuja",
+    "narcolepsy treatment Nigeria",
+    "insomnia doctor Nigeria",
     "restless leg syndrome treatment",
-    "Sleep & Wellness Institute",
+    "NaijaSleep",
     "Idowu Nurse Practitioner",
   ],
   openGraph: {
-    title: "About Our Sleep Specialists | Sleep & Wellness Institute of Texas",
+    title: "About Our Sleep Specialists | NaijaSleep",
     description:
-      "Learn about Dr. Olatunji Olaoye and Nurse Practitioner Idowu, experts in sleep medicine and holistic wellness care in Texas.",
-    url: "https://yourwebsite.com/about",
-    siteName: "Sleep & Wellness Institute of Texas",
+      "Learn about Dr. Olatunji Olaoye and Nurse Practitioner Idowu, experts in sleep medicine and holistic wellness care serving patients across Nigeria.",
+    url: "https://naijasleep.com/about",
+    siteName: "NaijaSleep",
     images: [
       {
-        url: "https://switexas.com/wp-content/uploads/2023/11/dr_olatunji_olaoye.jpeg",
+        url: "/images/dr_olatunji_olaoye.webp",
         width: 1200,
         height: 630,
         alt: "Dr. Olatunji Olaoye - Sleep Specialist",
@@ -35,9 +35,9 @@ export const AboutMetadata: Metadata = {
     card: "summary_large_image",
     title: "Meet Our Sleep Specialists",
     description:
-      "Discover Dr. Olatunji Olaoye and Nurse Practitioner Idowu, experienced sleep medicine providers in Texas.",
+      "Discover Dr. Olatunji Olaoye and Nurse Practitioner Idowu, experienced sleep medicine providers serving Nigeria and the diaspora.",
     images: [
-      "https://switexas.com/wp-content/uploads/2023/11/dr_olatunji_olaoye.jpeg",
+      "/images/dr_olatunji_olaoye.webp",
     ],
   },
 };

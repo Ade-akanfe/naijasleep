@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -138,7 +138,7 @@ export default function ProfilePage() {
   return (
     <div className="w-full mx-auto lg:p-6 space-y-8">
       {/* Profile Info */}
-      <div className="bg-white p-6 rounded-xl shadow-lg">
+      <div className="bg-white p-6 rounded-xl shadow-sm">
         <h1 className="text-2xl font-bold mb-4">{profile?.full_name}</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
           <p>
@@ -182,7 +182,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Slots */}
-      <div className="bg-white p-6 rounded-xl shadow-lg">
+      <div className="bg-white p-6 rounded-xl shadow-sm">
         <h2 className="text-xl font-semibold mb-4">Booked Slots</h2>
         {slots.length === 0 ? (
           <p className="text-gray-500">No slots booked.</p>
@@ -237,7 +237,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Cards */}
-      <div className="bg-white p-6 rounded-xl shadow-lg">
+      <div className="bg-white p-6 rounded-xl shadow-sm">
         <h2 className="text-xl font-semibold mb-4">Payment Methods</h2>
         {cards.length === 0 ? (
           <p className="text-gray-500">No saved cards.</p>
@@ -414,7 +414,7 @@ export default function ProfilePage() {
               billingAmount <= 0 ||
               !selectedCardId
             }
-            className="bg-purple-500 hover:bg-purple-600 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-emerald-500 hover:bg-emerald-600 text-white disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isBilling ? "Billing..." : "Bill Again"}
           </Button>

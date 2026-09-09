@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
@@ -17,7 +17,7 @@ export async function createAccount(formData: FormData) {
       data: {
         full_name: name, // include name in user metadata
       },
-      emailRedirectTo:"https://www.switexas.com/auth"
+      emailRedirectTo:"https://www.naijasleep.com/auth"
     },
   });
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { format, isToday, isAfter, parse } from "date-fns";
@@ -195,11 +195,11 @@ export default function AdminSlotManagerPage() {
 
   return (
     <div className="lg:p-6 bg-gray-50 flex flex-col items-center">
-      <h1 className="text-3xl font-bold text-purple-800 mb-6">
+      <h1 className="text-3xl font-bold text-emerald-800 mb-6">
         Manage Calendar Slots
       </h1>
 
-      <div className="bg-white rounded-2xl shadow-lg p-6 w-full  mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:max-h-[60rem]  lg:overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm p-6 w-full  mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:max-h-[60rem]  lg:overflow-hidden">
         <div className="flex flex-col lg:max-h-[50rem]">
           <h2 className="text-xl font-semibold text-gray-800 mb-4">
             Select a Date
@@ -239,8 +239,8 @@ export default function AdminSlotManagerPage() {
               ${displayAsBooked
                         ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                         : isSelected
-                          ? "bg-purple-600 text-white shadow-md"
-                          : "bg-white hover:bg-purple-50 cursor-pointer"
+                          ? "bg-emerald-600 text-white shadow-md"
+                          : "bg-white hover:bg-emerald-50 cursor-pointer"
                       }`}
                     onClick={() => !displayAsBooked && setSelectedTime(time)}
                   >
@@ -277,7 +277,7 @@ export default function AdminSlotManagerPage() {
               <button
                 onClick={() => setShowConfirmModal(true)}
                 disabled={!selectedTime || !slotType || creating} // must select slotType
-                className="mt-6 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-3 rounded-lg transition disabled:bg-purple-600 cursor-pointer disabled:cursor-not-allowed"
+                className="mt-6 w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-lg transition disabled:bg-emerald-600 cursor-pointer disabled:cursor-not-allowed"
               >
                 {creating ? (editing ? "Updating..." : "Creating...") : (editing ? "Edit Slot" : "Create Slot")}
               </button>
@@ -296,8 +296,8 @@ export default function AdminSlotManagerPage() {
 
       {selectedDate && scheduledEvents.length > 0 && (
         <div className="mt-10 w-full px-4">
-          <div className="bg-white p-6 rounded-2xl shadow-lg border">
-            <h3 className="text-2xl font-bold mb-6 text-purple-800 border-b pb-2">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border">
+            <h3 className="text-2xl font-bold mb-6 text-emerald-800 border-b pb-2">
               Scheduled Events for {format(selectedDate, "PPP")}
             </h3>
 
@@ -313,7 +313,7 @@ export default function AdminSlotManagerPage() {
                         {format(new Date(event.start_time!), "hh:mm a")} –{" "}
                         {format(new Date(event.end_time!), "hh:mm a")}
                       </div>
-                      <div className="text-sm font-semibold text-purple-700 mt-1 uppercase">
+                      <div className="text-sm font-semibold text-emerald-700 mt-1 uppercase">
                         {event.clinic_type === "clinic" ? "Physical Clinic" : "Telemedicine"}
                       </div>
                     </div>
@@ -326,7 +326,7 @@ export default function AdminSlotManagerPage() {
                           new Date(Date.now()) > new Date(event.start_time!) || event.booked_by != null
                         }
                         onClick={() => editHandler(event.id!, event.start_time!, event.clinic_type!)}
-                        className="text-lg hover:purple-800 rounded-lg shadow-sm disabled:bg-gray-400 bg-purple-700 text-white px-5 cursor-pointer font-semibold py-1 disabled:cursor-not-allowed mb-2"
+                        className="text-lg hover:purple-800 rounded-lg shadow-sm disabled:bg-gray-400 bg-emerald-700 text-white px-5 cursor-pointer font-semibold py-1 disabled:cursor-not-allowed mb-2"
                       >
                         Edit
                       </button>
@@ -385,7 +385,7 @@ export default function AdminSlotManagerPage() {
                 setShowConfirmModal(false);
                 await handleSaveSlot();
               }}
-              className="bg-purple-700 hover:bg-purple-800 text-white"
+              className="bg-emerald-700 hover:bg-emerald-800 text-white"
             >
               Confirm
             </Button>

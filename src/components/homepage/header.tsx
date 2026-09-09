@@ -13,15 +13,15 @@ const HomeHeader = () => {
   const pathname = usePathname();
 
   return (
-    <div className="w-full bg-white flex justify-center md:justify-between lg:justify-center items-center h-[6rem] rounded-l-[2rem] relative z-50">
+    <div className="relative z-50 flex h-[6rem] w-full items-center justify-center bg-white/90 backdrop-blur-sm md:justify-between lg:justify-center">
       {/* Header */}
-      <header className="w-full xl:w-[95%] 2xl:w-[90%] max-w-screen-[98%] py-6 px-4 sm:px-6 md:px-4 lg:px-10 flex items-center justify-between h-full bg-white">
+      <header className="flex h-full w-full max-w-7xl items-center justify-between px-4 py-6 sm:px-6 md:px-6 lg:px-8">
         {/* Left: Logo + Sidebar Toggle */}
-        <div className="flex items-center gap-4 w-full md:w-auto lg:w-full min-w-[80px]  justify-between ">
+        <div className="flex w-full min-w-[80px] items-center justify-between gap-4 md:w-auto lg:w-full">
           {/* Sidebar Toggle Button */}
           <button
             onClick={() => setDrawerOpen(true)}
-            className="lg:hidden text-purple-700 focus:outline-none"
+            className="lg:hidden text-emerald-700 focus:outline-none"
           >
             <svg
               className="w-10 h-10"
@@ -42,50 +42,50 @@ const HomeHeader = () => {
           <div className="hidden lg:flex items-center gap-3">
             <Link href={"/"}>
               <Image
-                src="/images/logo.jpg"
-                width={60}
-                height={60}
-                className="object-contain rounded-full"
-                alt="SWITexas logo"
+                src="/naijasleep-logo.png"
+                width={100}
+                height={100}
+                className="object-contain"
+                alt="NaijaSleep logo"
               />
             </Link>
-            <Link href={"/"}>
-              <span className="text-sm sm:text-base font-semibold text-purple-700 hidden md:inline">
-                Sleep and Wellness Institute of Texas
+            {/* <Link href={"/"} className="flex items-center gap-2">
+              <span className="text-sm font-black tracking-tight text-emerald-700 sm:text-base">
+                NaijaSleep
               </span>
-            </Link>
+            </Link> */}
           </div>
 
-          <span className="font-bold sm:hidden text-purple-700 text-lg mr-1">
+          <span className="font-bold sm:hidden text-emerald-700 text-lg mr-1">
             <Link className="w-auto h-auto" href={"/"}>
               <Image
-                src="/images/logo.jpg"
-                width={60}
-                height={60}
-                className="object-contain rounded-full"
-                alt="SWITexas logo"
+                src="/naijasleep-logo.png"
+                width={100}
+                height={100}
+                className="object-contain"
+                alt="NaijaSleep logo"
               />
             </Link>
           </span>
 
           {/* Compact Logo: Mobile */}
-          <span className="text-base text-[20px] font-semibold text-purple-700 sm:hidden flex justify-center items-center">
+          {/* <span className="text-base text-[20px] font-semibold text-emerald-700 sm:hidden flex justify-center items-center">
             <Link href={"/"} className="w-auto h-auto">
-              SWITexas
+              NaijaSleep
             </Link>
-          </span>
+          </span> */}
         </div>
 
         {/* small screen devices with sm*/}
         <div className="hidden w-full sm:flex md:hidden justify-start items-center">
-          <span className="font-bold text-purple-700 text-lg mr-1">
+          <span className="font-bold text-emerald-700 text-lg mr-1">
             <Link className="w-auto h-auto" href={"/"}>
               <Image
-                src="/images/logo.jpg"
-                width={60}
-                height={60}
-                className="object-contain rounded-full"
-                alt="SWITexas logo"
+                src="/naijasleep-logo.png"
+                width={100}
+                height={100}
+                className="object-contain "
+                alt="NaijaSleep logo"
               />
             </Link>
           </span>
@@ -95,26 +95,26 @@ const HomeHeader = () => {
         <div className="hidden md:flex lg:hidden w-full justify-center  items-center gap-3">
           <Link href={"/"}>
             <Image
-              src="/images/logo.jpg"
-              width={60}
-              height={60}
-              className="object-contain rounded-full"
-              alt="SWITexas logo"
+              src="/naijasleep-logo.png"
+              width={100}
+              height={100}
+              className="object-contain"
+              alt="NaijaSleep logo"
             />
           </Link>
-          <Link href={"/"}>
-            <span className="text-sm sm:text-base font-semibold text-purple-700 hidden md:inline">
-              Sleep and Wellness Institute of Texas
+          {/* <Link href={"/"}>
+            <span className="text-sm sm:text-base font-semibold text-emerald-700 hidden md:inline">
+              NaijaSleep
             </span>
-          </Link>
+          </Link> */}
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex gap-14 text-sm text-gray-700 font-semibold">
+        <nav className="hidden gap-10 text-sm md:text-base lg:text-lg font-semibold text-slate-700 lg:flex">
           <Link
             href="/"
             className={`hover:underline ${
-              pathname === "/" && "text-purple-600"
+              pathname === "/" && "text-emerald-600"
             }`}
           >
             Home
@@ -122,7 +122,7 @@ const HomeHeader = () => {
           <Link
             href="/about"
             className={`hover:underline ${
-              pathname === "/about" && "text-purple-600"
+              pathname === "/about" && "text-emerald-600"
             }`}
           >
             About
@@ -130,7 +130,7 @@ const HomeHeader = () => {
           <Link
             href="/services"
             className={`hover:underline ${
-              pathname === "/services" && "text-purple-600"
+              pathname === "/services" && "text-emerald-600"
             }`}
           >
             Services
@@ -138,7 +138,7 @@ const HomeHeader = () => {
           <Link
             href="/resources"
             className={`hover:underline ${
-              pathname === "/resources" && "text-purple-600"
+              pathname === "/resources" && "text-emerald-600"
             }`}
           >
             Resources
@@ -146,7 +146,7 @@ const HomeHeader = () => {
           <Link
             href="/contact"
             className={`hover:underline ${
-              pathname === "/contact" && "text-purple-600"
+              pathname === "/contact" && "text-emerald-600"
             }`}
           >
             Contact
@@ -154,7 +154,7 @@ const HomeHeader = () => {
           <Link
             href="/blog"
             className={`hover:underline ${
-              pathname === "/blog" && "text-purple-600"
+              pathname === "/blog" && "text-emerald-600"
             }`}
           >
             Blog
@@ -165,7 +165,7 @@ const HomeHeader = () => {
         <div className="hidden sm:flex items-center min-w-[180px] ml-4 ">
           <Link
             href="/bookings"
-            className="ml-4 px-4 py-2 text-white bg-purple-700 rounded-full hover:bg-purple-600 transition flex items-center text-[14px] font-semibold"
+            className="ml-4 flex items-center rounded-full bg-gradient-to-r from-emerald-600 to-green-500 px-4 py-2 text-[14px] font-semibold text-white shadow-md shadow-emerald-200 transition hover:-translate-y-0.5"
           >
             Book Appointment
           </Link>
@@ -174,24 +174,24 @@ const HomeHeader = () => {
 
       {/* Side Drawer */}
       <div
-        className={`fixed top-0 left-0 h-auto w-72 bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-50 ${
+        className={`fixed top-0 left-0 h-auto w-72 bg-white shadow-sm transform transition-transform duration-300 ease-in-out z-50 ${
           drawerOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Close Button */}
         <div className="p-4 flex justify-between items-center border-b">
-          <span className="font-bold text-purple-700 text-lg">
+          <span className="font-bold text-emerald-700 text-lg">
             <Image
-              src="/images/logo.jpg"
+              src="/naijasleep-logo.png"
               width={60}
               height={60}
-              className="object-contain rounded-full"
-              alt="SWITexas logo"
+              className="object-contain"
+              alt="NaijaSleep logo"
             />
           </span>
           <button
             onClick={() => setDrawerOpen(false)}
-            className="text-purple-700"
+            className="text-emerald-700"
           >
             <IoCloseOutline size={28} />
           </button>
@@ -200,26 +200,26 @@ const HomeHeader = () => {
         {/* Drawer Navigation */}
         {/* Side Drawer */}
         <div
-          className={`fixed top-0 left-0 h-auto w-72 bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-50 flex flex-col justify-between ${
+          className={`fixed top-0 left-0 h-auto w-72 bg-white shadow-sm transform transition-transform duration-300 ease-in-out z-50 flex flex-col justify-between ${
             drawerOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
           {/* Top: Close Button */}
           <div className="p-4 flex justify-between items-center border-b">
             <Link href={"/"} className="w-auto h-auto">
-              <span className="font-bold text-purple-700 text-lg">
+              <span className="font-bold text-emerald-700 text-lg">
                 <Image
-                  src="/images/logo.jpg"
+                  src="/naijasleep-logo.png"
                   width={60}
                   height={60}
-                  className="object-contain rounded-full"
-                  alt="SWITexas logo"
+                  className="object-contain"
+                  alt="NaijaSleep logo"
                 />
               </span>
             </Link>
             <button
               onClick={() => setDrawerOpen(false)}
-              className="text-purple-700"
+              className="text-emerald-700"
             >
               <IoCloseOutline size={28} />
             </button>
@@ -231,7 +231,7 @@ const HomeHeader = () => {
               href="/"
               onClick={() => setDrawerOpen(false)}
               className={`hover:underline ${
-                pathname === "/" && "text-purple-600"
+                pathname === "/" && "text-emerald-600"
               }`}
             >
               Home
@@ -240,7 +240,7 @@ const HomeHeader = () => {
               href="/about"
               onClick={() => setDrawerOpen(false)}
               className={`hover:underline ${
-                pathname === "/about" && "text-purple-600"
+                pathname === "/about" && "text-emerald-600"
               }`}
             >
               About
@@ -249,7 +249,7 @@ const HomeHeader = () => {
               href="/services"
               onClick={() => setDrawerOpen(false)}
               className={`hover:underline ${
-                pathname === "/services" && "text-purple-600"
+                pathname === "/services" && "text-emerald-600"
               }`}
             >
               Services
@@ -257,7 +257,7 @@ const HomeHeader = () => {
             <Link
               href="/resources"
               onClick={() => setDrawerOpen(false)}
-              className="hover:text-purple-600"
+              className="hover:text-emerald-600"
             >
               Resources
             </Link>
@@ -265,7 +265,7 @@ const HomeHeader = () => {
               href="/contact"
               onClick={() => setDrawerOpen(false)}
               className={`hover:underline ${
-                pathname === "/contact" && "text-purple-600"
+                pathname === "/contact" && "text-emerald-600"
               }`}
             >
               Contact
@@ -274,7 +274,7 @@ const HomeHeader = () => {
               href="/blog"
               onClick={() => setDrawerOpen(false)}
               className={`hover:underline ${
-                pathname === "/blog" && "text-purple-600"
+                pathname === "/blog" && "text-emerald-600"
               }`}
             >
               Blog
@@ -286,7 +286,7 @@ const HomeHeader = () => {
             <Link
               href="/bookings"
               onClick={() => setDrawerOpen(false)}
-              className=" text-center bg-purple-700 hover:bg-purple-600 text-white font-semibold py-3 rounded-full transition-all duration-300 text-sm flex justify-center "
+              className=" text-center bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-full transition-all duration-300 text-sm flex justify-center "
             >
               Book Appointment <MdArrowOutward className="ml-2" size={18} />
             </Link>

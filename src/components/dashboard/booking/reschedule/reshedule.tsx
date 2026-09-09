@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
@@ -168,7 +168,7 @@ export default function ReschedulePageComponent() {
       case "clinic":
         return " block bg-blue-100 text-blue-800 px-2";
       case "telemedicine":
-        return "block bg-purple-100 text-purple-800 px-2";
+        return "block bg-emerald-100 text-emerald-800 px-2";
       default:
         return "bg-gray-100 text-gray-800";
     }
@@ -187,7 +187,7 @@ export default function ReschedulePageComponent() {
 
   return (
     <div className="min-h-screen lg:p-6 bg-gray-100 flex flex-col items-center">
-      <h1 className="text-3xl font-bold text-purple-700 mb-6">
+      <h1 className="text-3xl font-bold text-emerald-700 mb-6">
         Reschedule Appointment
       </h1>
 
@@ -227,7 +227,7 @@ export default function ReschedulePageComponent() {
                       setSelectedSlot(slot);
                     }}
                     className={`cursor-pointer text-center py-3 px-4 rounded-lg border transition hover:shadow-md ${selectedTime === slot.start_time
-                        ? "bg-purple-600 text-white border-purple-600"
+                        ? "bg-emerald-600 text-white border-emerald-600"
                         : "bg-white text-gray-700 border-gray-300"
                       }`}
                   >
@@ -261,7 +261,7 @@ export default function ReschedulePageComponent() {
         )}
 
         <Button
-          className="mt-8 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold"
+          className="mt-8 w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold"
           disabled={!selectedDate || !selectedTime || isRescheduling}
           onClick={handleReschedule}
         >

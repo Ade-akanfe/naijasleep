@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -30,7 +30,7 @@ export default function PlanCard({
           <p className="text-xs text-muted-foreground">one-time fee</p>
         </div>
         <Button
-          className="w-full bg-purple-600 hover:bg-purple-700"
+          className="w-full bg-emerald-600 hover:bg-emerald-700"
           onClick={onSelect}
         >
           Get Started

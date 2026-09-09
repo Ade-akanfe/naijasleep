@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createClient } from "@/utils/supabase/client";
 import { useState } from "react";
@@ -233,7 +233,7 @@ export default function ProfileForm({ user }: { user: UserProfile }) {
       <div className="mt-6">
         <button
           onClick={updateProfile}
-          className="w-full md:w-auto bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition"
+          className="w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-lg font-semibold transition"
           disabled={loading}
         >
           {loading ? "Saving..." : "Save Changes"}

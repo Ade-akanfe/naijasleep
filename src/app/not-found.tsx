@@ -1,4 +1,4 @@
-// app/not-found.tsx
+﻿// app/not-found.tsx
 "use client";
 
 import Link from "next/link";
@@ -13,7 +13,7 @@ export default function NotFound() {
     <div className="flex flex-col">
       <HomeHeader />
       <div className="flex flex-col items-center justify-center min-h-[90vh] bg-gray-100 px-4">
-        <h1 className="text-6xl font-bold text-purple-700 mb-4">404</h1>
+        <h1 className="text-6xl font-bold text-emerald-700 mb-4">404</h1>
         <p className="text-lg text-gray-600 mb-8 text-center">
           Oops! The page you’re looking for doesn’t exist.
         </p>
@@ -22,7 +22,7 @@ export default function NotFound() {
           {/* Go Home */}
           <Link
             href="/"
-            className="flex items-center gap-2 bg-purple-700 hover:bg-purple-800 font-semibold text-xl cursor-pointer text-gray-100 p-3 rounded-md"
+            className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 font-semibold text-xl cursor-pointer text-gray-100 p-3 rounded-md"
           >
             <Home size={30} /> Go Home
           </Link>
@@ -30,7 +30,7 @@ export default function NotFound() {
           {/* Go Back */}
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 bg-purple-700 hover:bg-purple-800 font-semibold text-xl cursor-pointer text-gray-100 p-3 rounded-md"
+            className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 font-semibold text-xl cursor-pointer text-gray-100 p-3 rounded-md"
           >
             <ArrowLeftCircleIcon size={30} /> Go Back
           </button>

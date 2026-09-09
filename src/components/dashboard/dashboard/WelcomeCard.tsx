@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -95,7 +95,7 @@ export default function ClientDashboardHome() {
 
             {/* Greeting */}
             <div className="text-center sm:text-left">
-              <h2 className="text-xl sm:text-2xl font-bold text-purple-600">
+              <h2 className="text-xl sm:text-2xl font-bold text-emerald-600">
                 Good {getTimeOfDayGreeting()}, {profile?.full_name ?? "there"}{" "}
                 👋
               </h2>
@@ -119,7 +119,7 @@ export default function ClientDashboardHome() {
             </p>
             <div className="w-full sm:w-44 bg-gray-200 rounded-full h-2 overflow-hidden">
               <div
-                className="h-2 bg-purple-600 transition-all duration-300"
+                className="h-2 bg-emerald-600 transition-all duration-300"
                 style={{ width: `${completeness}%` }}
               />
             </div>

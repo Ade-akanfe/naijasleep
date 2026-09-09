@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createClient } from "@/utils/supabase/client";
 import { User } from "@supabase/supabase-js";
@@ -139,7 +139,7 @@ const DashBoardComponent = () => {
         Admin Dashboard
       </h1>
 
-      <div className="bg-purple-100 border border-purple-300 text-purple-800 p-4 rounded-xl shadow-sm mb-8">
+      <div className="bg-emerald-100 border border-purple-300 text-emerald-800 p-4 rounded-xl shadow-sm mb-8">
         <p className="text-lg font-medium">Welcome Admin! 🎉</p>
         <p className="text-sm mt-1">Manage your calendar and bookings here.</p>
       </div>
@@ -148,10 +148,10 @@ const DashBoardComponent = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Link
           href="/admin/add-slot"
-          className="bg-white hover:shadow-lg transition border border-gray-200 rounded-xl p-5 flex items-center gap-4"
+          className="bg-white hover:shadow-sm transition border border-gray-200 rounded-xl p-5 flex items-center gap-4"
         >
-          <div className="p-3 bg-purple-100 rounded-full">
-            <CalendarPlus className="text-purple-600" />
+          <div className="p-3 bg-emerald-100 rounded-full">
+            <CalendarPlus className="text-emerald-600" />
           </div>
           <div>
             <h3 className="text-lg font-semibold text-gray-800">
@@ -165,10 +165,10 @@ const DashBoardComponent = () => {
 
         <Link
           href="/admin/calendar"
-          className="bg-white hover:shadow-lg transition border border-gray-200 rounded-xl p-5 flex items-center gap-4"
+          className="bg-white hover:shadow-sm transition border border-gray-200 rounded-xl p-5 flex items-center gap-4"
         >
-          <div className="p-3 bg-purple-100 rounded-full">
-            <CalendarDays className="text-purple-600" />
+          <div className="p-3 bg-emerald-100 rounded-full">
+            <CalendarDays className="text-emerald-600" />
           </div>
           <div>
             <h3 className="text-lg font-semibold text-gray-800">
@@ -215,7 +215,7 @@ const DashBoardComponent = () => {
             <div className="flex space-y-2 mt-3 sm:mt-0 flex-col justify-end w-full md:w-auto">
               <Link
                 href={`/admin/profile/${slot.profiles?.id}`}
-                className="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-md text-sm font-semibold text-center"
+                className="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1 rounded-md text-sm font-semibold text-center"
               >
                 View Profile
               </Link>

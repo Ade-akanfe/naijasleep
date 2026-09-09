@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -17,19 +16,20 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useEffect, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { SignInAccount } from "@/action/sign-in";
+import { MdVideocam, MdHealthAndSafety, MdArrowForward } from "react-icons/md";
 
 // Validation schema
 const signInSchema = z.object({
-  email: z.string().email("Enter a valid email"),
+  email: z.string().email("Please enter a valid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 type SignInFormValues = z.infer<typeof signInSchema>;
 
-export default function AuthPage() {
+export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -42,11 +42,10 @@ export default function AuthPage() {
   useEffect(() => {
     if (message) {
       toast.success(message);
-      // set the url to remove the message after showing it
       const url = new URL(window.location.href);
       url.searchParams.delete("message");
       window.history.replaceState({}, "", url.toString());
-      setMessage(null); // Clear message after showing
+      setMessage(null);
     }
   }, [message]);
 
@@ -59,179 +58,203 @@ export default function AuthPage() {
   });
 
   const onSubmit = async (data: SignInFormValues) => {
-    // convert to formData
     setLoading(true);
     const formData = new FormData();
     Object.entries(data).forEach(([key, value]) => {
       formData.append(key, value as string);
     });
 
-    const { message, success } = await SignInAccount(formData);
+    const result = await SignInAccount(formData);
 
-    if (!success) {
-      toast.error(message);
+    if (result && !result.success) {
+      toast.error(result.message || "Failed to sign in. Please verify your credentials.");
       setLoading(false);
       return;
     }
-    toast.success("sign-in successful");
-    setLoading(false);
-    // API call here
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden flex">
-      {/* Background Image */}
+    <div className="w-full py-8 sm:py-12 md:py-16 px-4 sm:px-6 flex items-center justify-center">
       <motion.div
-        initial={{ scale: 1 }}
-        animate={{ scale: 1.1 }}
-        transition={{ duration: 8, repeat: Infinity, repeatType: "reverse" }}
-        className="absolute inset-0"
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl border border-slate-100 bg-white grid lg:grid-cols-12 min-h-[620px]"
       >
-        <Image
-          src="https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg"
-          alt="Auth Background"
-          fill
-          className="object-cover"
-          priority
-        />
-      </motion.div>
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/50"></div>
+        {/* ── Left Column: Brand & Benefits ──────────────────────── */}
+        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 p-8 sm:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+          {/* Ambient Glows */}
+          <div className="absolute -top-20 -left-20 w-64 h-64 bg-emerald-600/25 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-teal-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div
+            className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{
+              backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
+          />
 
-      {/* Main Layout */}
-      <div className="relative z-10 flex flex-col lg:flex-row w-full">
-        {/* Left Section (Welcome Message) */}
-        <div className="flex justify-center items-center lg:w-1/2 w-full text-center px-8 py-12">
-          <div className="text-white max-w-lg">
-            <motion.h1
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              className="text-4xl md:text-5xl font-bold mb-6"
-            >
-              Welcome Back
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 1 }}
-              className="text-lg md:text-xl mb-8"
-            >
-              Login to continue and explore better sleep solutions.
-            </motion.p>
+          <div className="relative z-10 space-y-6">
+            <div className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+              <span>🇳🇬</span>
+              <span>Patient Portal</span>
+            </div>
 
-            {/* Create Account Button for Desktop */}
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                Welcome Back to{" "}
+                <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-100 bg-clip-text text-transparent">
+                  Restful Sleep
+                </span>
+              </h1>
+              <p className="text-emerald-100/80 text-sm sm:text-base leading-relaxed mt-3">
+                Log in to securely manage your appointments, review sleep study reports,
+                and access your tailored wellness journey.
+              </p>
+            </div>
+
+            <div className="space-y-3.5 pt-2">
+              <div className="flex items-start gap-3 text-xs sm:text-sm text-emerald-100/90">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>1-on-1 virtual telehealth visits with certified doctors</span>
+              </div>
+              <div className="flex items-start gap-3 text-xs sm:text-sm text-emerald-100/90">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>Encrypted access to diagnostic test reports &amp; treatment plans</span>
+              </div>
+              <div className="flex items-start gap-3 text-xs sm:text-sm text-emerald-100/90">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>Zero travel — complete care from anywhere in Nigeria</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 pt-8 border-t border-emerald-800/60 mt-8">
+            <p className="text-xs text-emerald-200/70">
+              Don&apos;t have an account yet?
+            </p>
             <Link
               href="/auth/create-account"
-              className="hidden lg:inline-block bg-white text-purple-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-emerald-300 transition-colors mt-1"
             >
-              Create Account
+              <span>Create your patient account</span>
+              <MdArrowForward className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
-        {/* Right Section (Sign-In Form) */}
-        <div className="flex justify-center items-center w-full lg:w-3/5 p-6">
-          <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
-            <h1 className="text-3xl font-bold text-purple-700 text-center mb-4">
+        {/* ── Right Column: Form ──────────────────────────────────── */}
+        <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center bg-white">
+          {/* Top Auth Switcher Pills */}
+          <div className="flex items-center gap-2 p-1.5 bg-slate-100/80 rounded-2xl mb-8 w-fit">
+            <span className="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm">
               Sign In
-            </h1>
-            <p className="text-center text-gray-500 mb-6">
-              Welcome back! Please login to continue.
-            </p>
+            </span>
+            <Link
+              href="/auth/create-account"
+              className="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-700 transition-colors"
+            >
+              Create Account
+            </Link>
+          </div>
 
-            <Form {...form}>
-              <form
-                onSubmit={form.handleSubmit(onSubmit)}
-                className="space-y-5"
-              >
-                {/* Email */}
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="Enter your email"
-                          type="email"
-                          className="py-6"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                {/* Password */}
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Password</FormLabel>
-                      <FormControl>
-                        <div className="relative">
-                          <Input
-                            placeholder="Enter your password"
-                            type={showPassword ? "text" : "password"}
-                            {...field}
-                            className="pr-10 py-6"
-                          />
-                          <button
-                            type="button"
-                            className="absolute inset-y-0 right-3 text-gray-500"
-                            onClick={() => setShowPassword(!showPassword)}
-                          >
-                            {showPassword ? (
-                              <EyeOff size={18} />
-                            ) : (
-                              <Eye size={18} />
-                            )}
-                          </button>
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                {/* Forgot Password */}
-                <div className="text-right">
-                  <Link
-                    href={"/auth/reset-password"}
-                    className="text-sm text-purple-600 hover:underline cursor-pointer"
-                  >
-                    Forgot password?
-                  </Link>
-                </div>
-
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  disabled={loading == true}
-                  className="w-full bg-purple-700 hover:bg-purple-800 h-12 text-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  {loading ? "Signing In..." : "Sign In"}
-                </Button>
-              </form>
-            </Form>
-
-            {/* Sign Up Link */}
-            <p className="text-center text-gray-600 mt-4">
-              Don’t have an account?{" "}
-              <Link
-                href={"/auth/create-account"}
-                className="text-purple-700 hover:underline cursor-pointer"
-              >
-                Sign Up
-              </Link>
+          <div className="mb-6">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+              Sign in to NaijaSleep
+            </h2>
+            <p className="text-slate-500 text-sm mt-1.5">
+              Enter your login credentials to access your patient dashboard.
             </p>
           </div>
+
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              {/* Email Field */}
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                      Email Address
+                    </FormLabel>
+                    <FormControl>
+                      <div className="relative">
+                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                        <Input
+                          placeholder="name@example.com"
+                          type="email"
+                          autoComplete="email"
+                          className="pl-11 h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
+                          {...field}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage className="text-xs text-rose-500" />
+                  </FormItem>
+                )}
+              />
+
+              {/* Password Field */}
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="flex items-center justify-between">
+                      <FormLabel className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Password
+                      </FormLabel>
+                      <Link
+                        href="/auth/reset-password"
+                        className="text-xs text-emerald-700 hover:text-emerald-800 font-semibold hover:underline"
+                      >
+                        Forgot password?
+                      </Link>
+                    </div>
+                    <FormControl>
+                      <div className="relative">
+                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                        <Input
+                          placeholder="••••••••"
+                          type={showPassword ? "text" : "password"}
+                          autoComplete="current-password"
+                          className="pl-11 pr-11 h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
+                          {...field}
+                        />
+                        <button
+                          type="button"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
+                          onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                        >
+                          {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                      </div>
+                    </FormControl>
+                    <FormMessage className="text-xs text-rose-500" />
+                  </FormItem>
+                )}
+              />
+
+              {/* Submit Button */}
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full h-12 text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl shadow-md shadow-emerald-700/20 hover:shadow-lg transition-all duration-200 disabled:opacity-60 cursor-pointer mt-2"
+              >
+                {loading ? "Authenticating..." : "Sign In to Portal"}
+              </Button>
+            </form>
+          </Form>
+
+          {/* Privacy & Security Note */}
+          <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-400">
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <span>Encrypted &amp; confidential patient access</span>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
