@@ -80,7 +80,7 @@ const NightTerrorsSection = () => {
             </div>
             <h2 className="text-2xl font-bold text-slate-800 mb-6">What Causes Night Terrors?</h2>
             <p className="text-slate-600 leading-relaxed mb-6">
-              Night terrors are caused by an over-arousal of the central nervous system (CNS). It isn't always possible to pinpoint the reason for this over-arousal, but this disorder may sometimes occur in young children because the CNS is still maturing.
+              Night terrors are caused by an over-arousal of the central nervous system (CNS). It isn&apos;t always possible to pinpoint the reason for this over-arousal, but this disorder may sometimes occur in young children because the CNS is still maturing.
             </p>
             <p className="text-slate-600 font-semibold mb-4">They may be more likely to occur when:</p>
             <ul className="space-y-4">

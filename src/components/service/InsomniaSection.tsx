@@ -147,7 +147,7 @@ const InsomniaSection = () => {
               </div>
               <h2 className="text-2xl font-bold text-emerald-900 mb-4">How is Insomnia Diagnosed?</h2>
               <p className="text-emerald-800/80 leading-relaxed text-lg">
-                Patients are evaluated through a detailed medical and sleep history. A sleep diary and interviews with the patient's bed partner may also be used to precisely assess patterns and contributing factors.
+                Patients are evaluated through a detailed medical and sleep history. A sleep diary and interviews with the patient&apos;s bed partner may also be used to precisely assess patterns and contributing factors.
               </p>
             </div>
         </motion.div>
