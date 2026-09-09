@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -133,7 +133,7 @@ export default function ContactLandingPage() {
             transition={{ duration: 0.5 }}
             className="inline-block py-1 px-4 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/30 text-sm font-semibold mb-5 tracking-widest uppercase"
           >
-            We'd love to hear from you
+            We&apos;d love to hear from you
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -184,7 +184,7 @@ export default function ContactLandingPage() {
               <div className="relative z-10">
                 <h2 className="text-2xl font-black mb-2">Contact Information</h2>
                 <p className="text-emerald-200/80 text-sm mb-8 leading-relaxed">
-                  Reach us through any of the channels below and we'll respond
+                  Reach us through any of the channels below and we&apos;ll respond
                   as soon as possible.
                 </p>
                 <ul className="space-y-5">
@@ -264,12 +264,12 @@ export default function ContactLandingPage() {
               Send Us a Message
             </h2>
             <p className="text-slate-400 text-sm mb-8">
-              Fill in the form below and we'll get back to you within 1 business day.
+              Fill in the form below and we&apos;ll get back to you within 1 business day.
             </p>
 
             {isSubmitSuccessful && (
               <div className="mb-6 px-5 py-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-2xl text-sm font-medium">
-                ✅ Message sent successfully! We'll be in touch shortly.
+                ✅ Message sent successfully! We&apos;ll be in touch shortly.
               </div>
             )}
 
