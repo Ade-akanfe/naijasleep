@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { CheckCircle2, Activity, ShieldAlert, Microscope, AlertCircle, ArrowLeft } from "lucide-react";
+import { CheckCircle2, Activity, ShieldAlert, AlertCircle, ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const NightTerrorsSection = () => {
