@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -46,12 +46,12 @@ const HomeHeader = () => {
                 width={100}
                 height={100}
                 className="object-contain"
-                alt="NaijaSleep logo"
+                alt="Center for Sleep and Wellness logo"
               />
             </Link>
             {/* <Link href={"/"} className="flex items-center gap-2">
               <span className="text-sm font-black tracking-tight text-emerald-700 sm:text-base">
-                NaijaSleep
+                Center for Sleep and Wellness
               </span>
             </Link> */}
           </div>
@@ -63,7 +63,7 @@ const HomeHeader = () => {
                 width={100}
                 height={100}
                 className="object-contain"
-                alt="NaijaSleep logo"
+                alt="Center for Sleep and Wellness logo"
               />
             </Link>
           </span>
@@ -71,7 +71,7 @@ const HomeHeader = () => {
           {/* Compact Logo: Mobile */}
           {/* <span className="text-base text-[20px] font-semibold text-emerald-700 sm:hidden flex justify-center items-center">
             <Link href={"/"} className="w-auto h-auto">
-              NaijaSleep
+              Center for Sleep and Wellness
             </Link>
           </span> */}
         </div>
@@ -85,7 +85,7 @@ const HomeHeader = () => {
                 width={100}
                 height={100}
                 className="object-contain "
-                alt="NaijaSleep logo"
+                alt="Center for Sleep and Wellness logo"
               />
             </Link>
           </span>
@@ -99,12 +99,12 @@ const HomeHeader = () => {
               width={100}
               height={100}
               className="object-contain"
-              alt="NaijaSleep logo"
+              alt="Center for Sleep and Wellness logo"
             />
           </Link>
           {/* <Link href={"/"}>
             <span className="text-sm sm:text-base font-semibold text-emerald-700 hidden md:inline">
-              NaijaSleep
+              Center for Sleep and Wellness
             </span>
           </Link> */}
         </div>
@@ -186,7 +186,7 @@ const HomeHeader = () => {
               width={60}
               height={60}
               className="object-contain"
-              alt="NaijaSleep logo"
+              alt="Center for Sleep and Wellness logo"
             />
           </span>
           <button
@@ -213,7 +213,7 @@ const HomeHeader = () => {
                   width={60}
                   height={60}
                   className="object-contain"
-                  alt="NaijaSleep logo"
+                  alt="Center for Sleep and Wellness logo"
                 />
               </span>
             </Link>
@@ -306,3 +306,4 @@ const HomeHeader = () => {
 };
 
 export default HomeHeader;
+

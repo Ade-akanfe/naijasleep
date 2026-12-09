@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -81,7 +81,7 @@ export default function SignInPage() {
         transition={{ duration: 0.5 }}
         className="w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl border border-slate-100 bg-white grid lg:grid-cols-12 min-h-[620px]"
       >
-        {/* ── Left Column: Brand & Benefits ──────────────────────── */}
+        {/* â”€â”€ Left Column: Brand & Benefits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 p-8 sm:p-12 text-white flex flex-col justify-between relative overflow-hidden">
           {/* Ambient Glows */}
           <div className="absolute -top-20 -left-20 w-64 h-64 bg-emerald-600/25 rounded-full blur-3xl pointer-events-none" />
@@ -96,7 +96,7 @@ export default function SignInPage() {
 
           <div className="relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
-              <span>🇳🇬</span>
+              <span>ðŸ‡³ðŸ‡¬</span>
               <span>Patient Portal</span>
             </div>
 
@@ -124,7 +124,7 @@ export default function SignInPage() {
               </div>
               <div className="flex items-start gap-3 text-xs sm:text-sm text-emerald-100/90">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Zero travel — complete care from anywhere in Nigeria</span>
+                <span>Zero travel â€” complete care from anywhere in Nigeria</span>
               </div>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function SignInPage() {
           </div>
         </div>
 
-        {/* ── Right Column: Form ──────────────────────────────────── */}
+        {/* â”€â”€ Right Column: Form â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center bg-white">
           {/* Top Auth Switcher Pills */}
           <div className="flex items-center gap-2 p-1.5 bg-slate-100/80 rounded-2xl mb-8 w-fit">
@@ -160,7 +160,7 @@ export default function SignInPage() {
 
           <div className="mb-6">
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-              Sign in to NaijaSleep
+              Sign in to Center for Sleep and Wellness
             </h2>
             <p className="text-slate-500 text-sm mt-1.5">
               Enter your login credentials to access your patient dashboard.
@@ -216,7 +216,7 @@ export default function SignInPage() {
                       <div className="relative">
                         <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                         <Input
-                          placeholder="••••••••"
+                          placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                           type={showPassword ? "text" : "password"}
                           autoComplete="current-password"
                           className="pl-11 pr-11 h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
@@ -258,3 +258,4 @@ export default function SignInPage() {
     </div>
   );
 }
+

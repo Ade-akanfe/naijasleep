@@ -22,6 +22,25 @@ You can start editing the page by modifying `app/page.tsx` or `app/page.jsx`. Th
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Paystack card setup
+
+Apply `database/migrations/20261128220000_paystack_billing.sql` to create the
+payment-specific tables and server-side functions. It does not modify the
+shared `profiles` table. Configure `PAYSTACK_SECRET_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, and `PAYSTACK_TOKEN_ENCRYPTION_KEY` in local and
+deployment environments. The encryption key must be a stable, base64-encoded
+32-byte key. Generate one with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+Keep the key private and do not rotate it without re-encrypting saved
+authorizations. Paystack authorization codes are stored encrypted; only masked
+card metadata is returned to the account and admin interfaces. Configure the
+Paystack webhook URL as `/api/paystack/webhook` and subscribe it to
+`charge.success` and `charge.failed` events.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

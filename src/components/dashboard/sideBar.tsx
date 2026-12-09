@@ -73,17 +73,13 @@ export default function Sidebar({
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2">
               <Image
-                height={40}
-                width={40}
+                height={80}
+                width={80}
                 src="/naijasleep-logo.png"
                 alt="Logo"
-                className=" w-12 h-10 object-cover"
+                className="w-16 h-12 object-cover"
               />
-              {!collapsed && (
-                <span className="text-xl font-bold text-emerald-700">
-                  NaijaSleep
-                </span>
-              )}
+              
             </Link>
           </div>
           {!collapsed && (
@@ -150,3 +146,4 @@ export default function Sidebar({
     </>
   );
 }
+

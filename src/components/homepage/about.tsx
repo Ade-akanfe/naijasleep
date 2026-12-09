@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, useInView, easeOut } from "framer-motion";
 import Image from "next/image";
@@ -84,7 +84,7 @@ export default function AboutSection() {
             className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800 backdrop-blur-sm"
           >
             <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-            About NaijaSleep
+            About Center for Sleep and Wellness
           </motion.div>
 
           <motion.h2
@@ -93,7 +93,7 @@ export default function AboutSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
           >
-            Why Choose <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 bg-clip-text text-transparent">NaijaSleep</span>?
+            Why Choose <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 bg-clip-text text-transparent">Center for Sleep and Wellness</span>?
           </motion.h2>
 
           <motion.p
@@ -124,7 +124,7 @@ export default function AboutSection() {
               <div className="relative overflow-hidden rounded-[2rem] border border-emerald-100/80 bg-white shadow-[0_25px_60px_-20px_rgba(5,150,105,0.25)]">
                 <Image
                   src="/images/doctor-1.jpg"
-                  alt="NaijaSleep Medical Director and Sleep Specialist"
+                  alt="Center for Sleep and Wellness Medical Director and Sleep Specialist"
                   width={700}
                   height={850}
                   priority
@@ -264,3 +264,4 @@ export default function AboutSection() {
     </section>
   );
 }
+

@@ -28,7 +28,7 @@ export default function BookingPageComponent() {
     BookingTimeSlot[]
   >([]);
   const [selectedSlot, setSelectedSlot] = useState<BookingTimeSlot | null>(
-    null
+    null,
   );
 
   const [clientMessage, setClientMessage] = useState<string>(""); // NEW
@@ -141,15 +141,15 @@ export default function BookingPageComponent() {
     const { data, error: profileError } = await supabase
       .from("profiles")
       .select(
-        "full_name, phone, language, state, city, address1, email,is_premium,hippa_pdf,sleep_bang_pdf,sleep_auth_pdf,sleep_epworth_pdf,sleep_history_questionnaire_pdf,registration_pdf,consent_pdf,insurance_card"
+        "id,full_name, phone, language, state, city, address1, email,hippa_pdf,sleep_bang_pdf,sleep_auth_pdf,sleep_epworth_pdf,sleep_history_questionnaire_pdf,registration_pdf,consent_pdf,insurance_card",
       )
-      .eq("id", user) // assuming user is user.id
+      .eq("id", user)
       .single();
 
     const profile = data as ProfileUser | null;
 
     if (profileError || !profile) {
-      console.log(profileError)
+      console.error("Failed to fetch booking profile:", profileError);
       toast.error("Unable to fetch profile. Please try again.");
       return;
     }
@@ -173,17 +173,39 @@ export default function BookingPageComponent() {
     ];
 
     const incomplete = requiredFields.some(
-      (field) => !profile[field as keyof ProfileUser]
+      (field) => !profile[field as keyof ProfileUser],
     );
 
     if (incomplete) {
       toast.error(
-        "Please complete your profile before booking an appointment."
+        "Please complete your profile before booking an appointment.",
       );
       return;
     }
 
-    if (profile.is_premium === false) {
+    let hasSavedCard = false;
+    try {
+      const cardResponse = await fetch("/api/paystack/card", {
+        cache: "no-store",
+      });
+      const cardResult = await cardResponse.json();
+      if (!cardResponse.ok) {
+        throw new Error(cardResult.error || "Failed to verify saved card");
+      }
+      const paymentMethods = Array.isArray(cardResult.cards)
+        ? cardResult.cards
+        : [];
+      hasSavedCard = paymentMethods.some(
+        (method: { reusable?: boolean; last4?: string | null }) =>
+          method.reusable === true && /^\d{4}$/.test(method.last4 || ""),
+      );
+    } catch (error) {
+      console.error("Failed to verify saved booking card:", error);
+      toast.error("Unable to verify your saved card. Please try again.");
+      return;
+    }
+
+    if (!hasSavedCard) {
       toast.error("Please add a payment card before booking an appointment.");
       return;
     }

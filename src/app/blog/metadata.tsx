@@ -2,9 +2,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "NaijaSleep",
+  title: "Center for Sleep and Wellness",
   description:
-    "NaijaSleep offers expert diagnosis and treatment for sleep apnea, insomnia, and other sleep disorders. We provide 100% virtual consultations, home sleep studies, and personalized wellness programs.",
+    "Center for Sleep and Wellness offers expert diagnosis and treatment for sleep apnea, insomnia, and other sleep disorders. We provide 100% virtual consultations, home sleep studies, and personalized wellness programs.",
   keywords: [
     "sleep clinic Texas",
     "sleep apnea treatment",
@@ -15,20 +15,20 @@ export const metadata: Metadata = {
     "wellness programs",
     "sleep disorder clinic",
   ],
-  authors: [{ name: "NaijaSleep" }],
-  metadataBase: new URL("https://naijasleep.com"),
+  authors: [{ name: "Center for Sleep and Wellness" }],
+  metadataBase: new URL("https://Center for Sleep and Wellness.com"),
   openGraph: {
-    title: "NaijaSleep",
+    title: "Center for Sleep and Wellness",
     description:
       "Expert care for sleep disorders and wellness in Texas. Book your consultation today.",
-    url: "https://naijasleep.com",
-    siteName: "NaijaSleep",
+    url: "https://Center for Sleep and Wellness.com",
+    siteName: "Center for Sleep and Wellness",
     images: [
       {
-        url: "https://naijasleep.com/og-image.jpg",
+        url: "https://Center for Sleep and Wellness.com/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "NaijaSleep",
+        alt: "Center for Sleep and Wellness",
       },
     ],
     locale: "en_US",
@@ -36,10 +36,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NaijaSleep",
+    title: "Center for Sleep and Wellness",
     description:
       "Expert care for sleep disorders and wellness in Texas. Book your consultation today.",
-    images: ["https://naijasleep.com/og-image.jpg"],
+    images: ["https://Center for Sleep and Wellness.com/og-image.jpg"],
   },
   icons: {
     icon: "/favicon.ico",

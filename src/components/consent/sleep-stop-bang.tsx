@@ -57,11 +57,11 @@
 //       <div className="text-center mb-6">
 //         {/* Replace with <Image src="/logo.png" ... /> if you have a logo */}
 //         <h1 className="font-bold text-lg">
-//           NaijaSleep
+//           Center for Sleep and Wellness
 //         </h1>
 //         <p>7737 Southwest Freeway, Suite 965 | Houston, TX 77074</p>
 //         <p>Office: 281.667.9289 | Fax: 281.783.2832</p>
-//         <p>Website: www.naijasleep.com | Email: admin@naijasleep.com</p>
+//         <p>Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com</p>
 //       </div>
 
 //       {/* Title */}
@@ -322,11 +322,11 @@ export default function StopBangForm() {
       {/* Letterhead */}
       <div className="text-center mb-6">
         <h1 className="font-bold text-lg">
-          NaijaSleep
+          Center for Sleep and Wellness
         </h1>
         <p>7737 Southwest Freeway, Suite 965 | Houston, TX 77074</p>
         <p>Office: 281.667.9289 | Fax: 281.783.2832</p>
-        <p>Website: www.naijasleep.com | Email: admin@naijasleep.com</p>
+        <p>Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com</p>
       </div>
 
       {/* Title */}
@@ -433,3 +433,4 @@ export default function StopBangForm() {
     </div>
   );
 }
+

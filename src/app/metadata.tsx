@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "NaijaSleep | Better Sleep, Better Health",
+  title: "Center for Sleep and Wellness | Better Sleep, Better Health",
   description:
-    "NaijaSleep offers expert sleep care, personalized wellness guidance, and practical support for better rest, recovery, and everyday energy.",
+    "Center for Sleep and Wellness offers expert sleep care, personalized wellness guidance, and practical support for better rest, recovery, and everyday energy.",
   keywords: [
     "sleep and wellness Nigeria",
     "sleep clinic Lagos",
@@ -19,29 +19,29 @@ export const metadata: Metadata = {
     "CPAP therapy Nigeria",
     "weight management program",
     "lifestyle management wellness",
-    "NaijaSleep",
+    "Center for Sleep and Wellness",
     "telemedicine Nigeria",
   ],
   openGraph: {
     title:
-      "NaijaSleep | Nigeria's #1 Virtual Sleep Health Clinic",
+      "Center for Sleep and Wellness | Nigeria's #1 Virtual Sleep Health Clinic",
     description:
       "Transform your health with expert sleep care and wellness programs across Nigeria. Book a 100% virtual consultation today for personalized home sleep studies, CPAP therapy, and holistic treatments.",
-    url: "https://naijasleep.com",
-    siteName: "NaijaSleep",
+    url: "https://Center for Sleep and Wellness.com",
+    siteName: "Center for Sleep and Wellness",
     images: [
       {
         url: "/images/2023/09/pexels-photo-6976597.jpeg",
         width: 1200,
         height: 630,
-        alt: "NaijaSleep",
+        alt: "Center for Sleep and Wellness",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NaijaSleep",
+    title: "Center for Sleep and Wellness",
     description:
       "Your journey to better health starts with better sleep. Explore our sleep studies, CPAP therapy, and holistic wellness solutions today.",
     images: [

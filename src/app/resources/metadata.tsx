@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Health Resources, Calculators & Questionnaires | NaijaSleep",
+  title: "Health Resources, Calculators & Questionnaires | Center for Sleep and Wellness",
   description:
     "Explore health questionnaires, medical calculators like BMI, ESS, and STOP-BANG, plus downloadable resources to help assess and improve your sleep health.",
   keywords: [
@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     "Calorie calculator",
     "health questionnaires",
     "patient forms",
-    "NaijaSleep"
+    "Center for Sleep and Wellness"
   ],
   openGraph: {
-    title: "Health Resources, Calculators & Questionnaires | NaijaSleep",
+    title: "Health Resources, Calculators & Questionnaires | Center for Sleep and Wellness",
     description:
       "Access medical calculators, patient questionnaires, and downloadable health resources to support your sleep and wellness journey.",
-    url: "https://naijasleep.com/resources",
-    siteName: "NaijaSleep",
+    url: "https://Center for Sleep and Wellness.com/resources",
+    siteName: "Center for Sleep and Wellness",
     images: [
       {
         url: "/images/resource.jpg",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Health Resources, Calculators & Questionnaires | NaijaSleep",
+    title: "Health Resources, Calculators & Questionnaires | Center for Sleep and Wellness",
     description:
       "Access medical calculators, patient questionnaires, and downloadable health resources to support your wellness journey.",
     images: [
@@ -43,6 +43,6 @@ export const metadata: Metadata = {
     ]
   },
   alternates: {
-    canonical: "https://naijasleep.com/resources"
+    canonical: "https://Center for Sleep and Wellness.com/resources"
   }
 };

@@ -62,6 +62,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@next/eslint-plugin-next": "15.5.25",
     "@tailwindcss/postcss": "^4",
     "@types/jspdf": "^2.0.0",
     "@types/node": "^20",

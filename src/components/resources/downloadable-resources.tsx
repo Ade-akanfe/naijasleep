@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -6,7 +6,7 @@ import { MdDownload } from "react-icons/md";
 
 const downloadableResources = [
   {
-    doc: "/document/NAIJASLEEP-Sleep-Hygiene-Leaflet.pdf",
+    doc: "/document/Center for Sleep and Wellness-Sleep-Hygiene-Leaflet.pdf",
     text: "Healthy Sleep Habits",
     desc: "A practical guide to building routines that promote restful, restorative sleep.",
   },
@@ -17,7 +17,7 @@ const downloadableResources = [
   },
   {
     doc: "/document/patient-instruction-sleep-study.pdf",
-    text: "Patient Instruction – Sleep Study",
+    text: "Patient Instruction â€“ Sleep Study",
     desc: "Step-by-step instructions to prepare for your overnight sleep study.",
   },
   {
@@ -31,7 +31,7 @@ const downloadableResources = [
     desc: "Evidence-based tips and habits to improve your overall sleep quality.",
   },
   {
-    doc: "/document/NAIJASLEEP-Sleep-Diary.pdf",
+    doc: "/document/Center for Sleep and Wellness-Sleep-Diary.pdf",
     text: "Sleep Diary",
     desc: "Track your sleep patterns over time to help your care team spot trends.",
   },
@@ -64,7 +64,7 @@ export default function DownloadableResources() {
           Downloadable Resources
         </h2>
         <p className="text-slate-500 max-w-2xl leading-relaxed">
-          Access important forms and guides for better sleep and health — click
+          Access important forms and guides for better sleep and health â€” click
           any card to open the PDF.
         </p>
       </motion.div>
@@ -111,3 +111,4 @@ export default function DownloadableResources() {
     </section>
   );
 }
+

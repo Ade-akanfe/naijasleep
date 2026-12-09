@@ -122,18 +122,18 @@ export async function POST(req: Request) {
     const time = format(zoned, "hh:mm a", { timeZone });
 
     const googleCalendarUrl = generateGoogleCalendarLink(
-      "Appointment at NaijaSleep",
+      "Appointment at Center for Sleep and Wellness",
       start_time,
       end_time,
-      `Your appointment with NaijaSleep (${SwitchWords(clinic_type)})`
+      `Your appointment with Center for Sleep and Wellness (${SwitchWords(clinic_type)})`
     );
 
     const icsFile = generateICSFile(
       "Appointment at SWI Texas",
       start_time,
       end_time,
-      `Your appointment with NaijaSleep (${SwitchWords(clinic_type)})`,
-      "NaijaSleep"
+      `Your appointment with Center for Sleep and Wellness (${SwitchWords(clinic_type)})`,
+      "Center for Sleep and Wellness"
     );
 
     // Render admin email
@@ -143,7 +143,7 @@ export async function POST(req: Request) {
         clientEmail: clientRes.data.email,
         appointmentDate: date,
         appointmentTime: time,
-        dashboardUrl: "https://naijasleep.com/admin/dashboard",
+        dashboardUrl: "https://Center for Sleep and Wellness.com/admin/dashboard",
         clientMessage: message || "",
         googleCalendarUrl,
         phone: clientRes.data.phone,
@@ -165,7 +165,7 @@ export async function POST(req: Request) {
     // Send emails
     await Promise.all([
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@NaijaSleep.com>",
+        from: "Sleep and Wellness Institute <no-reply@Center for Sleep and Wellness.com>",
         to: adminRes.data.email,
         subject: "Appointment Reschedule Booking",
         html: adminEmailHtml,
@@ -177,7 +177,7 @@ export async function POST(req: Request) {
         ],
       }),
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@NaijaSleep.com>",
+        from: "Sleep and Wellness Institute <no-reply@Center for Sleep and Wellness.com>",
         to: clientRes.data.email,
         subject: "Appointment Reschedule Confirmation",
         html: clientEmailHtml,
@@ -197,3 +197,4 @@ export async function POST(req: Request) {
     return NextResponse.json({ message }, { status: 500 });
   }
 }
+

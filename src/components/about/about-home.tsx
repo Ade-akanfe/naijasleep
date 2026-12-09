@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -60,7 +60,8 @@ const AboutPageComponent = () => {
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
-            backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(circle, #ffffff 1px, transparent 1px)",
             backgroundSize: "28px 28px",
           }}
         />
@@ -97,9 +98,10 @@ const AboutPageComponent = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-emerald-100/90 text-base sm:text-lg md:text-xl max-w-3xl leading-relaxed mb-10"
           >
-            At NaijaSleep, our fellowship-trained physicians and clinicians bridge
-            world-class sleep medicine with integrative wellness to bring restorative
-            health to patients across Nigeria and the global diaspora.
+            At Center for Sleep and Wellness, our fellowship-trained physicians and clinicians
+            bridge world-class sleep medicine with integrative wellness to bring
+            restorative health to patients across Nigeria and the global
+            diaspora.
           </motion.p>
 
           {/* Trust stats */}
@@ -125,7 +127,6 @@ const AboutPageComponent = () => {
 
       {/* ── Main Content Container ───────────────────────────────── */}
       <section className="max-w-[90%] lg:max-w-7xl mx-auto py-16 md:py-24 space-y-20">
-
         {/* ── Provider 1: Dr. Olatunji S. Olaoye ─────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -148,9 +149,12 @@ const AboutPageComponent = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
-                    <MdVerified className="w-4 h-4" /> Board-Certified Specialist
+                    <MdVerified className="w-4 h-4" /> Board-Certified
+                    Specialist
                   </div>
-                  <p className="text-sm font-bold drop-shadow">Medical Director, NaijaSleep</p>
+                  <p className="text-sm font-bold drop-shadow">
+                    Medical Director, Center for Sleep and Wellness
+                  </p>
                 </div>
               </div>
 
@@ -171,7 +175,8 @@ const AboutPageComponent = () => {
             {/* Content Column */}
             <div className="w-full lg:w-7/12 flex flex-col justify-center">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
-                <FaGraduationCap className="text-sm" /> Fellowship-Trained Physician
+                <FaGraduationCap className="text-sm" /> Fellowship-Trained
+                Physician
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mb-4 leading-tight">
                 Olatunji S. Olaoye, MD, FACP, FAASM
@@ -179,26 +184,38 @@ const AboutPageComponent = () => {
 
               <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
                 <p>
-                  Dr. Olatunji S. Olaoye is a fellowship-trained and triple board-certified
-                  physician in <strong>Internal Medicine</strong>, <strong>Sleep Medicine</strong>,
-                  and <strong>Obesity Medicine</strong>. He is deeply committed to advancing
-                  patient-centered care that addresses both sleep health and metabolic vitality.
+                  Dr. Olatunji S. Olaoye is a fellowship-trained and triple
+                  board-certified physician in{" "}
+                  <strong>Internal Medicine</strong>,{" "}
+                  <strong>Sleep Medicine</strong>, and{" "}
+                  <strong>Obesity Medicine</strong>. He is deeply committed to
+                  advancing patient-centered care that addresses both sleep
+                  health and metabolic vitality.
                 </p>
                 <p>
-                  He also serves as a <strong>Clinical Assistant Professor of Medical Education</strong> at
-                  the <strong>Texas A&amp;M University College of Medicine</strong>, Houston Methodist
-                  Willowbrook Hospital, mentoring future physicians in sleep and lifestyle medicine.
+                  He also serves as a{" "}
+                  <strong>
+                    Clinical Assistant Professor of Medical Education
+                  </strong>{" "}
+                  at the{" "}
+                  <strong>Texas A&amp;M University College of Medicine</strong>,
+                  Houston Methodist Willowbrook Hospital, mentoring future
+                  physicians in sleep and lifestyle medicine.
                 </p>
                 <p>
-                  Dr. Olaoye completed his residency in Internal Medicine before pursuing fellowship
-                  training in Sleep Medicine. He expanded his clinical expertise with board certification
-                  in Obesity Medicine, understanding the crucial interconnected link between weight,
-                  cardiovascular health, and restorative rest.
+                  Dr. Olaoye finished medicine and surgery at the{" "}
+                  <strong>University of Ilorin, Nigeria</strong>, before
+                  completing his residency in Internal Medicine and pursuing
+                  fellowship training in Sleep Medicine. He expanded his
+                  clinical expertise with board certification in Obesity
+                  Medicine, understanding the crucial interconnected link
+                  between weight, cardiovascular health, and restorative rest.
                 </p>
                 <p>
-                  Renowned for his compassionate, attentive care, Dr. Olaoye prioritizes listening
-                  to every patient and tailoring evidence-based treatment plans for sleep apnea,
-                  insomnia, restless leg syndrome, and circadian rhythm disorders.
+                  Renowned for his compassionate, attentive care, Dr. Olaoye
+                  prioritizes listening to every patient and tailoring
+                  evidence-based treatment plans for sleep apnea, insomnia,
+                  restless leg syndrome, and circadian rhythm disorders.
                 </p>
               </div>
 
@@ -222,100 +239,6 @@ const AboutPageComponent = () => {
           </div>
         </motion.div>
 
-        {/* ── Provider 2: Ms. Idowu O. ───────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 sm:p-10 lg:p-12"
-        >
-          <div className="flex flex-col lg:flex-row-reverse gap-10 lg:gap-14 items-center">
-            {/* Image Column */}
-            <div className="w-full lg:w-5/12 flex flex-col items-center">
-              <div className="relative w-full max-w-sm aspect-[4/5] rounded-3xl overflow-hidden shadow-lg border-4 border-emerald-50">
-                <Image
-                  src="/images/idowu_n.webp"
-                  alt="Idowu O., RN, MSN, AGNP-C"
-                  fill
-                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
-                    <MdVerified className="w-4 h-4" /> Board-Certified Nurse Practitioner
-                  </div>
-                  <p className="text-sm font-bold drop-shadow">Integrative Health &amp; Fitness</p>
-                </div>
-              </div>
-
-              {/* Quick credential chips */}
-              <div className="flex flex-wrap justify-center gap-2 mt-4 max-w-sm">
-                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-100">
-                  AANP Board-Certified
-                </span>
-                <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-100">
-                  NASM Certified
-                </span>
-                <span className="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-100">
-                  AFAA Instructor
-                </span>
-              </div>
-            </div>
-
-            {/* Content Column */}
-            <div className="w-full lg:w-7/12 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
-                <FaAward className="text-sm" /> Nurse Practitioner &amp; Fitness Specialist
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mb-4 leading-tight">
-                Idowu O., RN, MSN, AGNP-C
-              </h2>
-
-              <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
-                <p>
-                  Ms. Idowu O. is an AANP board-certified <strong>Nurse Practitioner</strong> with
-                  a passionate commitment to integrative medicine, chronic disease prevention, and active
-                  wellness. She also holds specialized certifications from the <strong>National
-                  Academy of Sports Medicine (NASM)</strong> and the <strong>Athletics and Fitness
-                  Association of America (AFAA)</strong>.
-                </p>
-                <p>
-                  Bridging clinical treatment with active lifestyle modification, Ms. Idowu founded an
-                  online wellness community where she conducts live group sessions combining
-                  evidence-based fitness with practical preventive health education.
-                </p>
-                <p>
-                  In telehealth consultations, she is appreciated for her warm, approachable demeanor
-                  and holistic framework. She guides patients in aligning sleep hygiene, physical activity,
-                  and nutritional habits with their personal health goals.
-                </p>
-                <p>
-                  Conducting consultations 100% virtually, Ms. Idowu ensures every patient receives
-                  empowering, individualized care that supports both physical and mental flourishing.
-                </p>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                <Link
-                  href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-7 py-3.5 rounded-2xl transition-all duration-200 font-bold shadow-md shadow-emerald-700/20 hover:-translate-y-0.5"
-                >
-                  <MdCalendarMonth className="w-5 h-5 text-emerald-200" />
-                  Book a Consultation
-                </Link>
-                <Link
-                  href="/resources"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-emerald-700 hover:text-emerald-800 font-bold text-sm px-4 py-3 hover:underline"
-                >
-                  Explore Free Resources <MdArrowForward className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
         {/* ── 4 Clinical Pillars ────────────────────────────────── */}
         <div>
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -326,8 +249,8 @@ const AboutPageComponent = () => {
               The Foundations of Our Practice
             </h3>
             <p className="text-slate-500 text-sm sm:text-base mt-3">
-              We blend clinical rigor with compassionate guidance so you receive holistic,
-              long-lasting outcomes.
+              We blend clinical rigor with compassionate guidance so you receive
+              holistic, long-lasting outcomes.
             </p>
           </div>
 
@@ -371,8 +294,9 @@ const AboutPageComponent = () => {
               Take the First Step Toward Restful Sleep
             </h3>
             <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed mb-8">
-              Whether you are experiencing chronic fatigue, persistent snoring, or restless nights,
-              our specialists are here to guide you to lasting recovery.
+              Whether you are experiencing chronic fatigue, persistent snoring,
+              or restless nights, our specialists are here to guide you to
+              lasting recovery.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
@@ -397,3 +321,4 @@ const AboutPageComponent = () => {
 };
 
 export default AboutPageComponent;
+

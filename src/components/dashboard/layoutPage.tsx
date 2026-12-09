@@ -12,11 +12,11 @@ function Preloader() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-white">
       <Image
-        src="/images/logo.jpg"
-        alt="Loading..."
+        src="/naijasleep-logo.png"
+        alt="Center for Sleep and Wellness logo"
         width={100}
         height={100}
-        className="animate-pulse"
+        className="animate-pulse object-contain"
       />
     </div>
   );

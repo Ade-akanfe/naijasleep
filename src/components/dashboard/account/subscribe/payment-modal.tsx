@@ -7,7 +7,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createClient } from "@/utils/supabase/client";
 
 interface PaymentModalProps {
   open: boolean;
@@ -22,15 +23,27 @@ export function PaymentModal({
 }: PaymentModalProps) {
   const [method, setMethod] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const supabase = createClient();
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      const { data } = await supabase.auth.getUser();
+      setUserEmail(data?.user?.email || null);
+    };
+
+    fetchUser();
+  }, []);
 
   const handleCheckout = async () => {
-    if (!method || !selectedPlan) return;
+    if (!method) return;
     setLoading(true);
+    let redirecting = false;
 
     try {
       let endpoint = "";
-      if (method === "Stripe") {
-        endpoint = "/api/stripe/checkout";
+      if (method === "Paystack") {
+        endpoint = "/api/paystack/checkout";
       } else if (method === "PayPal") {
         endpoint = "/api/paypal/checkout";
       } else {
@@ -38,25 +51,34 @@ export function PaymentModal({
         return;
       }
 
+      if (!userEmail) {
+        throw new Error("User email not found. Please log in again.");
+      }
+
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: selectedPlan }),
+        body: JSON.stringify({
+          email: userEmail,
+          ...(method === "Paystack"
+            ? { idempotencyKey: crypto.randomUUID() }
+            : {}),
+        }),
       });
 
       const data = await res.json();
 
       if (data.url) {
-        window.location.href = data.url;
+        window.location.assign(data.url);
+        redirecting = true;
       } else {
-        alert(data.error || "Something went wrong. Try again.");
+        throw new Error(data.error || "Something went wrong. Try again.");
       }
     } catch (err) {
       console.error("Checkout Error:", err);
-      alert("Payment failed. Please try again.");
+      alert(err instanceof Error ? err.message : "Payment failed. Please try again.");
     } finally {
-      setLoading(false);
-      onClose();
+      if (!redirecting) setLoading(false);
     }
   };
 
@@ -64,15 +86,15 @@ export function PaymentModal({
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="space-y-4">
         <DialogHeader>
-          <DialogTitle>Select Payment Method</DialogTitle>
+          <DialogTitle>Link Payment Method</DialogTitle>
         </DialogHeader>
         <div className="space-y-2">
           <Button
-            variant={method === "Stripe" ? "default" : "outline"}
-            onClick={() => setMethod("Stripe")}
+            variant={method === "Paystack" ? "default" : "outline"}
+            onClick={() => setMethod("Paystack")}
             disabled={loading}
           >
-            Stripe
+            Paystack (Naira)
           </Button>
           <Button
             variant={method === "PayPal" ? "default" : "outline"}
@@ -94,8 +116,9 @@ export function PaymentModal({
           onClick={handleCheckout}
           className="w-full bg-emerald-600 hover:bg-emerald-700"
         >
-          {loading ? "Processing..." : "Continue"}
+          {loading ? "Processing..." : "Link Card"}
         </Button>
+        <p className="text-center text-xs text-slate-400">Powered by Paystack</p>
       </DialogContent>
     </Dialog>
   );

@@ -12,19 +12,26 @@
 
 interface BillingConfirmationEmailProps {
   fullName: string;
-  last4: string;
-  amount: number; // in dollars
-  slotId: string;
-  dashboardUrl: string;
+  last4?: string | null;
+  amount: number;
+  currency: string;
+  slotId?: string | null;
+  dashboardUrl?: string;
 }
 
 export default function BillingConfirmationEmail({
   fullName,
   last4,
   amount,
+  currency,
   slotId,
   dashboardUrl,
 }: BillingConfirmationEmailProps) {
+  const formattedAmount = new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency,
+  }).format(amount / 100);
+
   return (
     <Html>
       <Head />
@@ -43,7 +50,7 @@ export default function BillingConfirmationEmail({
           }}
         >
           <Img
-            src="/images/naijasleep-logo.png"
+            src="/images/Center for Sleep and Wellness-logo.png"
             alt="SWI Texas Logo"
             width="150"
           />
@@ -57,45 +64,62 @@ export default function BillingConfirmationEmail({
           <Text>Hi {fullName},</Text>
 
           <Text>
-            We’ve successfully billed <strong>${amount.toFixed(2)}</strong> to
-            your card ending in <strong>{last4}</strong> for your recent booking.
+            We’ve successfully charged <strong>{formattedAmount}</strong>
+            {last4 ? (
+              <>
+                {" "}to your card ending in <strong>{last4}</strong>
+              </>
+            ) : null}
+            {slotId ? " for your recent booking." : "."}
           </Text>
 
           <Text>
-            <strong>Booking ID:</strong> {slotId}
-            <br />
-            <strong>Amount:</strong> ${amount.toFixed(2)}
+            {slotId ? (
+              <>
+                <strong>Booking ID:</strong> {slotId}
+                <br />
+              </>
+            ) : null}
+            <strong>Amount:</strong> {formattedAmount}
             <br />
             <strong>Status:</strong> Paid
           </Text>
 
-          <Text>
-            You can view your booking details anytime in your dashboard:
-            <br />
-            <Link href={dashboardUrl} target="_blank" style={{ color: "#6b46c1" }}>
-              {dashboardUrl}
-            </Link>
-          </Text>
+          {dashboardUrl ? (
+            <>
+              <Text>
+                You can view your booking details anytime in your dashboard:
+                <br />
+                <Link
+                  href={dashboardUrl}
+                  target="_blank"
+                  style={{ color: "#6b46c1" }}
+                >
+                  {dashboardUrl}
+                </Link>
+              </Text>
 
-          <Button
-            href={dashboardUrl}
-            style={{
-              backgroundColor: "#6b46c1",
-              color: "#fff",
-              padding: "12px 20px",
-              borderRadius: "6px",
-              textDecoration: "none",
-              display: "inline-block",
-              fontSize: "14px",
-              marginTop: "10px",
-            }}
-          >
-            View Booking
-          </Button>
+              <Button
+                href={dashboardUrl}
+                style={{
+                  backgroundColor: "#6b46c1",
+                  color: "#fff",
+                  padding: "12px 20px",
+                  borderRadius: "6px",
+                  textDecoration: "none",
+                  display: "inline-block",
+                  fontSize: "14px",
+                  marginTop: "10px",
+                }}
+              >
+                View Booking
+              </Button>
+            </>
+          ) : null}
 
           <Hr />
           <Text style={{ fontSize: "12px", color: "#888" }}>
-            NaijaSleep © {new Date().getFullYear()}
+            Center for Sleep and Wellness Limited © {new Date().getFullYear()}
           </Text>
         </Container>
       </Body>

@@ -19,7 +19,7 @@ type Slot = {
 
   // Payment / Billing
   payment_status?: string | null; // e.g., "paid", "pending", "failed"
-  amount_billed?: number | null; // stored in cents from Stripe
+  amount_billed?: number | null; // stored in minor currency units (kobo)
 
   // Status & Metadata
   status?: string | null; // e.g., "confirmed", "canceled"

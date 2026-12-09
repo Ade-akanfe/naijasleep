@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { FaFacebookF, FaTwitter, FaInstagram, FaTiktok } from "react-icons/fa";
 
 const Footer = () => {
@@ -6,12 +6,12 @@ const Footer = () => {
     <footer className="w-full bg-slate-950 px-6 pt-16 text-white">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 lg:flex-row">
         <div className="w-full space-y-4 lg:w-2/3">
-          <h2 className="text-2xl font-bold text-emerald-300">NaijaSleep</h2>
+          <h2 className="text-2xl font-bold text-emerald-300">Center for Sleep and Wellness</h2>
           <p className="text-sm text-emerald-100/80">
             Sleep care, recovery, and everyday wellness support.
           </p>
           <p className="text-sm leading-relaxed text-gray-300">
-            NaijaSleep helps patients build healthier routines around better sleep, stress
+            Center for Sleep and Wellness helps patients build healthier routines around better sleep, stress
             reduction, and sustainable wellbeing. We provide thoughtful, evidence-based care
             and practical support for long-term health.
           </p>
@@ -26,7 +26,7 @@ const Footer = () => {
           <form className="mt-2 flex flex-col gap-3 sm:flex-row">
             <input
               type="email"
-              placeholder="Type your email…"
+              placeholder="Type your emailâ€¦"
               className="w-full flex-grow rounded-full bg-white px-4 py-3 text-sm text-gray-900 placeholder-gray-500 transition focus:outline-none focus:ring-2 focus:ring-emerald-300"
             />
             <button
@@ -38,7 +38,7 @@ const Footer = () => {
           </form>
 
           <div className="mt-4 flex gap-4 text-xl">
-            <Link href="https://www.facebook.com/NaijaSleep/" aria-label="Facebook">
+            <Link href="https://www.facebook.com/Center for Sleep and Wellness/" aria-label="Facebook">
               <FaFacebookF className="transition hover:text-emerald-300" />
             </Link>
             <Link
@@ -65,10 +65,11 @@ const Footer = () => {
       </div>
 
       <div className="mx-auto mt-6 w-full max-w-7xl border-t border-gray-700 py-5 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} NaijaSleep. All rights reserved.
+        Â© {new Date().getFullYear()} Center for Sleep and Wellness. All rights reserved.
       </div>
     </footer>
   );
 };
 
 export default Footer;
+

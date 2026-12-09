@@ -554,7 +554,7 @@ export default function SleepAuthReleaseForm() {
         name="facility"
         placeholder="Hospital/Facility/Practice Name"
         disabled
-        value={"NaijaSleep"}
+        value={"Center for Sleep and Wellness"}
       />
       <p>May release the above information to</p>
       <Label>Address and Phone</Label>
@@ -640,3 +640,4 @@ export default function SleepAuthReleaseForm() {
     </div>
   );
 }
+

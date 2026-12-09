@@ -1,4 +1,4 @@
-import {
+﻿import {
   Html,
   Head,
   Body,
@@ -43,7 +43,7 @@ export default function ClientBookingEmail({
           }}
         >
           <Img
-            src="/images/naijasleep-logo.png"
+            src="/images/Center for Sleep and Wellness-logo.png"
             alt="SWI Texas Logo"
             width="150"
           />
@@ -58,7 +58,7 @@ export default function ClientBookingEmail({
             Hi {clientName},
             <br />
             Thank you for rescheduling your booking with the Sleep and Wellness
-            Institute of Texas! We’ve reserved your slot as follows:
+            Institute of Texas! Weâ€™ve reserved your slot as follows:
           </Text>
 
           <Text>
@@ -91,10 +91,11 @@ export default function ClientBookingEmail({
 
           <Hr />
           <Text style={{ fontSize: "12px", color: "#888" }}>
-            NaijaSleep © {new Date().getFullYear()}
+            Center for Sleep and Wellness Limited Â© {new Date().getFullYear()}
           </Text>
         </Container>
       </Body>
     </Html>
   );
 }
+

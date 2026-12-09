@@ -1,5 +1,4 @@
-﻿
-import {
+﻿import {
   Html,
   Head,
   Preview,
@@ -14,8 +13,7 @@ import {
 } from "@react-email/components";
 import React from "react";
 
-const logoUrl =
-  "/images/naijasleep-logo.png";
+const logoUrl = "/images/Center for Sleep and Wellness-logo.png";
 
 export default function WelcomeEmail({
   name,
@@ -36,10 +34,10 @@ export default function WelcomeEmail({
             style={logo}
           />
           <Heading as="h2" style={heading}>
-            Welcome to Sweet Texas Sleep, {name}!
+            Welcome to Center for Sleep and Wellness Limited, {name}!
           </Heading>
           <Text style={paragraph}>
-            We’re excited to have you on board. At Sweet Texas Sleep, our goal
+            We’re excited to have you on board. At Sleep and wellness Limited, our goal
             is to help you rest better, live better, and wake up refreshed every
             day.
           </Text>
@@ -123,4 +121,3 @@ const footer = {
   color: "#6B7280",
   textAlign: "center" as const,
 };
-

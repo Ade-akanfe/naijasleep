@@ -69,7 +69,7 @@ export async function POST(req: Request) {
   // 4. Send email using Resend
   try {
     // await resend.emails.send({
-    //   from: "Admin Login <admin@naijasleep.com>",
+    //   from: "Admin Login <admin@Center for Sleep and Wellness.com>",
     //   to: email,
     //   subject: "Your Admin Login Code",
     //   html: `<p>Your login code is: <strong>${code}</strong></p><p>This code will expire in 1 hour.</p>`,
@@ -84,3 +84,4 @@ export async function POST(req: Request) {
     );
   }
 }
+

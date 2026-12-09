@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const resources = [
   {
     title: "Sleep hygiene tips",
-    href: "/document/NAIJASLEEP-Sleep-Hygiene-Leaflet.pdf",
+    href: "/document/Center for Sleep and Wellness-Sleep-Hygiene-Leaflet.pdf",
   },
   {
     title: "Patient Instruction – Sleep Study",
@@ -43,3 +43,4 @@ export default function WellnessResources() {
     </Card>
   );
 }
+

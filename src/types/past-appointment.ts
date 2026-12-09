@@ -10,7 +10,7 @@ export default interface PastAppointment {
 
   // Payment / Billing
   payment_status?: string | null; // e.g., "paid", "pending", "failed"
-  amount_billed?: number | null; // stored in cents from Stripe
+  amount_billed?: number | null; // stored in minor currency units (kobo)
   payment_method_id?: string | null;
 
   // Status & Metadata

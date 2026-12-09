@@ -1,8 +1,12 @@
-import nextPlugin from "@next/eslint-plugin-next";
-import tsPlugin from "@typescript-eslint/eslint-plugin";
+import { createRequire } from "module";
 import tsParser from "@typescript-eslint/parser";
-import reactPlugin from "eslint-plugin-react";
-import hooksPlugin from "eslint-plugin-react-hooks";
+
+const require = createRequire(import.meta.url);
+
+const nextPlugin = require("@next/eslint-plugin-next");
+const tsPlugin = require("@typescript-eslint/eslint-plugin");
+const reactPlugin = require("eslint-plugin-react");
+const hooksPlugin = require("eslint-plugin-react-hooks");
 
 const eslintConfig = [
   {

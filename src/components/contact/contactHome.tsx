@@ -53,8 +53,8 @@ const contactDetails = [
   {
     icon: <FaEnvelope className="w-4 h-4" />,
     label: "Email Support",
-    value: "admin@naijasleep.com",
-    href: "mailto:admin@naijasleep.com",
+    value: "admin@Center for Sleep and Wellness.com",
+    href: "mailto:admin@Center for Sleep and Wellness.com",
   },
   {
     icon: <FaPhone className="w-4 h-4" />,
@@ -73,7 +73,7 @@ const contactDetails = [
 const socials = [
   {
     icon: <FaFacebookF />,
-    href: "https://www.facebook.com/NaijaSleep/",
+    href: "https://www.facebook.com/Center for Sleep and Wellness/",
     label: "Facebook",
     color: "hover:bg-blue-600",
   },
@@ -241,10 +241,10 @@ export default function ContactLandingPage() {
               <p className="text-slate-500 text-sm leading-relaxed">
                 For the fastest response, email us directly at{" "}
                 <a
-                  href="mailto:admin@naijasleep.com"
+                  href="mailto:admin@Center for Sleep and Wellness.com"
                   className="text-emerald-600 font-semibold hover:underline"
                 >
-                  admin@naijasleep.com
+                  admin@Center for Sleep and Wellness.com
                 </a>{" "}
                 with your name and preferred callback time.
               </p>
@@ -400,3 +400,4 @@ export default function ContactLandingPage() {
     </main>
   );
 }
+

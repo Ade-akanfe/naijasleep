@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -44,7 +44,7 @@ const HypersomniaSection = () => {
               Hypersomnia is a sleep disorder that causes uncontrollable sleepiness during the day.
             </p>
             <p className="text-emerald-100 opacity-80 leading-relaxed">
-              Patients often report experiencing trouble waking up after the recommended 7–8 hours of sleep. They may also feel an uncontrollable urge to take naps during meals or social interactions, which can impact productivity at work and school. Knowing what triggers hypersomnia can help improve normal function.
+              Patients often report experiencing trouble waking up after the recommended 7â€“8 hours of sleep. They may also feel an uncontrollable urge to take naps during meals or social interactions, which can impact productivity at work and school. Knowing what triggers hypersomnia can help improve normal function.
             </p>
           </motion.div>
 
@@ -169,7 +169,7 @@ const HypersomniaSection = () => {
               </div>
               <h2 className="text-2xl font-bold text-blue-900 mb-6">Available Treatments</h2>
               <p className="text-blue-800/80 leading-relaxed mb-6">
-                Treatment depends on the severity of the condition. Stimulant medications like modafinil may be prescribed to improve alertness. At NaijaSleep, we tailor a personalized virtual plan that combines evidence-based therapies, such as:
+                Treatment depends on the severity of the condition. Stimulant medications like modafinil may be prescribed to improve alertness. At Center for Sleep and Wellness, we tailor a personalized virtual plan that combines evidence-based therapies, such as:
               </p>
               <ul className="space-y-4">
                 {[
@@ -191,3 +191,4 @@ const HypersomniaSection = () => {
 };
 
 export default HypersomniaSection;
+

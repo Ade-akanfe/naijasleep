@@ -65,15 +65,15 @@ export default function ContactPage() {
             <li>
               <strong>Email:</strong>{" "}
               <a
-                href="mailto:admin@naijasleep.com"
+                href="mailto:admin@Center for Sleep and Wellness.com"
                 className="text-emerald-700 hover:underline"
               >
-                admin@naijasleep.com
+                admin@Center for Sleep and Wellness.com
               </a>
             </li>
             <li className="flex gap-4 mt-6">
               <Link
-                href="https://www.facebook.com/NaijaSleep/"
+                href="https://www.facebook.com/Center for Sleep and Wellness/"
                 aria-label="Facebook"
                 className="text-emerald-700 hover:text-emerald-900 text-2xl transition"
               >
@@ -166,3 +166,4 @@ export default function ContactPage() {
     </main>
   );
 }
+

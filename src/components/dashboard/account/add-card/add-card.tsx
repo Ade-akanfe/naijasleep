@@ -1,170 +1,113 @@
 ﻿"use client";
 
-import { useState } from "react";
-import { loadStripe } from "@stripe/stripe-js";
-import {
-  Elements,
-  CardNumberElement,
-  CardExpiryElement,
-  CardCvcElement,
-  useStripe,
-  useElements,
-} from "@stripe/react-stripe-js";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { FaStripe } from "react-icons/fa";
-// import { FaStripe } from "react-icons/fa"; // FontAwesome Stripe logo
+import { Button } from "@/components/ui/button";
+import { createClient } from "@/utils/supabase/client";
+import { Loader } from "lucide-react";
 
-const stripePromise = loadStripe(
-  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
-);
-
-function CardForm() {
-  const stripe = useStripe();
-  const elements = useElements();
-  const router = useRouter();
-
-  const [error, setError] = useState("");
-  const [name, setName] = useState("");
+export default function AddCardPageComponent() {
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fetchingUser, setFetchingUser] = useState(true);
+  const router = useRouter();
+  const supabase = createClient();
 
-  const elementStyle = {
-    style: {
-      base: {
-        fontSize: "16px",
-        color: "#32325d",
-        fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
-        "::placeholder": { color: "#a0aec0" },
-      },
-      invalid: { color: "#fa755a" },
-    },
-  };
+  useEffect(() => {
+    const fetchUser = async () => {
+      const { data } = await supabase.auth.getUser();
+      if (data?.user?.email) {
+        setEmail(data.user.email);
+      }
+      setFetchingUser(false);
+    };
+    fetchUser();
+  }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!stripe || !elements) return;
-    setError("");
+  const handleSaveCard = async () => {
     setLoading(true);
+    let redirecting = false;
 
     try {
-      // Create SetupIntent
-      const res = await fetch("/api/create-setup-intent", { method: "POST" });
-      const { clientSecret } = await res.json();
-
-      const cardElement = elements.getElement(CardNumberElement);
-      if (!cardElement) {
-        setError("Card number is missing");
-        setLoading(false);
-        return;
-      }
-
-      // Confirm card setup
-      const { setupIntent, error: stripeError } = await stripe.confirmCardSetup(
-        clientSecret,
-        {
-          payment_method: {
-            card: cardElement,
-            billing_details: { name },
-          },
-        }
-      );
-
-      if (stripeError) {
-        setError(stripeError.message || "Failed to save card");
-        toast.error(stripeError.message || "Failed to save card");
-        setLoading(false);
-        return;
-      }
-
-      // Save Payment Method ID to Supabase
-      const saveRes = await fetch("/api/save-card", {
+      const res = await fetch("/api/paystack/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          paymentMethodId: setupIntent.payment_method,
-          name,
+          email,
+          idempotencyKey: crypto.randomUUID(),
         }),
       });
 
-      if (!saveRes.ok) {
-        const response = await saveRes.json();
-        console.log(response.error);
-        toast.error(response.error ?? "Error saving card to your account");
-        setLoading(false);
-        return;
-      }
+      const data = await res.json();
 
-      toast.success("Card added successfully!");
-      router.push("/account/cards");
-    } catch (err) {
-      toast.error("An unexpected error occurred");
+      if (data.url) {
+        window.location.assign(data.url);
+        redirecting = true;
+      } else {
+        throw new Error(data.error || "Failed to initialize card saving");
+      }
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
-      setLoading(false);
+      if (!redirecting) setLoading(false);
     }
   };
 
-  return (
-    <form
-      onSubmit={handleSubmit}
-      className="w-[60%] max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md space-y-4"
-    >
-      <h2 className="text-xl font-bold">Add Credit Card</h2>
-
-      <label className="block text-sm font-medium">Name on Card</label>
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="John Doe"
-        className="border border-gray-300 rounded-lg p-3 w-full"
-        required
-      />
-
-      <label className="block text-sm font-medium">Card Number</label>
-      <div className="border border-gray-300 rounded-lg p-3">
-        <CardNumberElement options={elementStyle} />
+  if (fetchingUser) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader className="animate-spin text-emerald-600" size={32} />
       </div>
+    );
+  }
+  return (
+    <div className="flex items-center justify-center min-h-screen p-4">
+      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-sm border border-slate-100 space-y-6 text-center">
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold text-slate-900">
+            Add Payment Method
+          </h2>
+          <p className="text-slate-500 text-sm">
+            Securely link your card for future payments. A one-time ₦50
+            authorization payment is required.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium">Expiry Date</label>
-          <div className="border border-gray-300 rounded-lg p-3">
-            <CardExpiryElement options={elementStyle} />
+        <div className="space-y-4 text-left">
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-700">
+              Email Address
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+              placeholder="your@email.com"
+              required
+            />
           </div>
         </div>
-        <div>
-          <label className="block text-sm font-medium">CVC</label>
-          <div className="border border-gray-300 rounded-lg p-3">
-            <CardCvcElement options={elementStyle} />
-          </div>
-        </div>
+
+        <Button
+          onClick={handleSaveCard}
+          disabled={loading || !email}
+          className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-6 rounded-xl font-bold text-lg transition-all disabled:opacity-50"
+        >
+          {loading ? "Opening secure checkout..." : "Save Card Securely"}
+        </Button>
+
+        <p className="text-xs text-slate-400">
+          Your card details are handled securely by Paystack.
+          <br />
+          <span className="font-semibold">Powered by Paystack</span>
+        </p>
       </div>
-
-      {error && <p className="text-red-500 text-sm font-semibold">{error}</p>}
-
-      <button
-        type="submit"
-        disabled={!stripe || loading}
-        className={`${
-          loading ? "bg-gray-400" : "bg-emerald-600 hover:bg-emerald-700"
-        } text-white px-4 py-2 rounded-md w-full font-semibold cursor-pointer`}
-      >
-        {loading ? "Saving..." : "Save Card"}
-      </button>
-
-      {/* Powered by Stripe */}
-      <div className="flex items-center justify-center gap-2 text-gray-500 text-sm mt-4">
-        <span>Powered by</span>
-        <FaStripe className="text-emerald-600 text-lg" size={40} />
-      </div>
-    </form>
-  );
-}
-
-export default function AddCardPageComponent() {
-  return (
-    <Elements stripe={stripePromise}>
-      <CardForm />
-    </Elements>
+    </div>
   );
 }

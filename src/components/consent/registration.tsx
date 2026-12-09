@@ -11,14 +11,14 @@
 //       {/* Header */}
 //       <div className="text-center">
 //         <h1 className="text-xl font-bold">
-//           NaijaSleep
+//           Center for Sleep and Wellness
 //         </h1>
 //         <p className="text-sm text-gray-600">
 //           7737 Southwest Freeway, Suite 965 | Houston, TX 77074 <br />
 //           Office: 281.667.9289 | Fax: 281.783.2832
 //         </p>
 //         <p className="text-sm text-gray-600">
-//           Website: www.naijasleep.com | Email: admin@naijasleep.com
+//           Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com
 //         </p>
 //         <h2 className="mt-4 text-lg font-semibold">REGISTRATION</h2>
 //       </div>
@@ -192,7 +192,7 @@
 //         <h3 className="font-semibold mb-2">Assignment and Release</h3>
 //         <p className="text-sm text-gray-700 leading-relaxed mb-2">
 //           The above information is true to the best of my knowledge. I authorize
-//           NaijaSleep to file my medical claims to my
+//           Center for Sleep and Wellness to file my medical claims to my
 //           insurance and release medical information necessary to process any
 //           claim. I authorize payment of medical benefits to Sleep & Wellness
 //           Institute of Texas. I hereby acknowledge and understand that I am
@@ -390,7 +390,7 @@ export default function RegistrationForm() {
       };
 
       // ---------- HEADER ----------
-      page.drawText("NaijaSleep", {
+      page.drawText("Center for Sleep and Wellness", {
         x: 150,
         y: currentY,
         size: 16,
@@ -400,7 +400,7 @@ export default function RegistrationForm() {
 
       drawText("7737 Southwest Freeway, Suite 965 | Houston, TX 77074");
       drawText("Office: 281.667.9289 | Fax: 281.783.2832");
-      drawText("Website: www.naijasleep.com | Email: admin@naijasleep.com", "", {
+      drawText("Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com", "", {
         gap: sectionSpacing,
       });
       drawText("REGISTRATION", "_________________________________________", {
@@ -525,7 +525,7 @@ export default function RegistrationForm() {
       // ---------- CONSENT ----------
       drawText("Assignment and Release", "", { size: 12, gap: sectionSpacing });
       drawText(
-        "The above information is true to the best of my knowledge. I authorize NaijaSleep..."
+        "The above information is true to the best of my knowledge. I authorize Center for Sleep and Wellness..."
       );
       drawText("Patient/Guardian Signature:", formData.signature);
       drawText("Date:", formData.signatureDate);
@@ -1380,3 +1380,4 @@ export default function RegistrationForm() {
     </form>
   );
 }
+

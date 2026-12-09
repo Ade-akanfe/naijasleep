@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -85,7 +85,7 @@ export default function ResetPasswordPageHelper() {
     setIsLoading(true);
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `https://www.naijasleep.com/auth/reset-password`,
+      redirectTo: `https://www.Center for Sleep and Wellness.com/auth/reset-password`,
     });
 
     setIsLoading(false);
@@ -182,7 +182,7 @@ export default function ResetPasswordPageHelper() {
 
           <div className="relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
-              <span>🇳🇬</span>
+              <span>ðŸ‡³ðŸ‡¬</span>
               <span>Account Security</span>
             </div>
 
@@ -198,7 +198,7 @@ export default function ResetPasswordPageHelper() {
             </div>
 
             <div className="p-4 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-              🔒 Your patient privacy is fully encrypted and protected under healthcare privacy standards.
+              ðŸ”’ Your patient privacy is fully encrypted and protected under healthcare privacy standards.
             </div>
           </div>
 
@@ -207,7 +207,7 @@ export default function ResetPasswordPageHelper() {
               href="/auth"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-emerald-300 transition-colors"
             >
-              <span>← Back to Sign In</span>
+              <span>â† Back to Sign In</span>
             </Link>
           </div>
         </div>
@@ -242,7 +242,7 @@ export default function ResetPasswordPageHelper() {
                       <FormControl>
                         <Input
                           type="password"
-                          placeholder="••••••••"
+                          placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                           className="h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
                           {...field}
                         />
@@ -262,7 +262,7 @@ export default function ResetPasswordPageHelper() {
                       <FormControl>
                         <Input
                           type="password"
-                          placeholder="••••••••"
+                          placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                           className="h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
                           {...field}
                         />
@@ -327,3 +327,4 @@ export default function ResetPasswordPageHelper() {
     </div>
   );
 }
+
