@@ -47,7 +47,7 @@ export default function ConsentForm() {
       align: "center",
     });
     y += 5;
-    pdf.text("Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com", 105, y, {
+    pdf.text("Website: www.naijasleep.com | Email: admin@naijasleep.com", 105, y, {
       align: "center",
     });
 
@@ -252,7 +252,7 @@ export default function ConsentForm() {
           </h1>
           <p>7737 Southwest Freeway, Suite 965 | Houston, TX 77074</p>
           <p>Office: 281.667.9289 | Fax: 281.783.2832</p>
-          <p>Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com</p>
+          <p>Website: www.naijasleep.com | Email: admin@naijasleep.com</p>
         </div>
 
         {/* Title */}

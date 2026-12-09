@@ -85,7 +85,7 @@ export default function ResetPasswordPageHelper() {
     setIsLoading(true);
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `https://www.Center for Sleep and Wellness.com/auth/reset-password`,
+      redirectTo: `https://www.naijasleep.com/auth/reset-password`,
     });
 
     setIsLoading(false);

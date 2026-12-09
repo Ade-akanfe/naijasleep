@@ -47,8 +47,8 @@ export default function ClientCancellationEmail({
           }}
         >
           <Img
-            src="/images/Center for Sleep and Wellness-logo.png"
-            alt="SWI Texas Logo"
+            src="https://www.naijasleep.com/naijasleep-logo.png"
+            alt="Center for Sleep and Wellness Limited logo"
             width="150"
             style={{ height: "auto" }}
           />

@@ -17,10 +17,8 @@ const generatePDFReport = async (appt: PastAppointment) => {
   const doc = new jsPDF();
 
   // Company Info & Logo
-  const companyName = "Sleep and Wellness Institute";
+  const companyName = "Center for Sleep and Wellness Limited";
   const companyEmail = "admin@naijasleep.com";
-  const companyPhone = "281.667.9289";
-  const companyAddress = "123 Wellness Ave, Texas, USA";
   const logoUrl = "/images/logo.jpg";
 
   try {
@@ -35,9 +33,7 @@ const generatePDFReport = async (appt: PastAppointment) => {
   doc.setFontSize(16).setTextColor(33, 37, 41);
   doc.text(companyName, 50, 20);
   doc.setFontSize(10);
-  doc.text(companyAddress, 50, 26);
   doc.text(`Email: ${companyEmail}`, 50, 30);
-  doc.text(`Phone: ${companyPhone}`, 50, 34);
 
   doc.setFontSize(18).setTextColor(0, 102, 204);
   doc.text("Service Report", 14, 50);

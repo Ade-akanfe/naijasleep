@@ -1,23 +1,26 @@
-// contact/metadata.ts (or inside the same file if you prefer)
-export const metadata = {
-  title: "Contact Us | Sleep Weight & Insomnia Clinic",
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  alternates: {
+    canonical: "https://www.naijasleep.com/contact",
+  },
   description:
-    "Get in touch with Sleep Weight & Insomnia Clinic. Call, email, or send us a message online. We’re here to answer your questions and help you on your journey to better sleep and health.",
+    "Contact Center for Sleep and Wellness Limited with questions about virtual sleep consultations, appointments, and wellness services in Nigeria.",
   keywords: [
-    "Contact Sleep Clinic",
-    "Sleep Weight Clinic",
-    "Insomnia treatment contact",
-    "Sleep health support",
+    "Contact sleep clinic Nigeria",
+    "Sleep consultation contact",
+    "Sleep health support Nigeria",
     "Schedule sleep consultation",
     "Sleep disorder help",
     "Contact doctor for sleep issues",
   ],
   openGraph: {
-    title: "Contact Us | Sleep Weight & Insomnia Clinic",
+    title: "Contact Center for Sleep and Wellness Limited",
     description:
-      "Reach out to Sleep Weight & Insomnia Clinic for inquiries, appointments, or support with your sleep health. Call, email, or message us today.",
-    url: "https://yourwebsite.com/contact", // replace with your real contact page URL
-    siteName: "Sleep Weight & Insomnia Clinic",
+      "Reach out to Center for Sleep and Wellness Limited for appointment inquiries and sleep health support.",
+    url: "https://www.naijasleep.com/contact",
+    siteName: "Center for Sleep and Wellness Limited",
     type: "website",
   },
 };

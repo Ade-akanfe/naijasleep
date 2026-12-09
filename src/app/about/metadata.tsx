@@ -1,9 +1,12 @@
 import { Metadata } from "next";
 
 export const AboutMetadata: Metadata = {
-  title: "About Our Sleep Specialists | Center for Sleep and Wellness",
+  title: "About Our Sleep Specialists",
+  alternates: {
+    canonical: "https://www.naijasleep.com/about",
+  },
   description:
-    "Meet Dr. Olatunji S. Olaoye, MD, and Nurse Practitioner Idowu, dedicated professionals at the Center for Sleep and Wellness. Learn about their expertise in treating sleep disorders like sleep apnea, insomnia, narcolepsy, and more.",
+    "Meet the sleep care team at Center for Sleep and Wellness Limited and learn about our virtual sleep health and wellness services for people in Nigeria.",
   keywords: [
     "sleep specialists Nigeria",
     "Dr Olatunji Olaoye",
@@ -12,15 +15,15 @@ export const AboutMetadata: Metadata = {
     "narcolepsy treatment Nigeria",
     "insomnia doctor Nigeria",
     "restless leg syndrome treatment",
-    "Center for Sleep and Wellness",
+    "Center for Sleep and Wellness Limited",
     "Idowu Nurse Practitioner",
   ],
   openGraph: {
-    title: "About Our Sleep Specialists | Center for Sleep and Wellness",
+    title: "About Our Sleep Specialists",
     description:
-      "Learn about Dr. Olatunji Olaoye and Nurse Practitioner Idowu, experts in sleep medicine and holistic wellness care serving patients across Nigeria.",
-    url: "https://Center for Sleep and Wellness.com/about",
-    siteName: "Center for Sleep and Wellness",
+      "Learn about Center for Sleep and Wellness Limited and our approach to virtual sleep health and wellness care in Nigeria.",
+    url: "https://www.naijasleep.com/about",
+    siteName: "Center for Sleep and Wellness Limited",
     images: [
       {
         url: "/images/dr_olatunji_olaoye.webp",

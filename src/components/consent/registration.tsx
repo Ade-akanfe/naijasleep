@@ -18,7 +18,7 @@
 //           Office: 281.667.9289 | Fax: 281.783.2832
 //         </p>
 //         <p className="text-sm text-gray-600">
-//           Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com
+//           Website: www.naijasleep.com | Email: admin@naijasleep.com
 //         </p>
 //         <h2 className="mt-4 text-lg font-semibold">REGISTRATION</h2>
 //       </div>
@@ -195,7 +195,7 @@
 //           Center for Sleep and Wellness to file my medical claims to my
 //           insurance and release medical information necessary to process any
 //           claim. I authorize payment of medical benefits to Sleep & Wellness
-//           Institute of Texas. I hereby acknowledge and understand that I am
+//           Center for Sleep and Wellness Limited. I hereby acknowledge and understand that I am
 //           financially responsible for all charges rendered to me (or my
 //           dependent) whether or not paid/covered by my insurance carrier. I
 //           authorize the use of this signature on all insurance submissions. I,
@@ -400,7 +400,7 @@ export default function RegistrationForm() {
 
       drawText("7737 Southwest Freeway, Suite 965 | Houston, TX 77074");
       drawText("Office: 281.667.9289 | Fax: 281.783.2832");
-      drawText("Website: www.Center for Sleep and Wellness.com | Email: admin@Center for Sleep and Wellness.com", "", {
+      drawText("Website: www.naijasleep.com | Email: admin@naijasleep.com", "", {
         gap: sectionSpacing,
       });
       drawText("REGISTRATION", "_________________________________________", {

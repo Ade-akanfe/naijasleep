@@ -1,24 +1,27 @@
 ﻿export const metadata = {
-  title: "Comprehensive Sleep Disorder Treatments | Sleep Apnea & More",
+  title: "Virtual Sleep Disorder Care in Nigeria",
+  alternates: {
+    canonical: "https://www.naijasleep.com/services",
+  },
   description:
-    "Discover expert diagnosis and treatment for sleep disorders, including sleep apnea, insomnia, narcolepsy, restless leg syndrome, hypersomnia, bruxism, and more. Start your journey to better sleep today.",
+    "Explore virtual sleep consultations and personalized support for sleep apnea, insomnia, snoring, and other sleep concerns in Nigeria.",
   keywords: [
     "sleep disorders",
     "sleep apnea treatment",
-    "insomnia cure",
+    "insomnia support",
     "narcolepsy care",
     "restless leg syndrome therapy",
     "hypersomnia treatment",
     "bruxism solutions",
     "sleep study",
-    "CPAP therapy",
+    "sleep care Nigeria",
   ],
   openGraph: {
-    title:
-      "Comprehensive Sleep Disorder Treatments | Sleep Apnea, Insomnia, Narcolepsy & More",
+    title: "Virtual Sleep Disorder Care in Nigeria",
     description:
-      "Expert care for sleep disorders including sleep apnea, insomnia, narcolepsy, restless leg syndrome, hypersomnia, and more.",
-    url: "https://yourwebsite.com/services",
+      "Learn about virtual sleep care and wellness services available from Center for Sleep and Wellness Limited.",
+    url: "https://www.naijasleep.com/services",
+    siteName: "Center for Sleep and Wellness Limited",
     images: [
       {
         url: "/images/2023/09/sleep-study.png",

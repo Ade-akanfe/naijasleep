@@ -1,6 +1,9 @@
 // app/layout.tsx or app/page.tsx (depending where Stripe is used)
 import "./globals.css";
 import Script from "next/script";
+import { metadata } from "./metadata";
+
+export { metadata };
 
 export default function RootLayout({
   children,
@@ -10,6 +13,22 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Center for Sleep and Wellness Limited",
+              url: "https://www.naijasleep.com/",
+              logo: "https://www.naijasleep.com/naijasleep-logo.png",
+              sameAs: [
+                "https://www.tiktok.com/@sleepnaija",
+                "https://web.facebook.com/profile.php?id=61597003922852",
+              ],
+            }),
+          }}
+        />
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-LJB56P9MVQ"

@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaFacebookF, FaTwitter, FaInstagram, FaTiktok } from "react-icons/fa";
 import Link from "next/link";
 
 // ✅ Form Schema
@@ -65,16 +65,18 @@ export default function ContactPage() {
             <li>
               <strong>Email:</strong>{" "}
               <a
-                href="mailto:admin@Center for Sleep and Wellness.com"
+                href="mailto:admin@naijasleep.com"
                 className="text-emerald-700 hover:underline"
               >
-                admin@Center for Sleep and Wellness.com
+                admin@naijasleep.com
               </a>
             </li>
             <li className="flex gap-4 mt-6">
               <Link
-                href="https://www.facebook.com/Center for Sleep and Wellness/"
+                href="https://web.facebook.com/profile.php?id=61597003922852"
                 aria-label="Facebook"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-emerald-700 hover:text-emerald-900 text-2xl transition"
               >
                 <FaFacebookF />
@@ -85,6 +87,15 @@ export default function ContactPage() {
                 className="text-emerald-700 hover:text-emerald-900 text-2xl transition"
               >
                 <FaTwitter />
+              </Link>
+              <Link
+                href="https://www.tiktok.com/@sleepnaija"
+                aria-label="TikTok"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 hover:text-emerald-900 text-2xl transition"
+              >
+                <FaTiktok />
               </Link>
               <Link
                 href="https://www.instagram.com/sleepdoc22/?igsh=MXd5YWM2Yzh4d2xsMw%3D%3D&utm_source=qr"
@@ -166,4 +177,3 @@ export default function ContactPage() {
     </main>
   );
 }
-

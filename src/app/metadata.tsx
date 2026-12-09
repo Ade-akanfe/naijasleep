@@ -1,51 +1,68 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Center for Sleep and Wellness | Better Sleep, Better Health",
+  metadataBase: new URL("https://www.naijasleep.com"),
+  title: {
+    default: "Center for Sleep and Wellness Limited | Sleep Care in Nigeria",
+    template: "%s | Center for Sleep and Wellness Limited",
+  },
   description:
-    "Center for Sleep and Wellness offers expert sleep care, personalized wellness guidance, and practical support for better rest, recovery, and everyday energy.",
+    "Center for Sleep and Wellness Limited provides virtual sleep consultations, sleep disorder care, and personalized wellness support for people across Nigeria.",
   keywords: [
     "sleep and wellness Nigeria",
     "sleep clinic Lagos",
     "sleep clinic Abuja",
     "telehealth Nigeria",
-    "sleep disorders treatment Nigeria",
+    "sleep disorder treatment Nigeria",
     "sleep apnea Nigeria",
-    "sleep clinic online",
-    "snoring treatment Nigeria",
-    "home sleep study Nigeria",
-    "insomnia treatment Lagos",
-    "narcolepsy care Nigeria",
-    "CPAP therapy Nigeria",
-    "weight management program",
-    "lifestyle management wellness",
-    "Center for Sleep and Wellness",
-    "telemedicine Nigeria",
+    "virtual sleep consultation Nigeria",
+    "sleep apnea consultation",
+    "insomnia support Nigeria",
+    "snoring and sleep health",
+    "sleep medicine Nigeria",
+    "Center for Sleep and Wellness Limited",
   ],
+  alternates: {
+    canonical: "https://www.naijasleep.com/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title:
-      "Center for Sleep and Wellness | Nigeria's #1 Virtual Sleep Health Clinic",
+    title: "Center for Sleep and Wellness Limited | Sleep Care in Nigeria",
     description:
-      "Transform your health with expert sleep care and wellness programs across Nigeria. Book a 100% virtual consultation today for personalized home sleep studies, CPAP therapy, and holistic treatments.",
-    url: "https://Center for Sleep and Wellness.com",
-    siteName: "Center for Sleep and Wellness",
+      "Explore virtual sleep consultations, sleep disorder support, and personalized wellness care for people across Nigeria.",
+    url: "https://www.naijasleep.com/",
+    siteName: "Center for Sleep and Wellness Limited",
     images: [
       {
-        url: "/images/2023/09/pexels-photo-6976597.jpeg",
+        url: "/images/slide-1.jpg",
         width: 1200,
         height: 630,
-        alt: "Center for Sleep and Wellness",
+        alt: "Sleep and wellness care from Center for Sleep and Wellness Limited",
       },
     ],
     type: "website",
+    locale: "en_NG",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Center for Sleep and Wellness",
+    title: "Center for Sleep and Wellness Limited",
     description:
-      "Your journey to better health starts with better sleep. Explore our sleep studies, CPAP therapy, and holistic wellness solutions today.",
-    images: [
-      "/images/2023/09/pexels-photo-6976597.jpeg",
-    ],
+      "Virtual sleep consultations and personalized sleep wellness support across Nigeria.",
+    images: ["/images/slide-1.jpg"],
+  },
+  category: "health",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/naijasleep-logo.png",
   },
 };

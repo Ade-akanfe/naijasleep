@@ -3,13 +3,13 @@ import DashboardHome from "@/components/dashboard/dashboard/dashboard";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Patient Dashboard | Center for Sleep and Wellness",
+  title: "Patient Dashboard",
   description:
     "Access your Center for Sleep and Wellness patient dashboard. Manage appointments, view sleep study reports, track treatment progress, and stay on top of your wellness journey.",
   keywords: [
     "Center for Sleep and Wellness dashboard",
     "patient dashboard",
-    "sleep clinic Texas dashboard",
+    "sleep clinic dashboard",
     "sleep wellness portal",
     "Center for Sleep and Wellness dashboard",
     "sleep study results",
@@ -17,14 +17,18 @@ export const metadata: Metadata = {
     "sleep health tracking",
   ],
   alternates: {
-    canonical: "https://Center for Sleep and Wellness.com/dashboard",
+    canonical: "https://www.naijasleep.com/dashboard",
+  },
+  robots: {
+    index: false,
+    follow: false,
   },
   openGraph: {
-    title: "Patient Dashboard | Center for Sleep and Wellness",
+    title: "Patient Dashboard",
     description:
       "Manage your appointments, access reports, and track your sleep wellness progress securely in the Center for Sleep and Wellness patient dashboard.",
-    url: "https://Center for Sleep and Wellness.com/dashboard",
-    siteName: "Center for Sleep and Wellness",
+    url: "https://www.naijasleep.com/dashboard",
+    siteName: "Center for Sleep and Wellness Limited",
     images: [
       {
         url: "/images/2023/09/pexels-photo-6976597.jpeg",
@@ -37,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Patient Dashboard | Center for Sleep and Wellness",
+    title: "Patient Dashboard",
     description:
       "Log in to your patient dashboard to manage appointments, view sleep study reports, and track your progress at the Center for Sleep and Wellness.",
     images: [

@@ -6,6 +6,7 @@ import { format, toZonedTime } from "date-fns-tz";
 import AdminCancellationEmail from "@/emails/cancel-email-admin";
 import ClientCancellationEmail from "@/emails/cancel-email-client";
 import { createEvent, EventAttributes } from "ics";
+import { EMAIL_FROM } from "@/utils/email";
 
 const resend = new Resend(process.env.RESEND_API_KEY!);
 
@@ -122,7 +123,7 @@ export async function POST(req: Request) {
 
     // Generate cancelled ICS file
     const cancelledICS = generateCancelledICS(
-      "Cancelled Appointment at SWI Texas",
+      "Cancelled Appointment at Center for Sleep and Wellness Limited",
       start_time,
       end_time,
       "This appointment has been cancelled",
@@ -136,7 +137,7 @@ export async function POST(req: Request) {
         clientEmail: clientRes.data.email,
         appointmentDate: date,
         appointmentTime: time,
-        dashboardUrl: "https://Center for Sleep and Wellness.com/admin/dashboard",
+        dashboardUrl: "https://www.naijasleep.com/admin/dashboard",
         clientMessage: message || "",
         googleCalendarUrl,
         phone: clientRes.data.phone,
@@ -149,7 +150,7 @@ export async function POST(req: Request) {
         clientName: clientRes.data.full_name,
         appointmentDate: date,
         appointmentTime: time,
-        dashboardUrl: "https://Center for Sleep and Wellness.com/client/dashboard",
+        dashboardUrl: "https://www.naijasleep.com/dashboard",
         clientMessage: message || "",
         phone: clientRes.data.phone,
       })
@@ -158,7 +159,7 @@ export async function POST(req: Request) {
     // Send both emails
     await Promise.all([
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@Center for Sleep and Wellness.com>",
+        from: EMAIL_FROM,
         to: adminRes.data.email,
         subject: "Booking Cancelled",
         html: adminEmailHtml,
@@ -170,7 +171,7 @@ export async function POST(req: Request) {
         ],
       }),
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@Center for Sleep and Wellness.com>",
+        from: EMAIL_FROM,
         to: clientRes.data.email,
         subject: "Your Booking Has Been Cancelled",
         html: clientEmailHtml,

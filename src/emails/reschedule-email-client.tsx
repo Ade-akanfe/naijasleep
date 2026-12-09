@@ -43,22 +43,22 @@ export default function ClientBookingEmail({
           }}
         >
           <Img
-            src="/images/Center for Sleep and Wellness-logo.png"
-            alt="SWI Texas Logo"
+            src="https://www.naijasleep.com/naijasleep-logo.png"
+            alt="Center for Sleep and Wellness Limited logo"
             width="150"
           />
 
           <Hr />
 
           <Text style={{ fontSize: "18px", fontWeight: "bold", color: "#333" }}>
-            Your Appintment Reschedulement is Confirmed
+            Your Appointment Reschedule is Confirmed
           </Text>
 
           <Text style={{ fontSize: "16px", color: "#555" }}>
             Hi {clientName},
             <br />
-            Thank you for rescheduling your booking with the Sleep and Wellness
-            Institute of Texas! Weâ€™ve reserved your slot as follows:
+            Thank you for rescheduling your booking with Center for Sleep and
+            Wellness Limited. We’ve reserved your slot as follows:
           </Text>
 
           <Text>

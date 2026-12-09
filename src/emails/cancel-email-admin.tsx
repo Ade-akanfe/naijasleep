@@ -49,8 +49,8 @@ export default function AdminCancellationEmail({
           }}
         >
           <Img
-            src="/images/Center for Sleep and Wellness-logo.png"
-            alt="SWI Texas Logo"
+            src="https://www.naijasleep.com/naijasleep-logo.png"
+            alt="Center for Sleep and Wellness Limited logo"
             width="150"
           />
           <Hr />
@@ -108,7 +108,7 @@ export default function AdminCancellationEmail({
 
           <Hr />
           <Text style={{ fontSize: "12px", color: "#888" }}>
-            Center for Sleep and Wellness © {new Date().getFullYear()}
+            Center for Sleep and Wellness Limited © {new Date().getFullYear()}
           </Text>
         </Container>
       </Body>

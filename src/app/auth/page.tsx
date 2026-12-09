@@ -2,7 +2,7 @@ import SignInPage from "@/components/auth/sign-in";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Patient Login | Center for Sleep and Wellness",
+  title: "Patient Login",
   description:
     "Securely log in to your Center for Sleep and Wellness account to manage your appointments, view sleep study results, and access your wellness dashboard.",
   keywords: [
@@ -15,14 +15,18 @@ export const metadata: Metadata = {
     "CPAP therapy login",
   ],
   alternates: {
-    canonical: "https://Center for Sleep and Wellness.com/auth",
+    canonical: "https://www.naijasleep.com/auth",
+  },
+  robots: {
+    index: false,
+    follow: false,
   },
   openGraph: {
-    title: "Patient Login | Center for Sleep and Wellness",
+    title: "Patient Login",
     description:
       "Access your patient account to view appointments, reports, and personalized treatment plans securely at the Center for Sleep and Wellness.",
-    url: "https://Center for Sleep and Wellness.com/auth",
-    siteName: "Center for Sleep and Wellness",
+    url: "https://www.naijasleep.com/auth",
+    siteName: "Center for Sleep and Wellness Limited",
     images: [
       {
         url: "/images/2023/09/pexels-photo-6976597.jpeg",

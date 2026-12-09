@@ -6,6 +6,7 @@ import { format, toZonedTime } from "date-fns-tz";
 import AdminBookingEmail from "@/emails/reschedule-email-admin";
 import ClientBookingEmail from "@/emails/reschedule-email-client";
 import { createEvent, EventAttributes } from "ics";
+import { EMAIL_FROM } from "@/utils/email";
 
 export interface ErrorMessage {
   message?: string;
@@ -129,7 +130,7 @@ export async function POST(req: Request) {
     );
 
     const icsFile = generateICSFile(
-      "Appointment at SWI Texas",
+      "Appointment at Center for Sleep and Wellness Limited",
       start_time,
       end_time,
       `Your appointment with Center for Sleep and Wellness (${SwitchWords(clinic_type)})`,
@@ -143,7 +144,7 @@ export async function POST(req: Request) {
         clientEmail: clientRes.data.email,
         appointmentDate: date,
         appointmentTime: time,
-        dashboardUrl: "https://Center for Sleep and Wellness.com/admin/dashboard",
+        dashboardUrl: "https://www.naijasleep.com/admin/dashboard",
         clientMessage: message || "",
         googleCalendarUrl,
         phone: clientRes.data.phone,
@@ -165,7 +166,7 @@ export async function POST(req: Request) {
     // Send emails
     await Promise.all([
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@Center for Sleep and Wellness.com>",
+        from: EMAIL_FROM,
         to: adminRes.data.email,
         subject: "Appointment Reschedule Booking",
         html: adminEmailHtml,
@@ -177,7 +178,7 @@ export async function POST(req: Request) {
         ],
       }),
       resend.emails.send({
-        from: "Sleep and Wellness Institute <no-reply@Center for Sleep and Wellness.com>",
+        from: EMAIL_FROM,
         to: clientRes.data.email,
         subject: "Appointment Reschedule Confirmation",
         html: clientEmailHtml,

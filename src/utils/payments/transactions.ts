@@ -1,6 +1,7 @@
 import { render } from "@react-email/render";
 import { Resend } from "resend";
 import BillingConfirmationEmail from "@/emails/billing-email";
+import { EMAIL_FROM } from "@/utils/email";
 import {
   PaystackApiError,
   verifyPaystackTransaction,
@@ -45,11 +46,6 @@ async function sendDebitConfirmationEmail(
   if (!resendApiKey) {
     throw new Error("RESEND_API_KEY is not configured");
   }
-  const from = process.env.RESEND_FROM_EMAIL;
-  if (!from) {
-    throw new Error("RESEND_FROM_EMAIL is not configured");
-  }
-
   const { data: customer, error: customerError } = await supabase
     .from("profiles")
     .select("email,full_name")
@@ -72,9 +68,7 @@ async function sendDebitConfirmationEmail(
     last4 = paymentMethod?.last4 || null;
   }
 
-  const dashboardUrl = process.env.NEXT_PUBLIC_BASE_URL
-    ? new URL("/dashboard", process.env.NEXT_PUBLIC_BASE_URL).toString()
-    : undefined;
+  const dashboardUrl = "https://www.naijasleep.com/dashboard";
   const html = await render(
     BillingConfirmationEmail({
       fullName: customer.full_name || "there",
@@ -86,7 +80,7 @@ async function sendDebitConfirmationEmail(
     }),
   );
   const { error } = await new Resend(resendApiKey).emails.send({
-    from,
+    from: EMAIL_FROM,
     to: customer.email,
     subject: "Payment Confirmation",
     html,

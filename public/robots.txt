@@ -1,9 +1,16 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /auth/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /account/
+Disallow: /bookings/
+Disallow: /appointments/
 
 # Host
-Host: https://naijasleep.com
+Host: https://www.naijasleep.com
 
 # Sitemaps
-Sitemap: https://naijasleep.com/sitemap.xml
+Sitemap: https://www.naijasleep.com/sitemap.xml

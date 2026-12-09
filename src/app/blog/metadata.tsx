@@ -1,48 +1,42 @@
-// src/app/metadata.ts
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Center for Sleep and Wellness",
+  title: "Sleep Health Articles",
   description:
-    "Center for Sleep and Wellness offers expert diagnosis and treatment for sleep apnea, insomnia, and other sleep disorders. We provide 100% virtual consultations, home sleep studies, and personalized wellness programs.",
+    "Read practical information about sleep health, sleep disorders, and wellness from Center for Sleep and Wellness Limited.",
   keywords: [
-    "sleep clinic Texas",
-    "sleep apnea treatment",
-    "insomnia specialist",
-    "home sleep study",
-    "virtual sleep doctor",
-    "telehealth sleep medicine",
-    "wellness programs",
-    "sleep disorder clinic",
+    "sleep health articles Nigeria",
+    "sleep disorder information",
+    "sleep apnea information",
+    "insomnia information",
+    "sleep wellness advice",
   ],
-  authors: [{ name: "Center for Sleep and Wellness" }],
-  metadataBase: new URL("https://Center for Sleep and Wellness.com"),
+  authors: [{ name: "Center for Sleep and Wellness Limited" }],
+  alternates: {
+    canonical: "https://www.naijasleep.com/blog",
+  },
   openGraph: {
-    title: "Center for Sleep and Wellness",
+    title: "Sleep Health Articles",
     description:
-      "Expert care for sleep disorders and wellness in Texas. Book your consultation today.",
-    url: "https://Center for Sleep and Wellness.com",
-    siteName: "Center for Sleep and Wellness",
+      "Read practical information about sleep health, sleep disorders, and wellness from Center for Sleep and Wellness Limited.",
+    url: "https://www.naijasleep.com/blog",
+    siteName: "Center for Sleep and Wellness Limited",
     images: [
       {
-        url: "https://Center for Sleep and Wellness.com/og-image.jpg",
+        url: "/images/blog-1.webp",
         width: 1200,
         height: 630,
-        alt: "Center for Sleep and Wellness",
+        alt: "Sleep health articles from Center for Sleep and Wellness Limited",
       },
     ],
-    locale: "en_US",
+    locale: "en_NG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Center for Sleep and Wellness",
+    title: "Sleep Health Articles",
     description:
-      "Expert care for sleep disorders and wellness in Texas. Book your consultation today.",
-    images: ["https://Center for Sleep and Wellness.com/og-image.jpg"],
-  },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+      "Read practical information about sleep health, sleep disorders, and wellness from Center for Sleep and Wellness Limited.",
+    images: ["/images/blog-1.webp"],
   },
 };

@@ -1,8 +1,51 @@
-
-
 // next-sitemap.config.js
 module.exports = {
-  siteUrl: 'https://naijasleep.com',
+  siteUrl: "https://www.naijasleep.com",
   generateRobotsTxt: true,
   sitemapSize: 5000,
-}
+  exclude: [
+    "/account",
+    "/account/add-card",
+    "/account/cards",
+    "/admin/add-slot",
+    "/admin/analytics",
+    "/admin/calendar",
+    "/admin/dashboard",
+    "/admin/profile",
+    "/appointments",
+    "/auth",
+    "/auth/admin/login",
+    "/auth/create-account",
+    "/auth/reset-password",
+    "/bookings",
+    "/bookings/reschedule",
+    "/dashboard",
+    "/dashboard/consents",
+    "/dashboard/consents/consent_pdf",
+    "/dashboard/consents/hippa_pdf",
+    "/dashboard/consents/insurance_card",
+    "/dashboard/consents/registration_pdf",
+    "/dashboard/consents/sleep_auth_pdf",
+    "/dashboard/consents/sleep_bang_pdf",
+    "/dashboard/consents/sleep_epworth_pdf",
+    "/dashboard/consents/sleep_history_questionnaire_pdf",
+    "/api/*",
+  ],
+  robotsTxtOptions: {
+    policies: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/api/",
+          "/auth/",
+          "/admin/",
+          "/dashboard/",
+          "/account/",
+          "/bookings/",
+          "/appointments/",
+        ],
+      },
+    ],
+  },
+};

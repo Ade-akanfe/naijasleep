@@ -13,7 +13,7 @@
 } from "@react-email/components";
 import React from "react";
 
-const logoUrl = "/images/Center for Sleep and Wellness-logo.png";
+const logoUrl = "https://www.naijasleep.com/naijasleep-logo.png";
 
 export default function WelcomeEmail({
   name,
@@ -23,23 +23,23 @@ export default function WelcomeEmail({
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Sweet Texas Sleep, {name}!</Preview>
+      <Preview>Welcome to Center for Sleep and Wellness Limited, {name}!</Preview>
       <Body style={main}>
         <Container style={container}>
           <Img
             src={logoUrl}
             width="140"
             height="auto"
-            alt="Sweet Texas Logo"
+            alt="Center for Sleep and Wellness Limited logo"
             style={logo}
           />
           <Heading as="h2" style={heading}>
             Welcome to Center for Sleep and Wellness Limited, {name}!
           </Heading>
           <Text style={paragraph}>
-            We’re excited to have you on board. At Sleep and wellness Limited, our goal
-            is to help you rest better, live better, and wake up refreshed every
-            day.
+            We’re excited to have you on board. At Center for Sleep and Wellness
+            Limited, our goal is to help you rest better, live better, and wake
+            up refreshed every day.
           </Text>
           <Text style={paragraph}>
             You can now access your account, manage appointments, and connect
@@ -47,7 +47,7 @@ export default function WelcomeEmail({
           </Text>
 
           <Section style={{ textAlign: "center", marginTop: 30 }}>
-            <a href="https://naijasleep.com/dashboard" style={button}>
+            <a href="https://www.naijasleep.com/dashboard" style={button}>
               Visit Your Dashboard
             </a>
           </Section>
@@ -56,10 +56,13 @@ export default function WelcomeEmail({
 
           <Text style={footer}>
             If you have any questions, feel free to reply to this email or visit
-            our <Link href="https://naijasleep.com/contact">contact page</Link>.
+            our{" "}
+            <Link href="https://www.naijasleep.com/contact">contact page</Link>.
           </Text>
 
-          <Text style={footer}>Sweet Texas Sleep Institute © 2025</Text>
+          <Text style={footer}>
+            Center for Sleep and Wellness Limited © {new Date().getFullYear()}
+          </Text>
         </Container>
       </Body>
     </Html>

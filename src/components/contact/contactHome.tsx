@@ -11,6 +11,7 @@ import {
   FaFacebookF,
   FaTwitter,
   FaInstagram,
+  FaTiktok,
   FaPhone,
   FaFax,
   FaEnvelope,
@@ -53,8 +54,8 @@ const contactDetails = [
   {
     icon: <FaEnvelope className="w-4 h-4" />,
     label: "Email Support",
-    value: "admin@Center for Sleep and Wellness.com",
-    href: "mailto:admin@Center for Sleep and Wellness.com",
+    value: "admin@naijasleep.com",
+    href: "mailto:admin@naijasleep.com",
   },
   {
     icon: <FaPhone className="w-4 h-4" />,
@@ -73,9 +74,15 @@ const contactDetails = [
 const socials = [
   {
     icon: <FaFacebookF />,
-    href: "https://www.facebook.com/Center for Sleep and Wellness/",
+    href: "https://web.facebook.com/profile.php?id=61597003922852",
     label: "Facebook",
     color: "hover:bg-blue-600",
+  },
+  {
+    icon: <FaTiktok />,
+    href: "https://www.tiktok.com/@sleepnaija",
+    label: "TikTok",
+    color: "hover:bg-slate-700",
   },
   {
     icon: <FaTwitter />,
@@ -121,7 +128,8 @@ export default function ContactLandingPage() {
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
-            backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(circle, #fff 1px, transparent 1px)",
             backgroundSize: "28px 28px",
           }}
         />
@@ -169,7 +177,6 @@ export default function ContactLandingPage() {
       {/* ── Contact Body ──────────────────────────────────────────── */}
       <section className="max-w-[90%] lg:max-w-7xl mx-auto py-20">
         <div className="grid lg:grid-cols-5 gap-10 items-start">
-
           {/* LEFT — Info panel (2 cols) */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -182,10 +189,12 @@ export default function ContactLandingPage() {
             <div className="bg-emerald-900 rounded-3xl p-8 text-white relative overflow-hidden">
               <div className="absolute -top-10 -right-10 w-40 h-40 bg-emerald-700/40 rounded-full blur-2xl pointer-events-none" />
               <div className="relative z-10">
-                <h2 className="text-2xl font-black mb-2">Contact Information</h2>
+                <h2 className="text-2xl font-black mb-2">
+                  Contact Information
+                </h2>
                 <p className="text-emerald-200/80 text-sm mb-8 leading-relaxed">
-                  Reach us through any of the channels below and we&apos;ll respond
-                  as soon as possible.
+                  Reach us through any of the channels below and we&apos;ll
+                  respond as soon as possible.
                 </p>
                 <ul className="space-y-5">
                   {contactDetails.map((item, i) => (
@@ -205,7 +214,9 @@ export default function ContactLandingPage() {
                             {item.value}
                           </a>
                         ) : (
-                          <p className="text-white font-medium text-sm">{item.value}</p>
+                          <p className="text-white font-medium text-sm">
+                            {item.value}
+                          </p>
                         )}
                       </div>
                     </li>
@@ -241,10 +252,10 @@ export default function ContactLandingPage() {
               <p className="text-slate-500 text-sm leading-relaxed">
                 For the fastest response, email us directly at{" "}
                 <a
-                  href="mailto:admin@Center for Sleep and Wellness.com"
+                  href="mailto:admin@naijasleep.com"
                   className="text-emerald-600 font-semibold hover:underline"
                 >
-                  admin@Center for Sleep and Wellness.com
+                  admin@naijasleep.com
                 </a>{" "}
                 with your name and preferred callback time.
               </p>
@@ -264,7 +275,8 @@ export default function ContactLandingPage() {
               Send Us a Message
             </h2>
             <p className="text-slate-400 text-sm mb-8">
-              Fill in the form below and we&apos;ll get back to you within 1 business day.
+              Fill in the form below and we&apos;ll get back to you within 1
+              business day.
             </p>
 
             {isSubmitSuccessful && (
@@ -286,7 +298,9 @@ export default function ContactLandingPage() {
                     className="h-12 rounded-xl border-slate-200 focus:border-emerald-400 focus:ring-emerald-400 text-sm"
                   />
                   {errors.name && (
-                    <p className="text-rose-500 text-xs mt-1">{errors.name.message}</p>
+                    <p className="text-rose-500 text-xs mt-1">
+                      {errors.name.message}
+                    </p>
                   )}
                 </div>
                 <div>
@@ -312,7 +326,9 @@ export default function ContactLandingPage() {
                   className="h-12 rounded-xl border-slate-200 focus:border-emerald-400 focus:ring-emerald-400 text-sm"
                 />
                 {errors.email && (
-                  <p className="text-rose-500 text-xs mt-1">{errors.email.message}</p>
+                  <p className="text-rose-500 text-xs mt-1">
+                    {errors.email.message}
+                  </p>
                 )}
               </div>
 
@@ -327,7 +343,9 @@ export default function ContactLandingPage() {
                   className="min-h-[140px] rounded-xl border-slate-200 focus:border-emerald-400 focus:ring-emerald-400 text-sm resize-none"
                 />
                 {errors.message && (
-                  <p className="text-rose-500 text-xs mt-1">{errors.message.message}</p>
+                  <p className="text-rose-500 text-xs mt-1">
+                    {errors.message.message}
+                  </p>
                 )}
               </div>
 
@@ -360,7 +378,9 @@ export default function ContactLandingPage() {
               No Travel. No Waiting Rooms. Pure Comfort.
             </h3>
             <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-              We operate exclusively as a virtual telehealth practice. Every consultation, diagnostic assessment, and follow-up is conducted seamlessly online.
+              We operate exclusively as a virtual telehealth practice. Every
+              consultation, diagnostic assessment, and follow-up is conducted
+              seamlessly online.
             </p>
           </div>
 
@@ -369,9 +389,12 @@ export default function ContactLandingPage() {
               <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4 text-emerald-300">
                 <MdDevices className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-base mb-2">1. Secure Video Visit</h4>
+              <h4 className="font-bold text-base mb-2">
+                1. Secure Video Visit
+              </h4>
               <p className="text-emerald-100/80 text-xs leading-relaxed">
-                Connect face-to-face with our board-certified physician from your computer or phone through encrypted video.
+                Connect face-to-face with our board-certified physician from
+                your computer or phone through encrypted video.
               </p>
             </div>
 
@@ -379,9 +402,12 @@ export default function ContactLandingPage() {
               <div className="w-12 h-12 rounded-xl bg-teal-500/20 flex items-center justify-center mb-4 text-teal-300">
                 <MdHealthAndSafety className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-base mb-2">2. Home Sleep Testing</h4>
+              <h4 className="font-bold text-base mb-2">
+                2. Home Sleep Testing
+              </h4>
               <p className="text-emerald-100/80 text-xs leading-relaxed">
-                If testing is indicated, you complete an FDA-cleared diagnostic sleep study comfortably in your own bed.
+                If testing is indicated, you complete an FDA-cleared diagnostic
+                sleep study comfortably in your own bed.
               </p>
             </div>
 
@@ -389,9 +415,12 @@ export default function ContactLandingPage() {
               <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4 text-emerald-300">
                 <MdSecurity className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-base mb-2">3. Digital Prescription</h4>
+              <h4 className="font-bold text-base mb-2">
+                3. Digital Prescription
+              </h4>
               <p className="text-emerald-100/80 text-xs leading-relaxed">
-                Receive personalized therapy plans and electronic prescriptions sent straight to your preferred pharmacy or equipment supplier.
+                Receive personalized therapy plans and electronic prescriptions
+                sent straight to your preferred pharmacy or equipment supplier.
               </p>
             </div>
           </div>
@@ -400,4 +429,3 @@ export default function ContactLandingPage() {
     </main>
   );
 }
-

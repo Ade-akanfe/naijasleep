@@ -2,7 +2,7 @@ import CreateAccountPage from "@/components/auth/sign-up";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Create Account | Center for Sleep and Wellness",
+  title: "Create Account",
   description:
     "Create your Center for Sleep and Wellness patient account to schedule appointments, access sleep study results, and manage your personalized wellness plan securely.",
   keywords: [
@@ -16,14 +16,18 @@ export const metadata: Metadata = {
     "register sleep wellness portal",
   ],
   alternates: {
-    canonical: "https://Center for Sleep and Wellness.com/auth/create-account",
+    canonical: "https://www.naijasleep.com/auth/create-account",
+  },
+  robots: {
+    index: false,
+    follow: false,
   },
   openGraph: {
-    title: "Create Account | Center for Sleep and Wellness",
+    title: "Create Account",
     description:
       "Register your Center for Sleep and Wellness account to manage appointments, view reports, and access expert sleep and wellness resources.",
-    url: "https://Center for Sleep and Wellness.com/auth/create-account",
-    siteName: "Center for Sleep and Wellness",
+    url: "https://www.naijasleep.com/auth/create-account",
+    siteName: "Center for Sleep and Wellness Limited",
     images: [
       {
         url: "/images/2023/09/pexels-photo-6976597.jpeg",
