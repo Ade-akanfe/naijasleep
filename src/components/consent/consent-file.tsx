@@ -1,9 +1,14 @@
 ﻿"use client";
 
 import { useState } from "react";
-import jsPDF from "jspdf";
+import { StandardFonts } from "pdf-lib";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
+import {
+  appendAnswerPages,
+  drawPdfField,
+  loadPdfTemplate,
+} from "@/utils/forms/pdf";
 
 export default function ConsentForm() {
   const [form, setForm] = useState({
@@ -25,186 +30,71 @@ export default function ConsentForm() {
 
   const handleDownloadPDF = async () => {
     setLoading(true);
+    try {
+      const pdfDoc = await loadPdfTemplate("/document/CONSENT%20FORM.pdf");
+      const page = pdfDoc.getPages()[0];
+      if (!page) throw new Error("Consent template is incomplete.");
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-    const pdf = new jsPDF("p", "mm", "a4");
-    let y = 20;
+      drawPdfField(page, form.consent, 30, 603, 80, font);
+      drawPdfField(page, form.appointment, 30, 536, 80, font);
+      drawPdfField(page, form.insurance, 30, 486, 80, font);
+      drawPdfField(page, form.signature, 30, 350, 330, font, 11);
+      drawPdfField(page, form.date, 30, 248, 150, font, 11);
 
-    // ---------------- Header ----------------
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(14);
-    pdf.text("Center for Sleep and Wellness", 105, y, {
-      align: "center",
-    });
-    y += 7;
+      await appendAnswerPages(pdfDoc, "Additional consent responses", [
+        { label: "Late arrival policy", value: form.late },
+        { label: "Missed appointments", value: form.missed },
+        { label: "Notice of privacy practices", value: form.privacy },
+      ]);
 
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(10);
-    pdf.text("7737 Southwest Freeway, Suite 965 | Houston, TX 77074", 105, y, {
-      align: "center",
-    });
-    y += 5;
-    pdf.text("Office: 281.667.9289 | Fax: 281.783.2832", 105, y, {
-      align: "center",
-    });
-    y += 5;
-    pdf.text("Website: www.naijasleep.com | Email: admin@naijasleep.com", 105, y, {
-      align: "center",
-    });
-
-    // ---------------- Title ----------------
-    y += 12;
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(12);
-    pdf.text("CONSENT AND NOTICES", 105, y, { align: "center" });
-
-    // ---------------- Subtitle ----------------
-    y += 8;
-    pdf.setFont("helvetica", "italic");
-    pdf.setFontSize(10);
-    const introText =
-      "Important: Please read carefully. Initial each line to indicate that you have read the statement.";
-    const introSplit = pdf.splitTextToSize(introText, 170);
-    pdf.text(introSplit, 20, y);
-    y += introSplit.length * 5 + 5;
-
-    // ---------------- Sections ----------------
-    const sections = [
-      {
-        key: "consent",
-        label: "Consent for Medical Services and Treatment",
-        text: "I consent to treatment, diagnosis and/or therapeutic services as ordered and/or provided by physicians and ancillary providers of Center for Sleep and Wellness and/or its designee(s).",
-      },
-      {
-        key: "appointment",
-        label: "Notice of Appointment Policy",
-        text: "Cancelling or Rescheduling: You must give our office at least 24 hours' notice when cancelling or rescheduling an appointment. Appointments that are cancelled or rescheduled with less than 24 hours notice are billed to you at a fee of $25 per appointment.",
-      },
-      {
-        key: "late",
-        label: "Late Arrival Policy",
-        text: "If you arrive more than 15 minutes after your scheduled appointment time, we must reschedule your appointment, and you will be billed a $25 No-Show or rescheduling fee.",
-      },
-      {
-        key: "missed",
-        label: "Missed Appointments",
-        text: "For missed appointments, resulting from a No-Show or a late arrival, you will be billed a $25 No-Show fee",
-      },
-      {
-        key: "insurance",
-        label:
-          "Insurance companies DO NOT pay for missed/cancelled/rescheduled appointment fees.",
-        text: "I understand and agree to all the Notice of Appointments Policy rules.",
-      },
-      {
-        key: "privacy",
-        label: "Notice of Privacy Practices",
-        text: "By signing below, I acknowledge that I have received a copy of the Notice of Privacy Practice or have been directed to a copy of the same and that it was explained to me.",
-      },
-    ];
-
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(11);
-
-    sections.forEach((section) => {
-      // Bold label
-      pdf.setFont("helvetica", "bold");
-      pdf.text(section.label, 20, y);
-      y += 6;
-
-      // Normal text
-      pdf.setFont("helvetica", "normal");
-      const splitText = pdf.splitTextToSize(section.text, 170);
-      pdf.text(splitText, 20, y);
-      y += splitText.length * 5;
-
-      // Initials field
-      pdf.text(
-        `Initials: ${form[section.key as keyof typeof form] || "_________"}`,
-        20,
-        y + 4
-      );
-      y += 12;
-
-      // Page break if needed
-      if (y > 260) {
-        pdf.addPage();
-        y = 20;
-      }
-    });
-
-    // ---------------- Signature + Date ----------------
-    y += 10;
-    pdf.text(
-      `Patient/Guardian Signature (Print): ${
-        form.signature || "__________________"
-      }`,
-      20,
-      y
-    );
-    y += 8;
-    pdf.text(`Date: ${form.date || "_________"}`, 20, y);
-
-    // let's upload to supabase bucket with and then update User Profile with the link in consent
-
-    const pdfBlob = pdf.output("blob");
-    const supabase = createClient();
-
-    const {
-      data: { user },
-      error: userErr,
-    } = await supabase.auth.getUser();
-    if (userErr) {
-      toast.error("An Error Occurred");
-      return;
-    }
-    const id = user?.id;
-
-    const fileName = `consent-form-${id}.pdf`;
-
-    const { data: uploadData, error: uploadErr } = await supabase.storage
-      .from("user")
-      .upload(fileName, pdfBlob, {
-        cacheControl: "3600",
-        upsert: true,
-        contentType: "application/pdf",
+      const pdfBytes = await pdfDoc.save();
+      const pdfBlob = new Blob([new Uint8Array(pdfBytes).buffer], {
+        type: "application/pdf",
       });
-    if (uploadErr) {
-      toast.error("Upload failed");
+      const supabase = createClient();
+      const {
+        data: { user },
+        error: userErr,
+      } = await supabase.auth.getUser();
+      if (userErr) throw userErr;
+      if (!user?.id) throw new Error("You must be signed in to submit this form.");
+
+      const fileName = `consent-form-${user.id}.pdf`;
+      const { error: uploadError } = await supabase.storage
+        .from("user")
+        .upload(fileName, pdfBlob, {
+          cacheControl: "3600",
+          upsert: true,
+          contentType: "application/pdf",
+        });
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from("user")
+        .getPublicUrl(fileName);
+      if (!urlData.publicUrl) throw new Error("Could not generate the form URL.");
+
+      const { error: updateError } = await supabase
+        .from("profiles")
+        .update({ consent_pdf: urlData.publicUrl })
+        .eq("id", user.id);
+      if (updateError) throw updateError;
+
+      const downloadUrl = URL.createObjectURL(pdfBlob);
+      const anchor = document.createElement("a");
+      anchor.href = downloadUrl;
+      anchor.download = fileName;
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+
+      toast.success("Consent form submitted and downloaded.");
+    } catch (error) {
+      console.error("Consent form submission failed:", error);
+      toast.error("Could not submit the consent form. Please try again.");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    // 6. Get public URL
-    const { data: urlData } = supabase.storage
-      .from("user")
-      .getPublicUrl(fileName);
-
-    const publicUrl = urlData?.publicUrl;
-
-    if (!publicUrl) {
-      toast.error("Could not generate public URL");
-      setLoading(false);
-      return;
-    }
-
-    // 7. Update user profile with consent link
-    const { error: updateErr } = await supabase
-      .from("profiles") // adjust table name if different
-      .update({ consent_pdf: publicUrl })
-      .eq("id", id);
-
-    if (updateErr) {
-      toast.error("Failed to update profile");
-      setLoading(false);
-      return;
-    }
-
-    // Save
-    pdf.save(fileName);
-
-    toast.success("Consent form saved successfully!");
-
-    setLoading(false);
   };
 
   // sections for the FORM view (frontend)
@@ -250,9 +140,9 @@ export default function ConsentForm() {
           <h1 className="font-bold text-lg text-black">
             Center for Sleep and Wellness
           </h1>
-          <p>7737 Southwest Freeway, Suite 965 | Houston, TX 77074</p>
-          <p>Office: 281.667.9289 | Fax: 281.783.2832</p>
-          <p>Website: www.naijasleep.com | Email: admin@naijasleep.com</p>
+          <p>10a Kola Alaga Street, Akobo, Oyo State</p>
+          <p>Office: +234 708 433 2261</p>
+          <p>Website: www.naijasleep.com | Email: naijasleep16@gmail.com</p>
         </div>
 
         {/* Title */}

@@ -59,10 +59,10 @@ export default function ConsentHomepage() {
   }, [user, supabase]);
 
   const formList = [
-    { key: "hippa_pdf", label: "HIPPA Form" },
-    { key: "sleep_bang_pdf", label: "Sleep BANG" },
-    { key: "sleep_auth_pdf", label: "Sleep Auth" },
-    { key: "sleep_epworth_pdf", label: "Sleep Epworth" },
+    { key: "hippa_pdf", label: "Privacy Notice" },
+    { key: "sleep_bang_pdf", label: "STOP-BANG Questionnaire" },
+    { key: "sleep_auth_pdf", label: "Sleep Authorization Release" },
+    { key: "sleep_epworth_pdf", label: "Epworth Sleepiness Scale" },
     {
       key: "sleep_history_questionnaire_pdf",
       label: "Sleep History Questionnaire",

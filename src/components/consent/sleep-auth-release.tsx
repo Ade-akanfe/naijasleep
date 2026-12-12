@@ -7,9 +7,15 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { PDFDocument, rgb } from "pdf-lib";
+import { StandardFonts } from "pdf-lib";
 import { toast } from "sonner";
 import { createClient } from "@/utils/supabase/client";
+import {
+  answerEntries,
+  appendAnswerPages,
+  drawPdfField,
+  loadPdfTemplate,
+} from "@/utils/forms/pdf";
 
 interface SleepAuthReleaseFormData {
   firstName: string;
@@ -53,8 +59,9 @@ export default function SleepAuthReleaseForm() {
     delivery: "",
     email: "",
     encryption: "",
-    facility: "",
-    recipient: "",
+    facility: "Center for Sleep and Wellness Limited",
+    recipient:
+      "10a Kola Alaga Street, Akobo, Oyo State | +234 708 433 2261",
     expiry: "",
     patientSignature: "",
     patientName: "",
@@ -97,231 +104,35 @@ export default function SleepAuthReleaseForm() {
   const handleGeneratePdf = async () => {
     setLoading(true);
     try {
-      const existingPdfBytes = await fetch(
-        "/document/sleep-auth-release.pdf"
-      ).then((res) => res.arrayBuffer());
-
-      const pdfDoc = await PDFDocument.load(existingPdfBytes);
+      const pdfDoc = await loadPdfTemplate(
+        "/document/SLEEP%20AUTH%20RELEASE%20FORM.pdf"
+      );
       const pages = pdfDoc.getPages();
       const firstPage = pages[0];
       const secondPage = pages[1];
-      const font = await pdfDoc.embedFont("Helvetica");
+      if (!secondPage) throw new Error("Authorization template is incomplete.");
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-      // Example placements (replace with real coordinates)
-      if (formData.firstName)
-        firstPage.drawText(formData.firstName, {
-          x: 40,
-          y: 763,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (formData.middleName)
-        firstPage.drawText(formData.middleName, {
-          x: 180,
-          y: 763,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (formData.lastName)
-        firstPage.drawText(formData.lastName, {
-          x: 320,
-          y: 763,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
+      drawPdfField(firstPage, formData.lastName, 30, 748, 115, font);
+      drawPdfField(firstPage, formData.middleName, 165, 748, 115, font);
+      drawPdfField(firstPage, formData.firstName, 303, 748, 115, font);
+      drawPdfField(firstPage, formData.cellPhone, 440, 748, 110, font);
+      drawPdfField(firstPage, formData.otherNames, 30, 700, 160, font);
+      drawPdfField(firstPage, formData.dob, 205, 700, 155, font);
+      drawPdfField(firstPage, formData.treatmentDates, 30, 555, 400, font);
+      drawPdfField(firstPage, formData.facility, 30, 515, 250, font);
+      drawPdfField(firstPage, formData.recipient, 300, 515, 250, font);
+      drawPdfField(firstPage, formData.expiry, 30, 34, 500, font);
+      drawPdfField(secondPage, formData.patientSignature, 30, 780, 190, font);
+      drawPdfField(secondPage, formData.patientName, 220, 780, 190, font);
+      drawPdfField(secondPage, formData.signatureDate, 430, 780, 120, font);
+      drawPdfField(secondPage, formData.relationship, 30, 700, 220, font);
 
-      if (formData.cellPhone)
-        firstPage.drawText(formData.cellPhone, {
-          x: 460,
-          y: 763,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.dob)
-        firstPage.drawText(formData.dob, {
-          x: 220,
-          y: 730,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.otherNames)
-        firstPage.drawText(formData.otherNames, {
-          x: 40,
-          y: 730,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.ssn)
-        firstPage.drawText(formData.ssn, {
-          x: 400,
-          y: 730,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.purpose) {
-        firstPage.drawText("Answer: " + formData.purpose, {
-          x: 200,
-          y: 650,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      }
-
-      if (formData.otherPurpose) {
-        firstPage.drawText(formData.otherPurpose, {
-          x: 400,
-          y: 668,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      }
-
-      if (formData.treatmentDates)
-        firstPage.drawText(formData.treatmentDates, {
-          x: 40,
-          y: 586,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.facility)
-        firstPage.drawText(formData.facility, {
-          x: 80,
-          y: 570,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (formData.recipient)
-        firstPage.drawText(formData.recipient, {
-          x: 80,
-          y: 540,
-          size: 12,
-          font,
-          maxWidth: 400,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.format)
-        firstPage.drawText("Answer: " + formData.format, {
-          x: 120,
-          y: 450,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.delivery)
-        firstPage.drawText("Answer: " + formData.delivery, {
-          x: 130,
-          y: 320,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.infoReleased && formData.infoReleased.length > 0) {
-        const startX = 280;
-        const startY = 550;
-        const gapX = 140; // horizontal spacing between items
-        const gapY = 20; // vertical spacing between rows
-        const itemsPerRow = 2; // how many items you want per line
-
-        firstPage.drawText("Answer:", {
-          x: 280,
-          y: 568,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-        formData.infoReleased.forEach((item: string, index: number) => {
-          const col = index % itemsPerRow;
-          const row = Math.floor(index / itemsPerRow);
-          firstPage.drawText(item, {
-            x: startX + col * gapX,
-            y: startY - row * gapY,
-            size: 12,
-            font,
-            color: rgb(1, 0, 1),
-          });
-        });
-      }
-
-      if (formData.email)
-        firstPage.drawText(formData.email, {
-          x: 300,
-          y: 380,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      if (formData.encryption)
-        firstPage.drawText(formData.encryption, {
-          x: 500,
-          y: 380,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      //
-      if (formData.expiry)
-        secondPage.drawText(formData.expiry, {
-          x: 180,
-          y: 777,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-
-      // Signature section
-      if (formData.patientSignature)
-        secondPage.drawText(formData.patientSignature, {
-          x: 70,
-          y: 725,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (formData.patientName)
-        secondPage.drawText(formData.patientName, {
-          x: 250,
-          y: 733,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (formData.signatureDate)
-        secondPage.drawText(formData.signatureDate, {
-          x: 420,
-          y: 745,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (formData.relationship)
-        secondPage.drawText(formData.relationship, {
-          x: 80,
-          y: 633,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
+      await appendAnswerPages(
+        pdfDoc,
+        "Additional authorization responses",
+        answerEntries(formData)
+      );
 
       // Save + Preview
       const pdfBytes = await pdfDoc.save();
@@ -329,19 +140,18 @@ export default function SleepAuthReleaseForm() {
         type: "application/pdf",
       });
 
-      // upload to supabase
       const supabase = createClient();
       const {
         data: { user },
       } = await supabase.auth.getUser();
 
-      // ✅ Upload to Supabase storage
       const id = user?.id;
+      if (!id) throw new Error("You must be signed in to submit this form.");
 
       const fileName = `sleep_auth_pdf-${id}.pdf`;
 
       const { error: uploadError } = await supabase.storage
-        .from("user") // 👈 your bucket name
+        .from("user")
         .upload(fileName, blob, {
           cacheControl: "3600",
           upsert: true,
@@ -350,14 +160,12 @@ export default function SleepAuthReleaseForm() {
 
       if (uploadError) throw uploadError;
 
-      // ✅ Get the public URL
       const { data: publicData } = supabase.storage
         .from("user")
         .getPublicUrl(fileName);
 
       const publicUrl = publicData.publicUrl;
 
-      // ✅ Save URL in profile
       const { error: updateError } = await supabase
         .from("profiles")
         .update({ sleep_auth_pdf: publicUrl })
@@ -365,19 +173,20 @@ export default function SleepAuthReleaseForm() {
 
       if (updateError) throw updateError;
 
-      // ✅ Download PDF to user’s device
       const downloadUrl = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = downloadUrl;
       a.download = "Sleep-auth-release-filled.pdf";
       a.click();
-      URL.revokeObjectURL(downloadUrl);
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
       toast.success(
         "✅Authorization for Release of Patient Information Completed"
       );
 
       // setPdfUrl(url);
     } catch (error) {
+      console.error("Authorization form submission failed:", error);
+      toast.error("Could not submit the authorization form. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -554,15 +363,15 @@ export default function SleepAuthReleaseForm() {
         name="facility"
         placeholder="Hospital/Facility/Practice Name"
         disabled
-        value={"Center for Sleep and Wellness"}
+        value={formData.facility}
       />
       <p>May release the above information to</p>
       <Label>Address and Phone</Label>
       <Textarea
-        name="facility"
+        name="recipient"
         placeholder="Hospital/Facility/Practice Name"
         disabled
-        value={`7737 Southwest Freeway suite 965, Huston TX 77479 \t Phone: 281.667.9289`}
+        value={formData.recipient}
       />
 
       <p className="text-sm text-gray-700 mt-4 leading-relaxed">
@@ -585,7 +394,7 @@ export default function SleepAuthReleaseForm() {
         revoke this authorization in writing at any time except to the extent
         that action has been taken in reliance upon the authorization. I
         understand I may be charged a retrieval/processing fee and for copies of
-        my medical records according to Texas Hospital Licensing law.{" "}
+        my medical records according to applicable law.{" "}
       </p>
       <p className="text-sm text-gray-700 mt-2 leading-relaxed">
         This authorization will expire One Hundred Eighty (180) days from the

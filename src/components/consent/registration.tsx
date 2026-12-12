@@ -225,6 +225,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { toast } from "sonner";
 import { createClient } from "@/utils/supabase/client";
+import { drawPdfField, loadPdfTemplate } from "@/utils/forms/pdf";
 
 export default function RegistrationForm() {
   const [formData, setFormData] = useState<{ [key: string]: string }>({
@@ -326,9 +327,49 @@ export default function RegistrationForm() {
 
   async function generatePdf() {
     try {
-      const pdfDoc = await PDFDocument.create();
-      let page = pdfDoc.addPage([600, 850]); // letter portrait
+      const pdfDoc = await loadPdfTemplate("/document/REGISTRATION.pdf");
+      const templatePages = pdfDoc.getPages();
+      const templatePage = templatePages[0];
+      const signaturePage = templatePages[1];
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+      if (!templatePage || !signaturePage) {
+        throw new Error("Registration template is incomplete.");
+      }
+
+      drawPdfField(templatePage, formData.lastName, 30, 650, 90, font);
+      drawPdfField(templatePage, formData.firstName, 122, 650, 90, font);
+      drawPdfField(templatePage, formData.middleName, 214, 650, 90, font);
+      drawPdfField(templatePage, formData.address1, 38, 596, 160, font);
+      drawPdfField(templatePage, formData.city, 215, 596, 80, font);
+      drawPdfField(templatePage, formData.state, 305, 596, 80, font);
+      drawPdfField(templatePage, formData.dob, 30, 545, 120, font);
+      drawPdfField(templatePage, formData.age, 165, 545, 55, font);
+      drawPdfField(templatePage, formData.sex, 225, 545, 110, font);
+      drawPdfField(templatePage, formData.maritalStatus, 342, 545, 140, font);
+      drawPdfField(templatePage, formData.cellPhone, 30, 495, 120, font);
+      drawPdfField(templatePage, formData.workPhone, 165, 495, 150, font);
+      drawPdfField(templatePage, formData.email, 30, 445, 160, font);
+      drawPdfField(templatePage, formData.ethnicity, 165, 445, 150, font);
+      drawPdfField(templatePage, formData.advancedDirective, 420, 395, 100, font);
+      drawPdfField(
+        signaturePage,
+        formData.signature,
+        30,
+        650,
+        330,
+        font
+      );
+      drawPdfField(
+        signaturePage,
+        formData.signatureDate,
+        395,
+        650,
+        130,
+        font
+      );
+
+      let page = pdfDoc.addPage([600, 850]);
       const { height, width } = page.getSize();
 
       let currentY = height - 40;
@@ -398,9 +439,9 @@ export default function RegistrationForm() {
       });
       currentY -= sectionSpacing;
 
-      drawText("7737 Southwest Freeway, Suite 965 | Houston, TX 77074");
-      drawText("Office: 281.667.9289 | Fax: 281.783.2832");
-      drawText("Website: www.naijasleep.com | Email: admin@naijasleep.com", "", {
+      drawText("10a Kola Alaga Street, Akobo, Oyo State");
+      drawText("Office: +234 708 433 2261");
+      drawText("Website: www.naijasleep.com | Email: naijasleep16@gmail.com", "", {
         gap: sectionSpacing,
       });
       drawText("REGISTRATION", "_________________________________________", {
@@ -487,9 +528,9 @@ export default function RegistrationForm() {
       drawText("Last Name:", formData.pLastName);
       drawText("First Name:", formData.pFirstName);
       drawText("Middle Name:", formData.pMiddleName);
-      drawText("SSN:", formData.pSsn);
-      drawText("TDL#:", formData.pTdl);
-      drawText("DOB:", formData.pDob);
+      drawText("SSN:", formData.pSSN);
+      drawText("TDL#:", formData.pTDL);
+      drawText("DOB:", formData.pDOB);
       drawText("Age:", formData.pAge);
       drawText("Relationship:", formData.pRelation);
       drawText("Address 1:", formData.pAddress1);
@@ -503,7 +544,7 @@ export default function RegistrationForm() {
       drawText("Employer:", formData.pEmployer);
       drawText("Title:", formData.pTitle);
       drawText("Insurance Name:", formData.pInsurance);
-      drawText("Subscriber ID:", formData.pSubId);
+      drawText("Subscriber ID:", formData.pSubscriberID);
       drawText("Group No.:", formData.pGroupNo, { gap: sectionSpacing });
 
       // ---------- SECONDARY INSURANCE ----------
@@ -511,15 +552,15 @@ export default function RegistrationForm() {
       drawText("Last Name:", formData.sLastName);
       drawText("First Name:", formData.sFirstName);
       drawText("Middle Name:", formData.sMiddleName);
-      drawText("SSN:", formData.sSsn);
-      drawText("TDL#:", formData.sTdl);
-      drawText("DOB:", formData.sDob);
+      drawText("SSN:", formData.sSSN);
+      drawText("TDL#:", formData.sTDL);
+      drawText("DOB:", formData.sDOB);
       drawText("Age:", formData.sAge);
       drawText("Relationship:", formData.sRelation);
       drawText("Employer:", formData.sEmployer);
       drawText("Title:", formData.sTitle);
       drawText("Insurance Name:", formData.sInsurance);
-      drawText("Subscriber ID:", formData.sSubId);
+      drawText("Subscriber ID:", formData.sSubscriberID);
       drawText("Group No.:", formData.sGroupNo, { gap: sectionSpacing });
 
       // ---------- CONSENT ----------
@@ -531,10 +572,9 @@ export default function RegistrationForm() {
       drawText("Date:", formData.signatureDate);
 
       // ---------- FOOTER ----------
-      const pages = pdfDoc.getPages();
-      pages.forEach((p, i) => {
-        const { width } = p.getSize();
-        const footerText = `Page ${i + 1} of ${pages.length} | Generated on ${new Date().toLocaleString()}`;
+      const generatedPages = pdfDoc.getPages().slice(templatePages.length);
+      generatedPages.forEach((p, i) => {
+        const footerText = `Additional responses, page ${i + 1} of ${generatedPages.length}`;
         p.drawText(footerText, {
           x: margin,
           y: 30,
@@ -546,7 +586,7 @@ export default function RegistrationForm() {
 
       // ---------- SAVE ----------
       const pdfBytes = await pdfDoc.save();
-      const pdfBlob = new Blob([pdfBytes as unknown as ArrayBuffer], {
+      const pdfBlob = new Blob([new Uint8Array(pdfBytes).buffer], {
         type: "application/pdf",
       });
 
@@ -599,7 +639,7 @@ export default function RegistrationForm() {
       const downloadUrl = URL.createObjectURL(pdfBlob);
       const a = document.createElement("a");
       a.href = downloadUrl;
-      a.download = "Sleep-History-Questionnaire.pdf";
+      a.download = "Registration-Form-Filled.pdf";
       a.click();
       URL.revokeObjectURL(downloadUrl);
 

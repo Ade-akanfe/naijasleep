@@ -216,7 +216,7 @@ export default function SignInPage() {
                       <div className="relative">
                         <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                         <Input
-                          placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                          placeholder="Enter your password"
                           type={showPassword ? "text" : "password"}
                           autoComplete="current-password"
                           className="pl-11 pr-11 h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"

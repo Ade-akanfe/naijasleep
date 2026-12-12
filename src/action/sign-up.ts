@@ -19,7 +19,9 @@ export async function createAccount(formData: FormData) {
         full_name: name, // include name in user metadata
         profile_country: "NGN",
       },
-      emailRedirectTo:"https://www.naijasleep.com/auth"
+      emailRedirectTo: `${
+        process.env.NEXT_PUBLIC_APP_URL ?? "https://www.naijasleep.com"
+      }/auth`,
     },
   });
 

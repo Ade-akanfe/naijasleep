@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -43,33 +43,61 @@ export default function ResetPasswordPageHelper() {
   const searchParams = useSearchParams();
   const [_, setError] = useState<string | null>(null);
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [codeAvaliable, setCodeAvaliable] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const accessToken = searchParams.get("code");
-    const errors = searchParams.get("error");
-    if (accessToken) {
-      setCodeAvaliable(true);
-      setShowResetForm(true);
-    }
-    if (errors) {
-      setError(errors);
-    }
-  }, [searchParams]);
+    let isActive = true;
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) {
-        setIsVerified(true);
-      } else {
-        // router.push("/auth/reset-password?error=Invalid or expired reset link");
+    const verifyResetLink = async () => {
+      const code = searchParams.get("code");
+      const errorDescription =
+        searchParams.get("error_description") ?? searchParams.get("error");
+
+      if (errorDescription) {
+        setError(errorDescription);
+        setCodeAvaliable(true);
+        setIsVerified(false);
+        setLoading(false);
+        return;
       }
+
+      if (code) {
+        setCodeAvaliable(true);
+        setLoading(true);
+
+        const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+        if (!isActive) return;
+
+        if (error) {
+          setError(error.message);
+          setIsVerified(false);
+          setLoading(false);
+          return;
+        }
+
+        setIsVerified(true);
+        setShowResetForm(true);
+        setLoading(false);
+        return;
+      }
+
+      const { data } = await supabase.auth.getSession();
+      if (!isActive) return;
+
+      setIsVerified(Boolean(data.session));
       setLoading(false);
-    });
-  }, []);
+    };
+
+    void verifyResetLink();
+
+    return () => {
+      isActive = false;
+    };
+  }, [searchParams, supabase]);
 
   const emailForm = useForm<EmailFormValues>({
     resolver: zodResolver(emailSchema),
@@ -84,8 +112,12 @@ export default function ResetPasswordPageHelper() {
   const sendResetEmail = async ({ email }: EmailFormValues) => {
     setIsLoading(true);
 
+    const appUrl = (
+      process.env.NEXT_PUBLIC_APP_URL ?? "https://www.naijasleep.com"
+    ).replace(/\/$/, "");
+
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `https://www.naijasleep.com/auth/reset-password`,
+      redirectTo: `${appUrl}/auth/reset-password`,
     });
 
     setIsLoading(false);
@@ -182,7 +214,7 @@ export default function ResetPasswordPageHelper() {
 
           <div className="relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
-              <span>ðŸ‡³ðŸ‡¬</span>
+              {/* <span>ðŸ‡³ðŸ‡¬</span> */}
               <span>Account Security</span>
             </div>
 
@@ -198,7 +230,7 @@ export default function ResetPasswordPageHelper() {
             </div>
 
             <div className="p-4 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-              ðŸ”’ Your patient privacy is fully encrypted and protected under healthcare privacy standards.
+              Your patient privacy is fully encrypted and protected under healthcare privacy standards.
             </div>
           </div>
 
@@ -207,7 +239,7 @@ export default function ResetPasswordPageHelper() {
               href="/auth"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-emerald-300 transition-colors"
             >
-              <span>â† Back to Sign In</span>
+              <span>Back to Sign In</span>
             </Link>
           </div>
         </div>
@@ -242,7 +274,7 @@ export default function ResetPasswordPageHelper() {
                       <FormControl>
                         <Input
                           type="password"
-                          placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                          placeholder="Enter your new password"
                           className="h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
                           {...field}
                         />
@@ -262,7 +294,7 @@ export default function ResetPasswordPageHelper() {
                       <FormControl>
                         <Input
                           type="password"
-                          placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                          placeholder="Confirm your new password"
                           className="h-12 rounded-xl border-slate-200 focus:border-emerald-500 focus:ring-emerald-500 text-sm"
                           {...field}
                         />

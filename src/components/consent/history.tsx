@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import jsPDF from "jspdf";
+import { PDFDocument, StandardFonts } from "pdf-lib";
 import { RadioGroup } from "@radix-ui/react-radio-group";
 import { RadioGroupItem } from "../ui/radio-group";
 import Image from "next/image";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
+import { drawPdfField, loadPdfTemplate } from "@/utils/forms/pdf";
 
 const ArrVal = [
   "Sitting and Reading",
@@ -198,8 +200,31 @@ export default function SleepHistoryForm() {
       addLine(`Patient Signature: ${form.signature || ""}`);
       addLine(`Date: ${form.date || ""}`);
 
-      // ✅ Generate blob for upload & download
-      const pdfBlob = doc.output("blob");
+      const pdfDoc = await loadPdfTemplate(
+        "/document/SLEEP%20HISTORY%20QUESTIONNAIRE.pdf"
+      );
+      const templatePages = pdfDoc.getPages();
+      const firstPage = templatePages[0];
+      if (!firstPage) throw new Error("Sleep history template is incomplete.");
+
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      drawPdfField(firstPage, form.firstName, 30, 650, 115, font);
+      drawPdfField(firstPage, form.middleName, 165, 650, 115, font);
+      drawPdfField(firstPage, form.lastName, 303, 650, 115, font);
+      drawPdfField(firstPage, form.dob, 440, 650, 110, font);
+      if (templatePages.length === 3) pdfDoc.removePage(2);
+
+      const summaryPdf = await PDFDocument.load(doc.output("arraybuffer"));
+      const summaryPages = await pdfDoc.copyPages(
+        summaryPdf,
+        summaryPdf.getPageIndices()
+      );
+      summaryPages.forEach((page) => pdfDoc.addPage(page));
+
+      const pdfBytes = await pdfDoc.save();
+      const pdfBlob = new Blob([new Uint8Array(pdfBytes).buffer], {
+        type: "application/pdf",
+      });
 
       // ✅ Create Supabase client
       const supabase = createClient();
@@ -207,6 +232,7 @@ export default function SleepHistoryForm() {
         data: { user },
       } = await supabase.auth.getUser();
       const id = user?.id;
+      if (!id) throw new Error("You must be signed in to submit this form.");
 
       const fileName = `sleep_history_questionnaire_pdf-${id}.pdf`;
 
@@ -242,7 +268,7 @@ export default function SleepHistoryForm() {
       a.href = downloadUrl;
       a.download = "Sleep-History-Questionnaire.pdf";
       a.click();
-      URL.revokeObjectURL(downloadUrl);
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
 
       toast.success(
         "✅ Sleep History Questionnaire saved & uploaded successfully!"

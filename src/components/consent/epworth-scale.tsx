@@ -141,9 +141,13 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { StandardFonts } from "pdf-lib";
 import { toast } from "sonner";
 import { createClient } from "@/utils/supabase/client";
+import {
+  appendAnswerPages,
+  loadPdfTemplate,
+} from "@/utils/forms/pdf";
 
 export default function EpworthScale() {
   const [form, setForm] = useState<Record<string, string | number>>({
@@ -179,76 +183,30 @@ export default function EpworthScale() {
     try {
       setLoading(true);
 
-      // Load template from /public/document/
-      const existingPdfBytes = await fetch("/document/sleep_epworth.pdf").then(
-        (res) => res.arrayBuffer()
-      );
-
-      const pdfDoc = await PDFDocument.load(existingPdfBytes);
+      const pdfDoc = await loadPdfTemplate("/document/SLEEP%20EPWORTH.pdf");
       const pages = pdfDoc.getPages();
       const firstPage = pages[0];
-      const secondPage = pages[1];
-      const { height } = firstPage.getSize();
-
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const yPositions = [414, 356, 302, 247, 193, 137, 82, 24];
+      const xPositions = [32, 58, 83, 108];
 
-      // Approximate Y positions for each question (adjust as needed)
-      const yPositions = [
-        height - 460, // Q1
-        height - 520, // Q2
-        height - 570, // Q3
-        height - 625, // Q4
-        height - 680, // Q5
-        height - 735, // Q6
-        height - 790, // Q7
-        height - 890, // Q8
-      ];
-
-      // Write each answer
       situations.forEach((_, idx) => {
         const answer = form[`situation_${idx + 1}`];
         if (answer !== "") {
-          firstPage.drawText(`Answer: ${answer.toString()}`, {
-            x: 200, // Right margin
+          const optionIndex = Number(answer);
+          firstPage.drawText("X", {
+            x: xPositions[optionIndex] ?? xPositions[0],
             y: yPositions[idx],
-            size: 12,
+            size: 8,
             font,
-            color: rgb(1, 0, 1),
           });
         }
       });
 
-      if (form[`situation_8`]) {
-        console.log(form.situation_8);
-        console.log(form[`situation_8`]);
-        secondPage.drawText(`Answer: ${form.situation_8.toString()}`, {
-          x: 200,
-          y: 770,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      }
-
-      // Add signature + date
-      if (form.signature) {
-        secondPage.drawText(`Signature: ${form.signature}`, {
-          x: 50,
-          y: 600,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      }
-      if (form.date) {
-        secondPage.drawText(`Date: ${form.date}`, {
-          x: 400,
-          y: 600,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      }
+      await appendAnswerPages(pdfDoc, "Patient Sign-off", [
+        { label: "Patient signature", value: String(form.signature || "") },
+        { label: "Date", value: String(form.date || "") },
+      ]);
 
       // Save and trigger download
       const pdfBytes = await pdfDoc.save();
@@ -256,20 +214,18 @@ export default function EpworthScale() {
         type: "application/pdf",
       });
 
-      // upload to supabase
-
       const supabase = createClient();
       const {
         data: { user },
       } = await supabase.auth.getUser();
 
-      // ✅ Upload to Supabase storage
       const id = user?.id;
+      if (!id) throw new Error("You must be signed in to submit this form.");
 
       const fileName = `sleep_epworth_pdf-${id}.pdf`;
 
       const { error: uploadError } = await supabase.storage
-        .from("user") // 👈 your bucket name
+        .from("user")
         .upload(fileName, blob, {
           cacheControl: "3600",
           upsert: true,
@@ -278,14 +234,12 @@ export default function EpworthScale() {
 
       if (uploadError) throw uploadError;
 
-      // ✅ Get the public URL
       const { data: publicData } = supabase.storage
         .from("user")
         .getPublicUrl(fileName);
 
       const publicUrl = publicData.publicUrl;
 
-      // ✅ Save URL in profile
       const { error: updateError } = await supabase
         .from("profiles")
         .update({ sleep_epworth_pdf: publicUrl })
@@ -293,15 +247,15 @@ export default function EpworthScale() {
 
       if (updateError) throw updateError;
 
-      // ✅ Download PDF to user’s device
       const downloadUrl = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = downloadUrl;
       a.download = "sleep_epworth_pdf_filled.pdf";
       a.click();
-      URL.revokeObjectURL(downloadUrl);
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
       toast.success("✅ Epworth Sleepiness Scale uploaded and downloaded:");
     } catch (error) {
+      console.error("Epworth form submission failed:", error);
       toast.error(
         "An error occurred while generating or uploading the PDF. Please try again."
       );

@@ -345,21 +345,63 @@ export default function ProfilePage() {
     return <p className="p-6 text-center text-red-500">Profile not found.</p>;
 
   const forms = [
-    { key: "hippa_pdf", label: "HIPAA Consent Form" },
-    { key: "sleep_bang_pdf", label: "Sleep Bang Form" },
-    { key: "sleep_auth_pdf", label: "Sleep Authorization Form" },
-    { key: "sleep_epworth_pdf", label: "Epworth Sleepiness Scale" },
+    {
+      key: "hippa_pdf",
+      label: "Privacy Notice",
+      fileName: "Privacy-Notice.pdf",
+    },
+    {
+      key: "sleep_bang_pdf",
+      label: "STOP-BANG Form",
+      fileName: "Sleep-STOP-BANG.pdf",
+    },
+    {
+      key: "sleep_auth_pdf",
+      label: "Sleep Authorization Form",
+      fileName: "Sleep-Authorization.pdf",
+    },
+    {
+      key: "sleep_epworth_pdf",
+      label: "Epworth Sleepiness Scale",
+      fileName: "Epworth-Scale.pdf",
+    },
     {
       key: "sleep_history_questionnaire_pdf",
       label: "Sleep History Questionnaire",
+      fileName: "Sleep-History-Questionnaire.pdf",
     },
-    { key: "consent_pdf", label: "Patient Consent Form" },
-    { key: "registration_pdf", label: "Registration Form" },
-    { key: "insurance_card", label: "Insurance Card" },
+    {
+      key: "consent_pdf",
+      label: "Patient Consent Form",
+      fileName: "Patient-Consent.pdf",
+    },
+    {
+      key: "registration_pdf",
+      label: "Registration Form",
+      fileName: "Registration.pdf",
+    },
+    {
+      key: "insurance_card",
+      label: "Insurance Card",
+      fileName: "Insurance-Card",
+    },
   ];
 
-  const handleDownload = (url: string | null) => {
-    if (url) window.open(url, "_blank", "noopener,noreferrer");
+  const handleDownload = (url: string | null, fileName: string) => {
+    if (!url) return;
+    try {
+      const downloadUrl = new URL(url);
+      const extension = downloadUrl.pathname.match(/\.([a-z0-9]+)$/i)?.[1];
+      const downloadName =
+        extension && !/\.[a-z0-9]+$/i.test(fileName)
+          ? `${fileName}.${extension}`
+          : fileName;
+      downloadUrl.searchParams.set("download", downloadName);
+      window.open(downloadUrl.toString(), "_blank", "noopener,noreferrer");
+    } catch (error) {
+      console.error("Invalid submitted form URL:", error);
+      toast.error("Could not download this form.");
+    }
   };
 
   const completedFormCount = forms.filter((form) =>
@@ -943,10 +985,12 @@ export default function ProfilePage() {
                     <Button
                       variant="outline"
                       disabled={!filled}
-                      onClick={() => handleDownload(filled as string)}
+                      onClick={() =>
+                        handleDownload(filled as string, form.fileName)
+                      }
                     >
                       <Download className="mr-2 size-4" />
-                      Open
+                      Download
                     </Button>
                   </div>
                 );

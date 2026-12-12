@@ -125,9 +125,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { StandardFonts } from "pdf-lib";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
+import { drawPdfField, loadPdfTemplate } from "@/utils/forms/pdf";
 
 const questions = [
   {
@@ -189,74 +190,44 @@ export default function StopBangForm() {
   const generatePdf = async () => {
     setLoading(true);
     try {
-      const existingPdfBytes = await fetch("/document/sleep-bang.pdf").then(
-        (res) => res.arrayBuffer()
+      const pdfDoc = await loadPdfTemplate(
+        "/document/SLEEP%20STOP%20BANG.pdf"
       );
-
-      const pdfDoc = await PDFDocument.load(existingPdfBytes);
       const pages = pdfDoc.getPages();
       const firstPage = pages[0];
-      const { height } = firstPage.getSize();
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
-      // Y positions for questions (rough estimate, tweak as needed)
       const yPositions = [
-        height - 240, // Q1
-        height - 290, // Q2
-        height - 320, // Q3
-        height - 355, // Q4
-        height - 410, // Q5
-        height - 450, // Q6
-        height - 490, // Q7
-        height - 520, // Q8
+        597, 561, 525, 489, 424, 388, 352, 316,
       ];
 
       questions.forEach((q, idx) => {
         const ans = answers[q.id] || "";
         if (ans) {
-          firstPage.drawText(ans, {
-            x: 180,
+          firstPage.drawText("X", {
+            x: ans === "Yes" ? 29 : 64,
             y: yPositions[idx],
-            size: 12,
+            size: 9,
             font,
-            color: rgb(1, 0, 1),
           });
         }
       });
 
-      // Patient info
-      if (patientInfo.firstName)
-        firstPage.drawText(patientInfo.firstName, {
-          x: 60,
-          y: height - 175,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (patientInfo.middleName)
-        firstPage.drawText(patientInfo.middleName, {
-          x: 180,
-          y: height - 175,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (patientInfo.lastName)
-        firstPage.drawText(patientInfo.lastName, {
-          x: 300,
-          y: height - 175,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
-      if (patientInfo.dob)
-        firstPage.drawText(patientInfo.dob, {
-          x: 460,
-          y: height - 175,
-          size: 12,
-          font,
-          color: rgb(1, 0, 1),
-        });
+      drawPdfField(firstPage, patientInfo.firstName, 29, 660, 115, font);
+      drawPdfField(firstPage, patientInfo.middleName, 165, 660, 115, font);
+      drawPdfField(firstPage, patientInfo.lastName, 303, 660, 115, font);
+      drawPdfField(firstPage, patientInfo.dob, 440, 660, 110, font);
+      const totalScore = Object.values(answers).filter(
+        (answer) => answer === "Yes"
+      ).length;
+      drawPdfField(
+        firstPage,
+        `${totalScore} / 8`,
+        275,
+        208,
+        80,
+        font,
+        11
+      );
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes as unknown as ArrayBuffer], {
@@ -269,13 +240,13 @@ export default function StopBangForm() {
         data: { user },
       } = await supabase.auth.getUser();
 
-      // ✅ Upload to Supabase storage
       const id = user?.id;
+      if (!id) throw new Error("You must be signed in to submit this form.");
 
       const fileName = `sleep-stop-bang-${id}.pdf`;
 
       const { error: uploadError } = await supabase.storage
-        .from("user") // 👈 your bucket name
+        .from("user")
         .upload(fileName, blob, {
           cacheControl: "3600",
           upsert: true,
@@ -284,14 +255,12 @@ export default function StopBangForm() {
 
       if (uploadError) throw uploadError;
 
-      // ✅ Get the public URL
       const { data: publicData } = supabase.storage
         .from("user")
         .getPublicUrl(fileName);
 
       const publicUrl = publicData.publicUrl;
 
-      // ✅ Save URL in profile
       const { error: updateError } = await supabase
         .from("profiles")
         .update({ sleep_bang_pdf: publicUrl })
@@ -299,13 +268,12 @@ export default function StopBangForm() {
 
       if (updateError) throw updateError;
 
-      // ✅ Download PDF to user’s device
       const downloadUrl = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = downloadUrl;
       a.download = "Sleep-stop-bang-filled.pdf";
       a.click();
-      URL.revokeObjectURL(downloadUrl);
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
       toast.success("✅STOP-BANG Questionnaire Completed");
     } catch (error) {
       console.error("Error generating or uploading PDF:", error);
@@ -324,9 +292,9 @@ export default function StopBangForm() {
         <h1 className="font-bold text-lg">
           Center for Sleep and Wellness
         </h1>
-        <p>7737 Southwest Freeway, Suite 965 | Houston, TX 77074</p>
-        <p>Office: 281.667.9289 | Fax: 281.783.2832</p>
-        <p>Website: www.naijasleep.com | Email: admin@naijasleep.com</p>
+        <p>10a Kola Alaga Street, Akobo, Oyo State</p>
+        <p>Office: +234 708 433 2261</p>
+        <p>Website: www.naijasleep.com | Email: naijasleep16@gmail.com</p>
       </div>
 
       {/* Title */}
