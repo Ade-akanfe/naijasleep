@@ -6,14 +6,12 @@ import { Button } from "@/components/ui/button";
 interface PlanCardProps {
   title: string;
   description: string;
-  price: string;
   onSelect: () => void;
 }
 
 export default function PlanCard({
   title,
   description,
-  price,
   onSelect,
 }: PlanCardProps) {
   return (
@@ -24,10 +22,6 @@ export default function PlanCard({
           <p className="text-sm text-muted-foreground leading-relaxed">
             {description}
           </p>
-        </div>
-        <div>
-          <div className="text-2xl font-bold">{price}</div>
-          <p className="text-xs text-muted-foreground">one-time fee</p>
         </div>
         <Button
           className="w-full bg-emerald-600 hover:bg-emerald-700"

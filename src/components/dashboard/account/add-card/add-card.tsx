@@ -73,8 +73,7 @@ export default function AddCardPageComponent() {
             Add Payment Method
           </h2>
           <p className="text-slate-500 text-sm">
-            Securely link your card for future payments. A one-time ₦50
-            authorization payment is required.
+            Securely link your card to make future payments easier.
           </p>
         </div>
 

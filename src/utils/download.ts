@@ -18,7 +18,7 @@ const generatePDFReport = async (appt: PastAppointment) => {
 
   // Company Info & Logo
   const companyName = "Center for Sleep and Wellness Limited";
-  const companyEmail = "admin@naijasleep.com";
+  const companyEmail = "naijasleep16@gmail.com";
   const logoUrl = "/images/logo.jpg";
 
   try {

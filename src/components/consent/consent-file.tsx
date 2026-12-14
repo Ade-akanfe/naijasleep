@@ -109,17 +109,17 @@ export default function ConsentForm() {
     {
       key: "appointment",
       label: "Notice of Appointment Policy",
-      text: "Cancelling or Rescheduling: You must give our office at least 24 hours' notice when cancelling or rescheduling an appointment. Appointments that are cancelled or rescheduled with less than 24 hours notice are billed to you at a fee of $25 per appointment.",
+      text: "Cancelling or Rescheduling: You must give our office at least 24 hours' notice when cancelling or rescheduling an appointment.",
     },
     {
       key: "late",
       label: "Late Arrival Policy",
-      text: "If you arrive more than 15 minutes after your scheduled appointment time, we must reschedule your appointment, and you will be billed a $25 No-Show or rescheduling fee.",
+      text: "If you arrive more than 15 minutes after your scheduled appointment time, we must reschedule your appointment.",
     },
     {
       key: "missed",
       label: "Missed Appointments",
-      text: "For missed appointments, resulting from a No-Show or a late arrival, you will be billed a $25 No-Show fee.",
+      text: "For missed appointments resulting from a no-show or a late arrival, please contact our office.",
     },
     {
       key: "insurance",

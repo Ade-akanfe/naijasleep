@@ -56,19 +56,21 @@ export default function ContactPage() {
           <ul className="space-y-4 text-gray-700 text-lg">
             <li>
               <strong>Office Phone:</strong>{" "}
-              <span className="text-emerald-700">281.667.9289</span>
+              <a href="tel:+2348105535967" className="text-emerald-700 hover:underline">
+                +234 8105535967
+              </a>
             </li>
             <li>
-              <strong>Fax:</strong>{" "}
-              <span className="text-emerald-700">281.783.2832</span>
+              <strong>Office:</strong>{" "}
+              <span className="text-emerald-700">Lagos, Nigeria</span>
             </li>
             <li>
               <strong>Email:</strong>{" "}
               <a
-                href="mailto:admin@naijasleep.com"
+                href="mailto:naijasleep16@gmail.com"
                 className="text-emerald-700 hover:underline"
               >
-                admin@naijasleep.com
+                naijasleep16@gmail.com
               </a>
             </li>
             <li className="flex gap-4 mt-6">

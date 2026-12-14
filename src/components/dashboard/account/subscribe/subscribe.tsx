@@ -10,19 +10,16 @@ const plans = [
     title: "Consultation",
     description:
       "Perfect for everyone, this plan eases you into our programs. Choose this for a gentle introduction to your sleep and wellness journey.",
-    price: "$99",
   },
   {
     title: "Sleep Study",
     description:
       "Polysomnography. Ideal for those with sleep disorders background. Choose this to take your sleep wellness to the next level.",
-    price: "$199",
   },
   {
     title: "Bundle",
     description:
       "Tailored for serious sleep disorders and wellness enthusiasts, this plan optimizes your journey with our expert and precise progress tracking.",
-    price: "$249.99",
   },
 ];
 
@@ -40,7 +37,7 @@ export default function PremiumPage() {
       <div className="text-center mb-10">
         <h2 className="text-2xl font-semibold">Premium Plans</h2>
         <p className="text-muted-foreground mt-1">
-          Enjoy high-value experiences at incredibly competitive prices.
+          Explore care options designed around your sleep wellness goals.
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
@@ -49,7 +46,6 @@ export default function PremiumPage() {
             key={plan.title}
             title={plan.title}
             description={plan.description}
-            price={plan.price}
             onSelect={() => handleSelect(plan.title)}
           />
         ))}

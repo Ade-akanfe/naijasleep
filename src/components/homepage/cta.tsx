@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -39,13 +38,19 @@ const CTASection = () => {
           transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
           className="w-full lg:w-1/2"
         >
-          <Image
-            src="/wp-content/uploads/2023/09/pexels-photo-6589009.jpeg"
-            alt="Virtual Appointment"
-            width={800}
-            height={600}
-            className="h-auto w-full rounded-[1.5rem] object-cover shadow-md"
-          />
+          <div className="relative min-h-72 w-full overflow-hidden rounded-[1.5rem] bg-slate-950 shadow-xl sm:min-h-80">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(16,185,129,0.25),transparent_32%),linear-gradient(135deg,#020617,#064e3b)]" />
+            <div className="relative flex h-full min-h-72 items-end p-7 sm:min-h-80 sm:p-9">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">
+                  Center for Sleep and Wellness
+                </p>
+                <h3 className="mt-2 max-w-sm text-3xl font-black leading-tight text-white">
+                  Better sleep starts with a conversation.
+                </h3>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </motion.div>
     </section>

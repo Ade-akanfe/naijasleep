@@ -48,8 +48,6 @@ function PricingCard({
         {plan.title}
       </h3>
       <p className="mb-4 text-sm leading-relaxed text-slate-600">{plan.description}</p>
-      <div className="mb-1 text-3xl font-black text-slate-900">{plan.price}</div>
-      <p className="mb-5 text-xs uppercase tracking-[0.12em] text-slate-500">one-time fee</p>
       <button
         className="mb-3 flex items-center gap-1 text-sm font-semibold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
         aria-controls={`plan-details-${index}`}

@@ -75,12 +75,6 @@ export default function HistoryReports({ userId }: { userId?: string }) {
                   <p>
                     <strong>Type:</strong> {p.type || "—"}
                   </p>
-                  <p>
-                    <strong>Amount Billed:</strong>{" "}
-                    {p.amount_billed
-                      ? `$${(p.amount_billed / 100).toFixed(2)}`
-                      : "—"}
-                  </p>
                   {p.client_message && (
                     <p className="italic text-gray-600">&quot;{p.client_message}&quot;</p>
                   )}

@@ -54,14 +54,14 @@ const contactDetails = [
   {
     icon: <FaEnvelope className="w-4 h-4" />,
     label: "Email Support",
-    value: "admin@naijasleep.com",
-    href: "mailto:admin@naijasleep.com",
+    value: "naijasleep16@gmail.com",
+    href: "mailto:naijasleep16@gmail.com",
   },
   {
     icon: <FaPhone className="w-4 h-4" />,
     label: "Phone / Contact",
-    value: "281.667.9289",
-    href: "tel:2816679289",
+    value: "+234 8105535967",
+    href: "tel:+2348105535967",
   },
   {
     icon: <MdAccessTime className="w-4 h-4" />,
@@ -252,10 +252,10 @@ export default function ContactLandingPage() {
               <p className="text-slate-500 text-sm leading-relaxed">
                 For the fastest response, email us directly at{" "}
                 <a
-                  href="mailto:admin@naijasleep.com"
+                  href="mailto:naijasleep16@gmail.com"
                   className="text-emerald-600 font-semibold hover:underline"
                 >
-                  admin@naijasleep.com
+                  naijasleep16@gmail.com
                 </a>{" "}
                 with your name and preferred callback time.
               </p>
