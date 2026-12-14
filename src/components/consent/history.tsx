@@ -1,14 +1,16 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import jsPDF from "jspdf";
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import { PDFDocument } from "pdf-lib";
 import { RadioGroup } from "@radix-ui/react-radio-group";
 import { RadioGroupItem } from "../ui/radio-group";
 import Image from "next/image";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
-import { drawPdfField, loadPdfTemplate } from "@/utils/forms/pdf";
+import { loadPdfTemplate } from "@/utils/forms/pdf";
+import ConsentFormNavigation from "./consent-form-navigation";
+import { useConsentDraft } from "@/hooks/use-consent-draft";
 
 const ArrVal = [
   "Sitting and Reading",
@@ -26,8 +28,48 @@ interface FormData {
 }
 
 export default function SleepHistoryForm() {
-  const [form, setForm] = useState<FormData>({});
+  const [form, setForm] = useConsentDraft<FormData>("sleep-history-pdf", {});
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const prefillPatientDetails = async () => {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name, dob")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      const fullName =
+        profile?.full_name ??
+        (typeof user.user_metadata?.full_name === "string"
+          ? user.user_metadata.full_name
+          : "");
+      const nameParts = fullName.trim().split(/\s+/);
+      const today = new Date().toISOString().slice(0, 10);
+
+      setForm((current) => ({
+        ...current,
+        firstName: current.firstName || nameParts[0] || "",
+        middleName:
+          current.middleName ||
+          (nameParts.length > 2 ? nameParts.slice(1, -1).join(" ") : ""),
+        lastName:
+          current.lastName ||
+          (nameParts.length > 1 ? nameParts[nameParts.length - 1] : ""),
+        dob: current.dob || profile?.dob || "",
+        signature: current.signature || fullName,
+        date: current.date || today,
+      }));
+    };
+
+    void prefillPatientDetails();
+  }, [setForm]);
 
   const handleChange = (name: string, value: string) => {
     setForm({ ...form, [name]: value });
@@ -38,181 +80,172 @@ export default function SleepHistoryForm() {
       setLoading(true);
 
       const doc = new jsPDF("p", "pt", "a4");
-      let y = 40;
+      const pageWidth = 595;
+      const margin = 38;
+      const questionWidth = 235;
+      const contentWidth = pageWidth - margin * 2;
+      const answerWidth = contentWidth - questionWidth;
+      let y = 48;
 
-      // ✅ Helper to wrap text safely
-      const addLine = (text: string) => {
-        const maxWidth = 500; // safe margin for A4
-        const lines = doc.splitTextToSize(text, maxWidth);
-
-        lines.forEach((line: string) => {
-          doc.text(line, 40, y);
-          y += 20;
-          if (y > 780) {
-            doc.addPage();
-            y = 40;
-          }
-        });
+      const ensurePage = (requiredHeight: number) => {
+        if (y + requiredHeight <= 790) return;
+        doc.addPage();
+        y = 48;
       };
 
-      // Title
-      doc.setFontSize(14);
-      addLine("SLEEP HISTORY QUESTIONNAIRE");
-      doc.setFontSize(11);
+      const drawPageTitle = () => {
+        doc.setFillColor(6, 78, 59);
+        doc.rect(0, 0, pageWidth, 72, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.text("SLEEP HISTORY QUESTIONNAIRE", margin, 42);
+        doc.setFontSize(9);
+        doc.setFont("helvetica", "normal");
+        doc.text("Patient responses", margin, 58);
+        doc.setTextColor(30, 41, 59);
+        y = 94;
+      };
 
-      // Patient Info
-      addLine(`First Name: ${form.firstName || ""}`);
-      addLine(`Middle Name / MI: ${form.middleName || ""}`);
-      addLine(`Last Name: ${form.lastName || ""}`);
-      addLine(`DOB: ${form.dob || ""}`);
-      addLine(`MRN: ${form.mrn || ""}`);
+      drawPageTitle();
 
-      // Questions (same as before)
-      addLine(`1. Do you snore?: ${form.snore || ""}`);
-      addLine(`   a. Loud: ${form.snoreLoud || ""}`);
-      addLine(`   b. Worsening: ${form.snoreWorsening || ""}`);
-      addLine(`   c. Position: ${form.snorePosition || ""}`);
-      addLine(`   d. Is it worse on your back?: ${form.snoreBackWorse || ""}`);
-      addLine(
-        `   e. Do you snore if you fall asleep in a chair? ${form.snoreChair || ""}`
-      );
-      addLine(
-        `   f. Does your snoring disturb others?: ${form.snoreDisturb || ""}, Who: ${form.snoreDisturbWho || ""}`
-      );
-      addLine(
-        `   g. Has anyone ever noticed if you stop breathing while you sleep? ${form.snoreApnea || ""}`
-      );
+      const drawSection = (
+        title: string,
+        answers: Array<[string, string]>
+      ) => {
+        ensurePage(48);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(6, 78, 59);
+        doc.text(title, margin, y);
+        y += 14;
 
-      addLine(
-        `2. Check if you suffer from the following: - Dry mouth: ${form.dryMouth || ""}, Headaches: ${form.headaches || ""}`
-      );
-      addLine(
-        `3. Do you feel sleepy in the daytime? ${form.daytimeSleepy || ""}`
-      );
-      addLine(`   a. Days per week: ${form.sleepyDaysPerWeek || ""}`);
-      addLine(`   b. When did it start: ${form.sleepyStart || ""}`);
-      addLine(`   c. Is it worsening?: ${form.sleepyWorsening || ""}`);
+        doc.setFillColor(6, 78, 59);
+        doc.rect(margin, y, contentWidth, 24, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9);
+        doc.text("Question", margin + 8, y + 16);
+        doc.text("Answer", margin + questionWidth + 8, y + 16);
+        y += 24;
 
-      // Epworth Sleepiness Scale
-      addLine("4. How likely are you to fall asleep?:");
-      for (let i = 0; i < 8; i++) {
-        addLine(`   ${ArrVal[i]}: ${form[`sleepiness_${i}`] || ""}`);
-      }
-      addLine(
-        `   Have you ever had a close call or accident while driving because of sleepiness? ${form.sleepiness_closeCall || ""}`
-      );
-      addLine(
-        `   Do you suffer from memory problems? ${form.sleepiness_memoryProblems || ""}`
-      );
-      addLine(
-        `   Do you take daytime naps? ${form.sleepiness_naps || ""}, How many per week? ${form.sleepiness_naps_per_week || ""}`
-      );
-      addLine(
-        `   How long do they last? ${form.sleepiness_naps_per_week_duration || ""}, Refreshing: ${form.sleepiness_nap_per_week_refreshing || ""}`
-      );
-      addLine(`   Severity (1-10): ${form.sleepiness_severity || ""}`);
+        answers.forEach(([question, answer], index) => {
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8);
+          const questionLines = doc.splitTextToSize(
+            question,
+            questionWidth - 16
+          ) as string[];
+          doc.setFont("helvetica", "normal");
+          const answerLines = doc.splitTextToSize(
+            answer || "Not provided",
+            answerWidth - 16
+          ) as string[];
+          const rowHeight = Math.max(
+            questionLines.length,
+            answerLines.length
+          ) * 11 + 12;
 
-      addLine(
-        `5. Do you ever experience restlessness or discomfort in your legs? ${form.restlessLegs || ""}`
-      );
-      addLine(`   When: ${form.restlessLegsWhen || ""}`);
-      addLine(
-        `   What do you do to relieve it?: ${form.restlessLegsRelief || ""}`
-      );
-      addLine(
-        `   How often does it occur?: ${form.restlessLegsFrequency || ""}`
-      );
-      addLine(
-        `   Does it interfere with sleep? ${form.restlessLegsSleepInterference || ""}`
-      );
-      addLine(
-        `   Do you move or kick your legs while sleeping? ${form.kickLegs || ""}`
-      );
+          ensurePage(rowHeight);
+          if (index % 2 === 0) {
+            doc.setFillColor(248, 250, 252);
+            doc.rect(margin, y, contentWidth, rowHeight, "F");
+          }
+          doc.setDrawColor(203, 213, 225);
+          doc.line(margin + questionWidth, y, margin + questionWidth, y + rowHeight);
+          doc.rect(margin, y, contentWidth, rowHeight);
 
-      addLine(
-        `6. Have you ever felt a sudden loss of strength (arms or legs) in response to some emotional experience? ${form.lossOfStrength || ""}`
-      );
-      addLine(
-        `7. Have you ever felt paralyzed when you first wake up or when you are falling asleep? ${form.sleepParalysis || ""}`
-      );
-      addLine(
-        `8. Do you ever dream while you are falling asleep or during naps? ${form.dreamWhileFalling || ""}`
-      );
-      addLine(
-        `9. Do you ever walk or talk in your sleep? ${form.sleepwalkTalk || ""}`
-      );
-      addLine(`   When: ${form.sleepwalkTalkWhen || ""}`);
-      addLine(
-        `   How often does it occur: ${form.sleepwalkTalkFrequency || ""}`
-      );
-      addLine(
-        `   Does it interfere with sleep: ${form.sleepwalkTalkInterfere || ""}`
-      );
-      addLine(
-        `10. Do you accidentally urinate while you are sleeping? ${form.bedwetting || ""}`
-      );
-      addLine(`   When: ${form.bedwettingWhen || ""}`);
-      addLine(`11. Do you have nightmares? ${form.nightmares || ""}`);
-      addLine(`   When: ${form.nightmaresWhen || ""}`);
-      addLine(
-        `   What do you do to relieve it?: ${form.nightmaresRelief || ""}`
-      );
-      addLine(`   How often does it occur?: ${form.nightmaresFrequency || ""}`);
-      addLine(
-        `   Does it interfere with sleep: ${form.nightmaresInterfere || ""}`
-      );
+          doc.setTextColor(30, 41, 59);
+          doc.setFont("helvetica", "bold");
+          doc.text(questionLines, margin + 8, y + 14);
+          doc.setTextColor(51, 65, 85);
+          doc.setFont("helvetica", "normal");
+          doc.text(answerLines, margin + questionWidth + 8, y + 14);
+          y += rowHeight;
+        });
+        y += 16;
+      };
 
-      addLine(`12. Tell us about your sleep schedule:`);
-      addLine(`   Weekday Bedtime: ${form.weekdayBedtime || ""}`);
-      addLine(`   Weekend Bedtime: ${form.weekendBedtime || ""}`);
-      addLine(`   Weekday Wakeup: ${form.weekdayWakeup || ""}`);
-      addLine(`   Weekend Wakeup: ${form.weekendWakeup || ""}`);
-      addLine(
-        `   How long does it take you to fall asleep? (minutes): ${form.sleepLatencyMinutes || ""}`
-      );
-      addLine(
-        `   Do you wake in the middle of the night?: ${form.wakeAtNight || ""}, How many times per night? ${form.wakeTimesPerNight || ""}`
-      );
-      addLine(
-        `   Do you fall asleep again easily? ${form.fallBackAsleep || ""}`
-      );
+      const epworthAnswers = Array.from({ length: 8 }, (_, index) => [
+        ArrVal[index],
+        form[`sleepiness_${index}`] || "Not provided",
+      ] as [string, string]);
 
-      addLine(`13. Tell us about your sleep schedule`);
-      addLine(`   What are your work hours?: ${form.workHours || ""}`);
-      addLine(
-        `   If you don't work, how do you occupy your day?: ${form.occupyDay || ""}`
-      );
-      addLine(
-        `   What do you do in the evenings?: ${form.eveningActivities || ""}`
-      );
-      addLine(
-        `   Do you work shifts (night/rotating)?: ${form.shiftWork || ""}`
-      );
+      drawSection("Patient Information", [
+        ["Full name", [form.firstName, form.middleName, form.lastName].filter(Boolean).join(" ")],
+        ["Date of birth", form.dob],
+        ["Medical record number", form.mrn],
+      ]);
 
-      addLine(
-        `14. Do you have any family members with sleep apnea or other sleeping disorder? ${form.familySleepProblems || ""}`
-      );
-      addLine(
-        `   If so, list whom and what type of disorder: ${form.familySleepProblemsType || ""}`
-      );
+      drawSection("Snoring and Daytime Sleepiness", [
+        ["Do you snore?", form.snore],
+        ["Is the snoring loud?", form.snoreLoud],
+        ["Is it worsening?", form.snoreWorsening],
+        ["Sleep position?", form.snorePosition],
+        ["Worse on your back?", form.snoreBackWorse],
+        ["Snore in a chair?", form.snoreChair],
+        ["Disturbs others?", `${form.snoreDisturb || ""}${form.snoreDisturbWho ? ` — ${form.snoreDisturbWho}` : ""}`],
+        ["Anyone noticed breathing stops?", form.snoreApnea],
+        ["Dry mouth or headaches?", `${form.dryMouth || ""}${form.headaches ? ` — Headaches: ${form.headaches}` : ""}`],
+        ["Sleepy during the daytime?", form.daytimeSleepy],
+        ["Days per week", form.sleepyDaysPerWeek],
+        ["When did it start?", form.sleepyStart],
+        ["Is it worsening?", form.sleepyWorsening],
+      ]);
 
-      y += 20;
-      addLine(`Patient Signature: ${form.signature || ""}`);
-      addLine(`Date: ${form.date || ""}`);
+      drawSection("Epworth Sleepiness Scale", [
+        ...epworthAnswers,
+        ["Close call or accident due to sleepiness?", form.sleepiness_closeCall],
+        ["Memory problems?", form.sleepiness_memoryProblems],
+        ["Daytime naps?", `${form.sleepiness_naps || ""}${form.sleepiness_naps_per_week ? ` — ${form.sleepiness_naps_per_week} per week` : ""}`],
+        ["Nap duration and refreshing?", `${form.sleepiness_naps_per_week_duration || ""}${form.sleepiness_nap_per_week_refreshing ? ` — Refreshing: ${form.sleepiness_nap_per_week_refreshing}` : ""}`],
+        ["Severity from 1 to 10", form.sleepiness_severity],
+      ]);
+
+      drawSection("Movement and Sleep Events", [
+        ["Restlessness or discomfort in legs?", form.restlessLegs],
+        ["When does it occur?", form.restlessLegsWhen],
+        ["What relieves it?", form.restlessLegsRelief],
+        ["How often?", form.restlessLegsFrequency],
+        ["Does it interfere with sleep?", form.restlessLegsSleepInterference],
+        ["Move or kick legs while sleeping?", form.kickLegs],
+        ["Sudden loss of strength?", form.lossOfStrength],
+        ["Paralysis when waking or falling asleep?", form.sleepParalysis],
+        ["Dream while falling asleep or napping?", form.dreamWhileFalling],
+        ["Walk or talk in sleep?", form.sleepwalkTalk],
+        ["Sleepwalking/talking details", `${form.sleepwalkTalkWhen || ""}${form.sleepwalkTalkFrequency ? ` — ${form.sleepwalkTalkFrequency}` : ""}${form.sleepwalkTalkInterfere ? ` — Interference: ${form.sleepwalkTalkInterfere}` : ""}`],
+      ]);
+
+      drawSection("Night Events and Sleep Schedule", [
+        ["Accidentally urinate while sleeping?", form.bedwetting],
+        ["When?", form.bedwettingWhen],
+        ["Have nightmares?", form.nightmares],
+        ["Nightmare timing", form.nightmaresWhen],
+        ["What relieves nightmares?", form.nightmaresRelief],
+        ["Nightmare frequency", form.nightmaresFrequency],
+        ["Interfere with sleep?", form.nightmaresInterfere],
+        ["Weekday bedtime", form.weekdayBedtime],
+        ["Weekend bedtime", form.weekendBedtime],
+        ["Weekday wake-up", form.weekdayWakeup],
+        ["Weekend wake-up", form.weekendWakeup],
+        ["Minutes to fall asleep", form.sleepLatencyMinutes],
+        ["Wake during the night?", `${form.wakeAtNight || ""}${form.wakeTimesPerNight ? ` — ${form.wakeTimesPerNight} times` : ""}`],
+        ["Fall asleep again easily?", form.fallBackAsleep],
+        ["Work hours", form.workHours],
+        ["How do you occupy your day?", form.occupyDay],
+        ["Evening activities", form.eveningActivities],
+        ["Night or rotating shifts?", form.shiftWork],
+        ["Family sleep disorder?", form.familySleepProblems],
+        ["Family member and disorder", form.familySleepProblemsType],
+        ["Patient signature", form.signature],
+        ["Signature date", form.date],
+      ]);
 
       const pdfDoc = await loadPdfTemplate(
         "/document/SLEEP%20HISTORY%20QUESTIONNAIRE.pdf"
       );
-      const templatePages = pdfDoc.getPages();
-      const firstPage = templatePages[0];
-      if (!firstPage) throw new Error("Sleep history template is incomplete.");
-
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-      drawPdfField(firstPage, form.firstName, 30, 650, 115, font);
-      drawPdfField(firstPage, form.middleName, 165, 650, 115, font);
-      drawPdfField(firstPage, form.lastName, 303, 650, 115, font);
-      drawPdfField(firstPage, form.dob, 440, 650, 110, font);
-      if (templatePages.length === 3) pdfDoc.removePage(2);
+      if (pdfDoc.getPageCount() < 1) {
+        throw new Error("Sleep history template is incomplete.");
+      }
 
       const summaryPdf = await PDFDocument.load(doc.output("arraybuffer"));
       const summaryPages = await pdfDoc.copyPages(
@@ -283,9 +316,10 @@ export default function SleepHistoryForm() {
 
   return (
     <div className="max-w-4xl mx-auto bg-white shadow border p-5 lg:p-8 rounded-md space-y-8">
+      <ConsentFormNavigation title="Sleep History Questionnaire" />
       {/* Header */}
       <div className="text-center flex flex-row-reverse justify-center items-center gap-4">
-        <Image src={"/images/logo.jpg"} alt="" height={200} width={200} />
+        <Image src={"/naijasleep-logo.png"} alt="Center for Sleep and Wellness" height={200} width={200} />
         <h1 className="text-2xl font-bold underline">
           SLEEP HISTORY QUESTIONNAIRE
         </h1>
@@ -301,6 +335,7 @@ export default function SleepHistoryForm() {
           </label>
           <input
             type="text"
+            value={form.firstName || ""}
             onChange={(e) => handleChange("firstName", e.target.value)}
             className="border-b-2 border-black focus:outline-none active:outline-none p-1"
           />
@@ -313,6 +348,7 @@ export default function SleepHistoryForm() {
           </label>
           <input
             type="text"
+            value={form.middleName || ""}
             onChange={(e) => handleChange("middleName", e.target.value)}
             className="border-b-2 border-black focus:outline-none active:outline-none p-1"
           />
@@ -325,6 +361,7 @@ export default function SleepHistoryForm() {
           </label>
           <input
             type="text"
+            value={form.lastName || ""}
             onChange={(e) => handleChange("lastName", e.target.value)}
             className="border-b-2 border-black focus:outline-none active:outline-none p-1"
           />
@@ -337,6 +374,7 @@ export default function SleepHistoryForm() {
           </label>
           <input
             type="date"
+            value={form.dob || ""}
             onChange={(e) => handleChange("dob", e.target.value)}
             className="border-b-2 border-black focus:outline-none active:outline-none p-1 text-sm"
           />
@@ -347,6 +385,7 @@ export default function SleepHistoryForm() {
           <label className="text-sm font-medium text-gray-700 mb-1">MRN</label>
           <input
             type="text"
+            value={form.mrn || ""}
             onChange={(e) => handleChange("mrn", e.target.value)}
             className="border-b-2 border-black focus:outline-none active:outline-none p-1"
           />
@@ -1421,6 +1460,7 @@ export default function SleepHistoryForm() {
           <input
             type="text"
             placeholder="Full Name"
+            value={form.signature || ""}
             onChange={(e) => handleChange("signature", e.target.value)}
             className="border-b-2 border-black  active:outline-none focus:outline-none w-full p-2"
           />
@@ -1429,6 +1469,7 @@ export default function SleepHistoryForm() {
           <p className="text-sm">Date</p>
           <input
             type="date"
+            value={form.date || ""}
             onChange={(e) => handleChange("date", e.target.value)}
             className="border-b border-black p-2"
           />

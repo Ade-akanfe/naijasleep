@@ -55,10 +55,14 @@ export default function PaymentMethodStatus({ user }: { user: ActiveUser }) {
     router.push("/account/add-card");
   };
 
-  if (loading) return <p>Checking payment method...</p>;
+  if (loading) {
+    return (
+      <div className="h-44 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+    );
+  }
 
   return (
-    <div className="border rounded-xl p-5 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-semibold">Payment Method</h2>
         <div className="flex items-center gap-2">

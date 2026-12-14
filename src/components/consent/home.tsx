@@ -10,6 +10,7 @@ import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { Profile } from "../dashboard/dashboard/dashboard"; // make sure this path is correct
 import { User } from "@supabase/supabase-js";
+import { ArrowLeft } from "lucide-react";
 
 export default function ConsentHomepage() {
   const supabase = createClient();
@@ -59,17 +60,18 @@ export default function ConsentHomepage() {
   }, [user, supabase]);
 
   const formList = [
-    { key: "hippa_pdf", label: "Privacy Notice" },
-    { key: "sleep_bang_pdf", label: "STOP-BANG Questionnaire" },
-    { key: "sleep_auth_pdf", label: "Sleep Authorization Release" },
-    { key: "sleep_epworth_pdf", label: "Epworth Sleepiness Scale" },
+    { key: "registration_pdf", label: "Registration Form", required: true },
     {
       key: "sleep_history_questionnaire_pdf",
       label: "Sleep History Questionnaire",
+      required: true,
     },
-    { key: "consent_pdf", label: "Consent Form" },
-    { key: "registration_pdf", label: "Registration Form" },
-    { key: "insurance_card", label: "Insurance Card" },
+    { key: "consent_pdf", label: "Consent Form", required: true },
+    { key: "hippa_pdf", label: "Privacy Notice", required: true },
+    { key: "sleep_bang_pdf", label: "STOP-BANG Questionnaire", required: true },
+    { key: "sleep_auth_pdf", label: "Sleep Authorization Release", required: true },
+    { key: "sleep_epworth_pdf", label: "Epworth Sleepiness Scale", required: true },
+    { key: "insurance_card", label: "Insurance Card", required: false },
   ];
 
   if (loading)
@@ -81,10 +83,21 @@ export default function ConsentHomepage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Consent Forms</h1>
-      <p className="text-muted-foreground">
-        Please complete the required forms before booking.
-      </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">Consent Forms</h1>
+          <p className="text-muted-foreground">
+            Please complete the required forms before booking.
+          </p>
+        </div>
+        <Link
+          href="/dashboard"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-emerald-300 hover:text-emerald-700"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Dashboard
+        </Link>
+      </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {formList.map((form) => {
@@ -103,10 +116,16 @@ export default function ConsentHomepage() {
                   className={
                     isCompleted
                       ? "bg-green-100 text-green-800 w-fit"
-                      : "bg-yellow-100 text-yellow-800 w-fit"
+                      : form.required
+                        ? "bg-yellow-100 text-yellow-800 w-fit"
+                        : "bg-slate-100 text-slate-700 w-fit"
                   }
                 >
-                  {isCompleted ? "Completed" : "Pending"}
+                  {isCompleted
+                    ? "Completed"
+                    : form.required
+                      ? "Required"
+                      : "Optional"}
                 </Badge>
 
                 <Link href={`/dashboard/consents/${form.key}`}>

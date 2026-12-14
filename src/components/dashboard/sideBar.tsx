@@ -65,7 +65,7 @@ export default function Sidebar({
           // Mobile bottom nav
           "w-full bottom-0 left-0 h-16 flex-row justify-around items-center",
           // Desktop sidebar
-          "md:top-0 md:left-0 md:h-screen md:flex-col md:justify-between md:items-start bg-red-400"
+          "md:top-0 md:left-0 md:h-screen md:flex-col md:justify-between md:items-start border-r border-slate-200 bg-white"
         )}
       >
         {/* Logo & Collapse (Desktop only) */}

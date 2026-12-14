@@ -21,9 +21,10 @@ export default function DangerZone() {
   };
 
   return (
-    <div className="border rounded-xl p-5 shadow-sm border-red-500">
-      <h2 className="text-xl font-semibold mb-4 text-red-600">Actions</h2>
-      <div className="flex gap-4">
+    <div className="rounded-2xl border border-red-200 bg-white p-5 shadow-sm sm:p-6">
+      <h2 className="text-xl font-bold text-slate-950">Account actions</h2>
+      <p className="mt-1 text-sm text-slate-500">Manage access to your account.</p>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <button
           onClick={logout}
           className="bg-gray-800 text-white px-4 py-2 rounded-xl font-semibold"

@@ -217,18 +217,20 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { rgb, StandardFonts } from "pdf-lib";
 import { toast } from "sonner";
 import { createClient } from "@/utils/supabase/client";
-import { drawPdfField, loadPdfTemplate } from "@/utils/forms/pdf";
+import { loadPdfTemplate } from "@/utils/forms/pdf";
+import ConsentFormNavigation from "./consent-form-navigation";
+import { useConsentDraft } from "@/hooks/use-consent-draft";
 
 export default function RegistrationForm() {
-  const [formData, setFormData] = useState<{ [key: string]: string }>({
+  const [formData, setFormData] = useConsentDraft<{ [key: string]: string }>("registration-pdf", {
     // Patient Info
     lastName: "",
     firstName: "",
@@ -317,6 +319,53 @@ export default function RegistrationForm() {
     signatureDate: "",
   });
 
+  useEffect(() => {
+    const prefillPatientDetails = async () => {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name, email, phone, dob, address1, address2, city, state, zip")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      const fullName =
+        profile?.full_name ??
+        (typeof user.user_metadata?.full_name === "string"
+          ? user.user_metadata.full_name
+          : "");
+      const nameParts = fullName.trim().split(/\s+/);
+      const today = new Date().toISOString().slice(0, 10);
+
+      setFormData((current) => ({
+        ...current,
+        firstName: current.firstName || nameParts[0] || "",
+        middleName:
+          current.middleName ||
+          (nameParts.length > 2 ? nameParts.slice(1, -1).join(" ") : ""),
+        lastName:
+          current.lastName ||
+          (nameParts.length > 1 ? nameParts[nameParts.length - 1] : ""),
+        dob: current.dob || profile?.dob || "",
+        cellPhone: current.cellPhone || profile?.phone || "",
+        email: current.email || profile?.email || user.email || "",
+        address1: current.address1 || profile?.address1 || "",
+        address2: current.address2 || profile?.address2 || "",
+        city: current.city || profile?.city || "",
+        state: current.state || profile?.state || "",
+        zip: current.zip || profile?.zip || "",
+        signature: current.signature || fullName,
+        signatureDate: current.signatureDate || today,
+      }));
+    };
+
+    void prefillPatientDetails();
+  }, [setFormData]);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -328,261 +377,221 @@ export default function RegistrationForm() {
   async function generatePdf() {
     try {
       const pdfDoc = await loadPdfTemplate("/document/REGISTRATION.pdf");
-      const templatePages = pdfDoc.getPages();
-      const templatePage = templatePages[0];
-      const signaturePage = templatePages[1];
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
-      if (!templatePage || !signaturePage) {
+      if (pdfDoc.getPageCount() < 1) {
         throw new Error("Registration template is incomplete.");
       }
 
-      drawPdfField(templatePage, formData.lastName, 30, 650, 90, font);
-      drawPdfField(templatePage, formData.firstName, 122, 650, 90, font);
-      drawPdfField(templatePage, formData.middleName, 214, 650, 90, font);
-      drawPdfField(templatePage, formData.address1, 38, 596, 160, font);
-      drawPdfField(templatePage, formData.city, 215, 596, 80, font);
-      drawPdfField(templatePage, formData.state, 305, 596, 80, font);
-      drawPdfField(templatePage, formData.dob, 30, 545, 120, font);
-      drawPdfField(templatePage, formData.age, 165, 545, 55, font);
-      drawPdfField(templatePage, formData.sex, 225, 545, 110, font);
-      drawPdfField(templatePage, formData.maritalStatus, 342, 545, 140, font);
-      drawPdfField(templatePage, formData.cellPhone, 30, 495, 120, font);
-      drawPdfField(templatePage, formData.workPhone, 165, 495, 150, font);
-      drawPdfField(templatePage, formData.email, 30, 445, 160, font);
-      drawPdfField(templatePage, formData.ethnicity, 165, 445, 150, font);
-      drawPdfField(templatePage, formData.advancedDirective, 420, 395, 100, font);
-      drawPdfField(
-        signaturePage,
-        formData.signature,
-        30,
-        650,
-        330,
-        font
-      );
-      drawPdfField(
-        signaturePage,
-        formData.signatureDate,
-        395,
-        650,
-        130,
-        font
-      );
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+      const pageWidth = 595;
+      const pageHeight = 842;
+      const margin = 45;
+      const contentWidth = pageWidth - margin * 2;
+      const questionWidth = 215;
+      const answerWidth = contentWidth - questionWidth;
 
-      let page = pdfDoc.addPage([600, 850]);
-      const { height, width } = page.getSize();
+      let page = pdfDoc.addPage([pageWidth, pageHeight]);
+      let y = pageHeight - 45;
 
-      let currentY = height - 40;
-      const lineHeight = 16;
-      const sectionSpacing = 28;
-      const margin = 50;
-      const maxLineWidth = width - margin * 2;
-
-      // ---------- PAGE HANDLING ----------
-      const addNewPage = () => {
-        page = pdfDoc.addPage([600, 850]);
-        const { height: newHeight } = page.getSize();
-        currentY = newHeight - 40;
-      };
-
-      // ---------- TEXT WRAPPING ----------
-      const wrapText = (text: string, size = 11) => {
-        const words = text.split(" ");
+      const wrapText = (text: string, maxWidth: number, size = 9) => {
+        const words = String(text || "Not provided").split(/\s+/);
         const lines: string[] = [];
         let line = "";
-
         for (const word of words) {
-          const testLine = line ? `${line} ${word}` : word;
-          const textWidth = font.widthOfTextAtSize(testLine, size);
-          if (textWidth > maxLineWidth) {
+          const candidate = line ? `${line} ${word}` : word;
+          if (font.widthOfTextAtSize(candidate, size) > maxWidth && line) {
             lines.push(line);
             line = word;
           } else {
-            line = testLine;
+            line = candidate;
           }
         }
         if (line) lines.push(line);
         return lines;
       };
 
-      // ---------- DRAW TEXT ----------
-      const drawText = (
-        label: string,
-        value = "",
-        opts: { size?: number; gap?: number } = {}
-      ) => {
-        const size = opts.size || 11;
-        const gap = opts.gap || lineHeight;
-        const content = `${label} ${value}`.trim();
-
-        const lines = wrapText(content, size);
-        for (const line of lines) {
-          if (currentY < 50) addNewPage();
-          page.drawText(line, {
-            x: margin,
-            y: currentY,
-            size,
-            font,
-            color: rgb(0, 0, 0),
-          });
-          currentY -= lineHeight;
-        }
-        currentY -= gap - lineHeight; // adjust spacing after block
+      const newPage = () => {
+        page = pdfDoc.addPage([pageWidth, pageHeight]);
+        y = pageHeight - 45;
       };
 
-      // ---------- HEADER ----------
-      page.drawText("Center for Sleep and Wellness", {
-        x: 150,
-        y: currentY,
-        size: 16,
-        font,
-      });
-      currentY -= sectionSpacing;
-
-      drawText("10a Kola Alaga Street, Akobo, Oyo State");
-      drawText("Office: +234 708 433 2261");
-      drawText("Website: www.naijasleep.com | Email: naijasleep16@gmail.com", "", {
-        gap: sectionSpacing,
-      });
-      drawText("REGISTRATION", "_________________________________________", {
-        size: 14,
-        gap: sectionSpacing,
-      });
-
-      // ---------- PATIENT INFO ----------
-      drawText("Patient Information", "", { size: 12, gap: sectionSpacing });
-      drawText("Last Name:", formData.lastName);
-      drawText("First Name:", formData.firstName);
-      drawText("Middle Name / MI:", formData.middleName);
-      drawText("Social Security Number:", formData.ssn);
-      drawText("TDL#:", formData.tdl);
-      drawText("Date of Birth:", formData.dob);
-      drawText("Age:", formData.age);
-      drawText("Sex:", formData.sex);
-      drawText("Marital Status:", formData.maritalStatus);
-      drawText("Home Phone:", formData.homePhone);
-      drawText("Cell Phone:", formData.cellPhone);
-      drawText("Work Phone:", formData.workPhone);
-      drawText("Email:", formData.email);
-      drawText("Patient Address Line 1:", formData.address1);
-      drawText("Patient Address Line 2:", formData.address2);
-      drawText("City:", formData.city);
-      drawText("State:", formData.state);
-      drawText("Zip:", formData.zip);
-      drawText("Race:", formData.race);
-      drawText("Ethnicity:", formData.ethnicity);
-      drawText("Advanced Directive:", formData.advancedDirective, {
-        gap: sectionSpacing,
-      });
-
-      // ---------- EMPLOYER INFO ----------
-      drawText("Employer Information", "___________________________________", {
-        size: 12,
-        gap: sectionSpacing,
-      });
-      drawText("Employer Name:", formData.employerName);
-      drawText("Professional Title:", formData.employerTitle);
-      drawText("Employer Phone:", formData.employerPhone);
-      drawText("Employer Address Line 1:", formData.employerAddress1);
-      drawText("Employer Address Line 2:", formData.employerAddress2);
-      drawText("City:", formData.employerCity);
-      drawText("State:", formData.employerState);
-      drawText("Zip:", formData.employerZip, { gap: sectionSpacing });
-
-      // ---------- CONSENT PARAGRAPH ----------
-      drawText(
-        "I understand that my records are confidential and cannot be disclosed without my written authorization, except when otherwise permitted by law. Information used or disclosed pursuant to this authorization may be subject to re-disclosure by the recipient and no longer protected."
-      );
-
-      // ---------- COMMUNICATION ----------
-      drawText(
-        "Communication Preference",
-        "__________________________________",
-        {
-          size: 12,
-          gap: sectionSpacing,
-        }
-      );
-      drawText("Preferred Method:", formData.communication, {
-        gap: sectionSpacing,
-      });
-
-      // ---------- EMERGENCY CONTACT ----------
-      drawText("Emergency Contact", "", { size: 12, gap: sectionSpacing });
-      drawText("Name:", formData.emergencyName);
-      drawText("Relationship:", formData.emergencyRelation);
-      drawText("Cell Phone:", formData.emergencyPhone, { gap: sectionSpacing });
-
-      // ---------- REFERRAL ----------
-      drawText("How did you hear about us?", "", {
-        size: 12,
-        gap: sectionSpacing,
-      });
-      drawText("How:", formData.referral);
-      drawText("If Other, please explain:", formData.referralOther, {
-        gap: sectionSpacing,
-      });
-
-      // ---------- PRIMARY INSURANCE ----------
-      drawText("Primary Insurance", "", { size: 12, gap: sectionSpacing });
-      drawText("Last Name:", formData.pLastName);
-      drawText("First Name:", formData.pFirstName);
-      drawText("Middle Name:", formData.pMiddleName);
-      drawText("SSN:", formData.pSSN);
-      drawText("TDL#:", formData.pTDL);
-      drawText("DOB:", formData.pDOB);
-      drawText("Age:", formData.pAge);
-      drawText("Relationship:", formData.pRelation);
-      drawText("Address 1:", formData.pAddress1);
-      drawText("Address 2:", formData.pAddress2);
-      drawText("City:", formData.pCity);
-      drawText("State:", formData.pState);
-      drawText("Zip:", formData.pZip);
-      drawText("Home Phone:", formData.pHomePhone);
-      drawText("Cell Phone:", formData.pCellPhone);
-      drawText("Work Phone:", formData.pWorkPhone);
-      drawText("Employer:", formData.pEmployer);
-      drawText("Title:", formData.pTitle);
-      drawText("Insurance Name:", formData.pInsurance);
-      drawText("Subscriber ID:", formData.pSubscriberID);
-      drawText("Group No.:", formData.pGroupNo, { gap: sectionSpacing });
-
-      // ---------- SECONDARY INSURANCE ----------
-      drawText("Secondary Insurance", "", { size: 12, gap: sectionSpacing });
-      drawText("Last Name:", formData.sLastName);
-      drawText("First Name:", formData.sFirstName);
-      drawText("Middle Name:", formData.sMiddleName);
-      drawText("SSN:", formData.sSSN);
-      drawText("TDL#:", formData.sTDL);
-      drawText("DOB:", formData.sDOB);
-      drawText("Age:", formData.sAge);
-      drawText("Relationship:", formData.sRelation);
-      drawText("Employer:", formData.sEmployer);
-      drawText("Title:", formData.sTitle);
-      drawText("Insurance Name:", formData.sInsurance);
-      drawText("Subscriber ID:", formData.sSubscriberID);
-      drawText("Group No.:", formData.sGroupNo, { gap: sectionSpacing });
-
-      // ---------- CONSENT ----------
-      drawText("Assignment and Release", "", { size: 12, gap: sectionSpacing });
-      drawText(
-        "The above information is true to the best of my knowledge. I authorize Center for Sleep and Wellness..."
-      );
-      drawText("Patient/Guardian Signature:", formData.signature);
-      drawText("Date:", formData.signatureDate);
-
-      // ---------- FOOTER ----------
-      const generatedPages = pdfDoc.getPages().slice(templatePages.length);
-      generatedPages.forEach((p, i) => {
-        const footerText = `Additional responses, page ${i + 1} of ${generatedPages.length}`;
-        p.drawText(footerText, {
+      const drawSection = (
+        title: string,
+        answers: Array<[string, string]>
+      ) => {
+        if (y < 120) newPage();
+        page.drawText(title, {
           x: margin,
-          y: 30,
-          size: 9,
-          font,
-          color: rgb(0.5, 0.5, 0.5),
+          y,
+          size: 13,
+          font: boldFont,
+          color: rgb(6 / 255, 78 / 255, 59 / 255),
         });
+        y -= 30;
+
+        page.drawRectangle({
+          x: margin,
+          y: y - 28,
+          width: contentWidth,
+          height: 28,
+          color: rgb(6 / 255, 78 / 255, 59 / 255),
+        });
+        page.drawText("Question", {
+          x: margin + 10,
+          y: y - 19,
+          size: 10,
+          font: boldFont,
+          color: rgb(1, 1, 1),
+        });
+        page.drawText("Answer", {
+          x: margin + questionWidth + 10,
+          y: y - 19,
+          size: 10,
+          font: boldFont,
+          color: rgb(1, 1, 1),
+        });
+        y -= 34;
+
+        for (let index = 0; index < answers.length; index += 1) {
+          const [question, rawAnswer] = answers[index];
+          const answer = rawAnswer.trim() || "Not provided";
+          const questionLines = wrapText(question, questionWidth - 20);
+          const answerLines = wrapText(answer, answerWidth - 20);
+          const rowHeight =
+            Math.max(questionLines.length, answerLines.length) * 14 + 12;
+
+          if (y - rowHeight < 45) {
+            newPage();
+            page.drawText(title, {
+              x: margin,
+              y: pageHeight - 45,
+              size: 13,
+              font: boldFont,
+              color: rgb(6 / 255, 78 / 255, 59 / 255),
+            });
+            y = pageHeight - 75;
+          }
+
+          if (index % 2 === 0) {
+            page.drawRectangle({
+              x: margin,
+              y: y - rowHeight,
+              width: contentWidth,
+              height: rowHeight,
+              color: rgb(248 / 255, 250 / 255, 252 / 255),
+            });
+          }
+
+          page.drawRectangle({
+            x: margin + questionWidth,
+            y: y - rowHeight,
+            width: 1,
+            height: rowHeight,
+            color: rgb(203 / 255, 213 / 255, 225 / 255),
+          });
+
+          let textY = y - 16;
+          for (const line of questionLines) {
+            page.drawText(line, {
+              x: margin + 10,
+              y: textY,
+              size: 9,
+              font: boldFont,
+              color: rgb(30 / 255, 41 / 255, 59 / 255),
+            });
+            textY -= 14;
+          }
+          textY = y - 16;
+          for (const line of answerLines) {
+            page.drawText(line, {
+              x: margin + questionWidth + 10,
+              y: textY,
+              size: 9,
+              font,
+              color: rgb(51 / 255, 65 / 255, 85 / 255),
+            });
+            textY -= 14;
+          }
+          y -= rowHeight;
+        }
+        y -= 18;
+      };
+
+      page.drawText("Registration Responses", {
+        x: margin,
+        y,
+        size: 20,
+        font: boldFont,
+        color: rgb(15 / 255, 23 / 255, 42 / 255),
       });
+      y -= 34;
+
+      drawSection("Patient Information", [
+        ["Full name", [formData.firstName, formData.middleName, formData.lastName].filter(Boolean).join(" ")],
+        ["Social Security number", formData.ssn],
+        ["TDL", formData.tdl],
+        ["Date of birth", formData.dob],
+        ["Age", formData.age],
+        ["Sex", formData.sex],
+        ["Marital status", formData.maritalStatus],
+        ["Phone numbers", `Home: ${formData.homePhone || "Not provided"} | Cell: ${formData.cellPhone || "Not provided"} | Work: ${formData.workPhone || "Not provided"}`],
+        ["Email", formData.email],
+        ["Address", [formData.address1, formData.address2, formData.city, formData.state, formData.zip].filter(Boolean).join(", ")],
+        ["Race", formData.race],
+        ["Ethnicity", formData.ethnicity],
+        ["Advanced directive", formData.advancedDirective],
+      ]);
+
+      drawSection("Employer and Communication", [
+        ["Employer name", formData.employerName],
+        ["Professional title", formData.employerTitle],
+        ["Employer phone", formData.employerPhone],
+        ["Employer address", [formData.employerAddress1, formData.employerAddress2, formData.employerCity, formData.employerState, formData.employerZip].filter(Boolean).join(", ")],
+        ["Communication preference", formData.communication],
+      ]);
+
+      drawSection("Emergency Contact and Referral", [
+        ["Emergency contact name", formData.emergencyName],
+        ["Relationship", formData.emergencyRelation],
+        ["Emergency phone", formData.emergencyPhone],
+        ["Heard about us through", formData.referral],
+        ["Referral details", formData.referralOther],
+      ]);
+
+      drawSection("Primary Insurance", [
+        ["Policyholder name", [formData.pFirstName, formData.pMiddleName, formData.pLastName].filter(Boolean).join(" ")],
+        ["SSN", formData.pSSN],
+        ["TDL", formData.pTDL],
+        ["Date of birth", formData.pDOB],
+        ["Age", formData.pAge],
+        ["Relationship", formData.pRelation],
+        ["Address", [formData.pAddress1, formData.pAddress2, formData.pCity, formData.pState, formData.pZip].filter(Boolean).join(", ")],
+        ["Phone numbers", `Home: ${formData.pHomePhone || "Not provided"} | Cell: ${formData.pCellPhone || "Not provided"} | Work: ${formData.pWorkPhone || "Not provided"}`],
+        ["Employer", formData.pEmployer],
+        ["Title", formData.pTitle],
+        ["Insurance name", formData.pInsurance],
+        ["Subscriber ID", formData.pSubscriberID],
+        ["Group number", formData.pGroupNo],
+      ]);
+
+      drawSection("Secondary Insurance", [
+        ["Policyholder name", [formData.sFirstName, formData.sMiddleName, formData.sLastName].filter(Boolean).join(" ")],
+        ["SSN", formData.sSSN],
+        ["TDL", formData.sTDL],
+        ["Date of birth", formData.sDOB],
+        ["Age", formData.sAge],
+        ["Relationship", formData.sRelation],
+        ["Employer", formData.sEmployer],
+        ["Title", formData.sTitle],
+        ["Insurance name", formData.sInsurance],
+        ["Subscriber ID", formData.sSubscriberID],
+        ["Group number", formData.sGroupNo],
+      ]);
+
+      drawSection("Consent and Signature", [
+        ["Patient or guardian signature", formData.signature],
+        ["Signature date", formData.signatureDate],
+      ]);
 
       // ---------- SAVE ----------
       const pdfBytes = await pdfDoc.save();
@@ -658,6 +667,7 @@ export default function RegistrationForm() {
         generatePdf();
       }}
     >
+      <ConsentFormNavigation title="Registration Form" />
       {/* All your input fields here — just replace with same structure,
           but now with `name` and `onChange={handleChange}` */}
       {/* Example */}

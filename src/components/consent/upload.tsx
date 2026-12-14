@@ -4,6 +4,7 @@ import { useState, DragEvent } from "react";
 import Image from "next/image";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
+import ConsentFormNavigation from "./consent-form-navigation";
 
 export default function InsuranceCardUpload() {
   const [file, setFile] = useState<File | null>(null);
@@ -117,6 +118,7 @@ export default function InsuranceCardUpload() {
 
   return (
     <div className="w-full max-w-2xl mx-auto text-center space-y-4 pt-4">
+      <ConsentFormNavigation title="Insurance Card" />
       <p className="mb-2 text-gray-700 font-semibold">
         Upload your Insurance Card
       </p>

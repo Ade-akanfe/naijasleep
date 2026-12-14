@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { CalendarPlus, ClipboardCheck, Loader2, Settings } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -80,80 +80,72 @@ export default function ClientDashboardHome() {
   }
 
   return (
-    <div className=" space-y-6 w-full">
-      {/* Welcome Card */}
-      <Card className="w-full shadow-sm border rounded-xl">
-        <CardContent className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 p-6">
-          {/* Left side */}
-          <div className="flex flex-col sm:flex-row sm:items-center items-center lg:items-start gap-4 flex-1">
-            {/* Avatar */}
-            <div className="relative w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 shadow-md">
-              <div className="flex items-center justify-center w-full h-full text-xl font-semibold text-gray-600">
+    <div className="space-y-5">
+      <Card className="overflow-hidden border-0 bg-emerald-950 text-white shadow-[0_20px_60px_-24px_rgba(6,78,59,0.55)]">
+        <CardContent className="relative p-6 sm:p-8">
+          <div className="absolute -right-16 -top-20 h-52 w-52 rounded-full bg-emerald-400/10 blur-2xl" />
+          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-xl font-bold ring-1 ring-white/20">
                 {profile?.full_name?.charAt(0)?.toUpperCase() ?? "U"}
               </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
+                  Patient Dashboard
+                </p>
+                <h1 className="mt-1 text-2xl font-bold sm:text-3xl">
+                  Good {getTimeOfDayGreeting()}, {profile?.full_name ?? "there"}
+                </h1>
+                <p className="mt-1 text-sm text-emerald-100/75">
+                  Here is today&apos;s overview of your care.
+                </p>
+              </div>
             </div>
-
-            {/* Greeting */}
-            <div className="text-center sm:text-left">
-              <h2 className="text-xl sm:text-2xl font-bold text-emerald-600">
-                Good {getTimeOfDayGreeting()}, {profile?.full_name ?? "there"}{" "}
-                👋
-              </h2>
-              <p className="text-muted-foreground mt-1 text-sm sm:text-base">
-                Here’s what’s going on with your account today.
-              </p>
-            </div>
-          </div>
-
-          {/* Right side */}
-          <div className="flex flex-col sm:items-end gap-2 w-full sm:w-auto">
-            <Button
-              size="sm"
-              onClick={() => router.push("/account")}
-              className="self-center sm:self-auto"
-            >
-              Edit Profile
-            </Button>
-            <p className="text-sm text-muted-foreground">
-              Profile completion: {completeness}%
-            </p>
-            <div className="w-full sm:w-44 bg-gray-200 rounded-full h-2 overflow-hidden">
-              <div
-                className="h-2 bg-emerald-600 transition-all duration-300"
-                style={{ width: `${completeness}%` }}
-              />
+            <div className="w-full sm:w-52">
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="text-emerald-100/75">Profile complete</span>
+                <span className="font-bold text-white">{completeness}%</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-emerald-400 transition-all"
+                  style={{ width: `${completeness}%` }}
+                />
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => router.push("/account")}
+                className="mt-4 w-full border-white/20 bg-white/10 text-white hover:bg-white hover:text-emerald-950"
+              >
+                Edit profile
+              </Button>
             </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Quick Actions */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardContent className="p-6 flex flex-col items-center">
-            <p className="font-medium mb-2">Book a Session</p>
-            <Button onClick={() => router.push("/bookings")}>Book Now</Button>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-6 flex flex-col items-center">
-            <p className="font-medium mb-2">View Appointments</p>
-            <Button
-              variant="outline"
-              onClick={() => router.push("/appointments")}
-            >
-              View
-            </Button>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-6 flex flex-col items-center">
-            <p className="font-medium mb-2">Account Settings</p>
-            <Button variant="ghost" onClick={() => router.push("/account")}>
-              Manage
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {[
+          { label: "Book a session", detail: "Find an available slot", icon: CalendarPlus, href: "/bookings" },
+          { label: "Appointments", detail: "View and reschedule", icon: ClipboardCheck, href: "/appointments" },
+          { label: "Account", detail: "Manage your details", icon: Settings, href: "/account" },
+        ].map(({ label, detail, icon: Icon, href }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => router.push(href)}
+            className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 group-hover:bg-emerald-100">
+              <Icon className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block text-sm font-bold text-slate-900">{label}</span>
+              <span className="mt-0.5 block text-xs text-slate-500">{detail}</span>
+            </span>
+          </button>
+        ))}
       </div>
     </div>
   );

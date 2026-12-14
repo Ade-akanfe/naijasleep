@@ -77,78 +77,44 @@ export default function ProfileForm({ user }: { user: UserProfile }) {
   };
 
   return (
-    <div className="w-full bg-white border rounded-xl p-6 shadow-md">
-      <h2 className="text-2xl font-semibold mb-6">Patient Information</h2>
-      <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Left & Right fields */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            First Name *
-          </label>
-          <input
-            name="firstName"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
-            value={formData.firstName}
-            onChange={handleChange}
-          />
-        </div>
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mb-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700">Profile</p>
+        <h2 className="mt-1 text-xl font-bold text-slate-950">Patient information</h2>
+        <p className="mt-1 text-sm text-slate-500">Keep your contact and address details current.</p>
+      </div>
+      <form className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
+        {([
+          ["firstName", "First name", "text"],
+          ["lastName", "Last name", "text"],
+          ["email", "Email", "email"],
+          ["phone", "Phone", "tel"],
+          ["dob", "Date of birth", "date"],
+          ["language", "Preferred language", "text"],
+          ["address1", "Address", "text"],
+          ["address2", "Address 2", "text"],
+          ["city", "City", "text"],
+          ["state", "State", "text"],
+          ["zip", "Zip code", "text"],
+        ] as Array<[keyof typeof formData, string, string]>).map(([name, label, type]) => (
+          <div key={name}>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">{label}</label>
+            <input
+              type={type}
+              name={name}
+              disabled={name === "email"}
+              className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 disabled:bg-slate-100 disabled:text-slate-500"
+              value={formData[name]}
+              onChange={handleChange}
+            />
+          </div>
+        ))}
 
         <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Last Name *
-          </label>
-          <input
-            name="lastName"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
-            value={formData.lastName}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Email *
-          </label>
-          <input
-            name="email"
-            disabled
-            className="mt-1 block w-full border border-gray-200 rounded-md px-3 py-2 bg-gray-100 text-gray-600"
-            value={formData.email}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Phone *
-          </label>
-          <input
-            name="phone"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.phone}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Date of Birth *
-          </label>
-          <input
-            type="date"
-            name="dob"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.dob}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Sex *
-          </label>
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">Sex</label>
           <select
             name="sex"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
+            className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
             value={formData.sex}
             onChange={handleChange}
           >
@@ -158,82 +124,12 @@ export default function ProfileForm({ user }: { user: UserProfile }) {
             <option value="Other">Other</option>
           </select>
         </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Preferred Language *
-          </label>
-          <input
-            name="language"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.language}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Address
-          </label>
-          <input
-            name="address1"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.address1}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Address 2
-          </label>
-          <input
-            name="address2"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.address2}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            City
-          </label>
-          <input
-            name="city"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.city}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            State
-          </label>
-          <input
-            name="state"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.state}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700">Zip</label>
-          <input
-            name="zip"
-            className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-            value={formData.zip}
-            onChange={handleChange}
-          />
-        </div>
       </form>
 
-      <div className="mt-6">
+      <div className="mt-6 flex justify-end">
         <button
           onClick={updateProfile}
-          className="w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-lg font-semibold transition"
+          className="min-h-11 w-full rounded-lg bg-emerald-700 px-6 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           disabled={loading}
         >
           {loading ? "Saving..." : "Save Changes"}

@@ -63,7 +63,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         `}
       >
         <Topbar setSidebarOpen={setSidebarCollapsed} user={user} />
-        <main className="flex-1 p-4 bg-gray-50 w-full ">{children}</main>
+        <main className="flex-1 w-full bg-slate-50 px-4 py-5 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1450px]">{children}</div>
+        </main>
       </div>
     </motion.div>
   );

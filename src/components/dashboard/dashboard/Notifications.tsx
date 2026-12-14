@@ -11,17 +11,18 @@ export default function FormNotifications({
   formHeader: Profile;
 }) {
   const formList = [
-    { key: "hippa_pdf", label: "HIPPA Form" },
-    { key: "sleep_bang_pdf", label: "Sleep BANG" },
-    { key: "sleep_auth_pdf", label: "Sleep Auth" },
-    { key: "sleep_epworth_pdf", label: "Sleep Epworth" },
+    { key: "registration_pdf", label: "Registration Form", required: true },
     {
       key: "sleep_history_questionnaire_pdf",
       label: "Sleep History Questionnaire",
+      required: true,
     },
-    { key: "consent_pdf", label: "Consent Form" },
-    { key: "registration_pdf", label: "Registration Form" },
-    { key: "insurance_card", label: "Insurance Card" },
+    { key: "consent_pdf", label: "Consent Form", required: true },
+    { key: "hippa_pdf", label: "HIPAA Privacy Notice", required: true },
+    { key: "sleep_bang_pdf", label: "STOP-BANG Questionnaire", required: true },
+    { key: "sleep_auth_pdf", label: "Sleep Authorization Release", required: true },
+    { key: "sleep_epworth_pdf", label: "Epworth Sleepiness Scale", required: true },
+    { key: "insurance_card", label: "Insurance Card", required: false },
   ];
 
   return (
@@ -55,8 +56,14 @@ export default function FormNotifications({
                         Completed
                       </Badge>
                     ) : (
-                      <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200">
-                        Pending
+                      <Badge
+                        className={
+                          form.required
+                            ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-200"
+                            : "bg-slate-100 text-slate-700"
+                        }
+                      >
+                        {form.required ? "Required" : "Optional"}
                       </Badge>
                     )}
                   </td>

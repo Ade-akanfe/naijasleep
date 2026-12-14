@@ -129,6 +129,8 @@ import { StandardFonts } from "pdf-lib";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { drawPdfField, loadPdfTemplate } from "@/utils/forms/pdf";
+import ConsentFormNavigation from "./consent-form-navigation";
+import { useConsentDraft } from "@/hooks/use-consent-draft";
 
 const questions = [
   {
@@ -154,11 +156,11 @@ const questions = [
 ];
 
 export default function StopBangForm() {
-  const [answers, setAnswers] = useState<{ [key: string]: string }>({});
+  const [answers, setAnswers] = useConsentDraft<{ [key: string]: string }>("sleep-bang-pdf-answers", {});
   const [score, setScore] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const [patientInfo, setPatientInfo] = useState({
+  const [patientInfo, setPatientInfo] = useConsentDraft("sleep-bang-pdf-patient", {
     firstName: "",
     middleName: "",
     lastName: "",
@@ -212,10 +214,10 @@ export default function StopBangForm() {
         }
       });
 
-      drawPdfField(firstPage, patientInfo.firstName, 29, 660, 115, font);
-      drawPdfField(firstPage, patientInfo.middleName, 165, 660, 115, font);
-      drawPdfField(firstPage, patientInfo.lastName, 303, 660, 115, font);
-      drawPdfField(firstPage, patientInfo.dob, 440, 660, 110, font);
+      drawPdfField(firstPage, patientInfo.firstName, 29, 665, 115, font);
+      drawPdfField(firstPage, patientInfo.middleName, 165, 665, 115, font);
+      drawPdfField(firstPage, patientInfo.lastName, 303, 665, 115, font);
+      drawPdfField(firstPage, patientInfo.dob, 440, 665, 110, font);
       const totalScore = Object.values(answers).filter(
         (answer) => answer === "Yes"
       ).length;
@@ -287,6 +289,7 @@ export default function StopBangForm() {
 
   return (
     <div className="max-w-3xl mx-auto bg-white shadow border p-5 lg:p-8 rounded-md space-y-8 leading-relaxed">
+      <ConsentFormNavigation title="STOP-BANG Questionnaire" />
       {/* Letterhead */}
       <div className="text-center mb-6">
         <h1 className="font-bold text-lg">

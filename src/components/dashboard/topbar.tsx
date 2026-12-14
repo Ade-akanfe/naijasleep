@@ -46,8 +46,8 @@ export default function Topbar({
 
   return (
     <header
-      className="sticky top-0 z-30 h-16 w-full bg-white shadow-sm border-b transition-all duration-300
-      flex items-center justify-between px-4"
+      className="sticky top-0 z-30 h-[72px] w-full border-b border-slate-200/80 bg-white/95 backdrop-blur
+      flex items-center justify-between px-4 sm:px-6"
     >
       {/* Sidebar toggle for mobile */}
 

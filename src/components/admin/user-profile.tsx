@@ -346,6 +346,21 @@ export default function ProfilePage() {
 
   const forms = [
     {
+      key: "registration_pdf",
+      label: "Registration Form",
+      fileName: "Registration.pdf",
+    },
+    {
+      key: "sleep_history_questionnaire_pdf",
+      label: "Sleep History Questionnaire",
+      fileName: "Sleep-History-Questionnaire.pdf",
+    },
+    {
+      key: "consent_pdf",
+      label: "Patient Consent Form",
+      fileName: "Patient-Consent.pdf",
+    },
+    {
       key: "hippa_pdf",
       label: "Privacy Notice",
       fileName: "Privacy-Notice.pdf",
@@ -364,21 +379,6 @@ export default function ProfilePage() {
       key: "sleep_epworth_pdf",
       label: "Epworth Sleepiness Scale",
       fileName: "Epworth-Scale.pdf",
-    },
-    {
-      key: "sleep_history_questionnaire_pdf",
-      label: "Sleep History Questionnaire",
-      fileName: "Sleep-History-Questionnaire.pdf",
-    },
-    {
-      key: "consent_pdf",
-      label: "Patient Consent Form",
-      fileName: "Patient-Consent.pdf",
-    },
-    {
-      key: "registration_pdf",
-      label: "Registration Form",
-      fileName: "Registration.pdf",
     },
     {
       key: "insurance_card",

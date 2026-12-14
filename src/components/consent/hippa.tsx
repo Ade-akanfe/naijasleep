@@ -1,13 +1,15 @@
 ﻿"use client";
 
-import { useState } from "react";
-import { StandardFonts } from "pdf-lib";
+import { useEffect, useState } from "react";
+import { rgb, StandardFonts } from "pdf-lib";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { drawPdfField, loadPdfTemplate } from "@/utils/forms/pdf";
+import ConsentFormNavigation from "./consent-form-navigation";
+import { useConsentDraft } from "@/hooks/use-consent-draft";
 
 export default function HIPAAPrivacyNotice() {
-  const [form, setForm] = useState({
+  const [form, setForm] = useConsentDraft("hippa-pdf", {
     restrictions: "",
     signature: "",
     date: "",
@@ -22,25 +24,121 @@ export default function HIPAAPrivacyNotice() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    const prefillPatientDetails = async () => {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      const fullName =
+        typeof user?.user_metadata?.full_name === "string"
+          ? user.user_metadata.full_name
+          : "";
+
+      setForm((current) => ({
+        ...current,
+        signature: current.signature || fullName,
+        date: current.date || new Date().toISOString().slice(0, 10),
+      }));
+    };
+
+    void prefillPatientDetails();
+  }, [setForm]);
+
   const handleGeneratePdf = async () => {
     try {
       setLoading(true);
 
       const pdfDoc = await loadPdfTemplate("/document/PRIVACY%20NOTICE.pdf");
-      const pages = pdfDoc.getPages();
-      const firstPage = pages[0];
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-      firstPage.drawText(form.restrictions, {
-        x: 30,
-        y: 105,
-        size: 9,
-        font,
-        lineHeight: 11,
-        maxWidth: 350,
+      const acknowledgementPage = pdfDoc.addPage([594.96, 841.92]);
+      const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+      const margin = 50;
+      const contentWidth = 494.96;
+
+      acknowledgementPage.drawText("Patient Acknowledgment", {
+        x: margin,
+        y: 770,
+        size: 20,
+        font: boldFont,
+        color: rgb(15 / 255, 23 / 255, 42 / 255),
       });
-      drawPdfField(firstPage, form.signature, 30, 195, 330, font, 11);
-      drawPdfField(firstPage, form.date, 395, 180, 130, font, 11);
+
+      acknowledgementPage.drawText(
+        "I request the following restrictions to use or disclosure of my medical information:",
+        {
+          x: margin,
+          y: 720,
+          size: 11,
+          font: boldFont,
+          maxWidth: contentWidth,
+        },
+      );
+
+      const restrictionWords = form.restrictions.trim().split(/\s+/).filter(Boolean);
+      let restrictionLine = "";
+      let restrictionY = 690;
+
+      if (restrictionWords.length === 0) {
+        restrictionWords.push("None stated");
+      }
+
+      for (const word of restrictionWords) {
+        const candidate = restrictionLine ? `${restrictionLine} ${word}` : word;
+        if (font.widthOfTextAtSize(candidate, 11) > contentWidth && restrictionLine) {
+          acknowledgementPage.drawText(restrictionLine, {
+            x: margin,
+            y: restrictionY,
+            size: 11,
+            font,
+            color: rgb(51 / 255, 65 / 255, 85 / 255),
+          });
+          restrictionY -= 16;
+          restrictionLine = word;
+        } else {
+          restrictionLine = candidate;
+        }
+      }
+
+      if (restrictionLine) {
+        acknowledgementPage.drawText(restrictionLine, {
+          x: margin,
+          y: restrictionY,
+          size: 11,
+          font,
+          color: rgb(51 / 255, 65 / 255, 85 / 255),
+        });
+      }
+
+      acknowledgementPage.drawText("Patient Signature", {
+        x: margin,
+        y: 560,
+        size: 11,
+        font: boldFont,
+      });
+      acknowledgementPage.drawLine({
+        start: { x: margin, y: 520 },
+        end: { x: 340, y: 520 },
+        thickness: 1,
+        color: rgb(51 / 255, 65 / 255, 85 / 255),
+      });
+      drawPdfField(acknowledgementPage, form.signature, margin, 530, 290, font, 11);
+
+      acknowledgementPage.drawText("Date", {
+        x: 390,
+        y: 560,
+        size: 11,
+        font: boldFont,
+      });
+      acknowledgementPage.drawLine({
+        start: { x: 390, y: 520 },
+        end: { x: 545, y: 520 },
+        thickness: 1,
+        color: rgb(51 / 255, 65 / 255, 85 / 255),
+      });
+      drawPdfField(acknowledgementPage, form.date, 390, 530, 155, font, 11);
 
       // Save to bytes + blob
       const pdfBytes = await pdfDoc.save();
@@ -99,6 +197,7 @@ export default function HIPAAPrivacyNotice() {
 
   return (
     <div className="max-w-4xl mx-auto bg-white shadow border p-5 lg:p-8 rounded-md leading-relaxed">
+      <ConsentFormNavigation title="HIPAA Privacy Notice" />
       {/* Header */}
       <div className="text-center mb-6">
         <h1 className="font-bold text-lg">
@@ -225,8 +324,8 @@ export default function HIPAAPrivacyNotice() {
       </div>
 
       {/* Signature + Date */}
-      <div className="flex justify-between mt-10 flex-col">
-        <div className="flex-1 mr-6">
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_180px]">
+        <div>
           <p className="text-sm">Patient Signature:</p>
           <input
             type="text"
@@ -237,7 +336,7 @@ export default function HIPAAPrivacyNotice() {
             className="border-b border-black w-full p-2"
           />
         </div>
-        <div className="mt-8">
+        <div>
           <p className="text-sm">Date:</p>
           <input
             type="date"

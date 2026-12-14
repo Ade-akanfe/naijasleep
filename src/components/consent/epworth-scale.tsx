@@ -148,9 +148,11 @@ import {
   appendAnswerPages,
   loadPdfTemplate,
 } from "@/utils/forms/pdf";
+import ConsentFormNavigation from "./consent-form-navigation";
+import { useConsentDraft } from "@/hooks/use-consent-draft";
 
 export default function EpworthScale() {
-  const [form, setForm] = useState<Record<string, string | number>>({
+  const [form, setForm] = useConsentDraft<Record<string, string | number>>("sleep-epworth-pdf", {
     situation_1: "",
     situation_2: "",
     situation_3: "",
@@ -266,9 +268,10 @@ export default function EpworthScale() {
 
   return (
     <div className="max-w-3xl mx-auto bg-white shadow border p-5 lg:p-8 rounded-md space-y-8 leading-relaxed">
+      <ConsentFormNavigation title="Epworth Sleepiness Scale" />
       {/* Header with Logo & Contact */}
       <div className="text-center mb-6 w-full flex justify-center items-center">
-        <Image src={"/images/logo.jpg"} alt="" height={200} width={200} />
+        <Image src={"/naijasleep-logo.png"} alt="Center for Sleep and Wellness" height={200} width={200} />
       </div>
 
       {/* Title */}

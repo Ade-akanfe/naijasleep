@@ -53,8 +53,14 @@ export default function ResetPasswordPageHelper() {
 
     const verifyResetLink = async () => {
       const code = searchParams.get("code");
+      const tokenHash = searchParams.get("token_hash");
+      const recoveryType = searchParams.get("type");
+      const hashParams = new URLSearchParams(window.location.hash.slice(1));
       const errorDescription =
-        searchParams.get("error_description") ?? searchParams.get("error");
+        searchParams.get("error_description") ??
+        searchParams.get("error") ??
+        hashParams.get("error_description") ??
+        hashParams.get("error");
 
       if (errorDescription) {
         setError(errorDescription);
@@ -64,9 +70,71 @@ export default function ResetPasswordPageHelper() {
         return;
       }
 
+      if (tokenHash && recoveryType === "recovery") {
+        setCodeAvaliable(true);
+        setLoading(true);
+
+        const { error } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "recovery",
+        });
+
+        if (!isActive) return;
+
+        if (error) {
+          setError(error.message);
+          setIsVerified(false);
+        } else {
+          setIsVerified(true);
+          setShowResetForm(true);
+        }
+        setLoading(false);
+        return;
+      }
+
+      const hashAccessToken = hashParams.get("access_token");
+      const hashRefreshToken = hashParams.get("refresh_token");
+
+      if (
+        hashParams.get("type") === "recovery" &&
+        hashAccessToken &&
+        hashRefreshToken
+      ) {
+        setCodeAvaliable(true);
+        setLoading(true);
+
+        const { error } = await supabase.auth.setSession({
+          access_token: hashAccessToken,
+          refresh_token: hashRefreshToken,
+        });
+
+        if (!isActive) return;
+
+        if (error) {
+          setError(error.message);
+          setIsVerified(false);
+        } else {
+          setIsVerified(true);
+          setShowResetForm(true);
+        }
+        setLoading(false);
+        return;
+      }
+
       if (code) {
         setCodeAvaliable(true);
         setLoading(true);
+
+        const { data: existingSession } = await supabase.auth.getSession();
+
+        if (!isActive) return;
+
+        if (existingSession.session) {
+          setIsVerified(true);
+          setShowResetForm(true);
+          setLoading(false);
+          return;
+        }
 
         const { error } = await supabase.auth.exchangeCodeForSession(code);
 
@@ -75,12 +143,10 @@ export default function ResetPasswordPageHelper() {
         if (error) {
           setError(error.message);
           setIsVerified(false);
-          setLoading(false);
-          return;
+        } else {
+          setIsVerified(true);
+          setShowResetForm(true);
         }
-
-        setIsVerified(true);
-        setShowResetForm(true);
         setLoading(false);
         return;
       }
@@ -155,7 +221,7 @@ export default function ResetPasswordPageHelper() {
     return (
       <div className="flex justify-center items-center h-screen bg-white">
         <motion.img
-          src="/images/logo.jpg"
+          src="/naijasleep-logo.png"
           alt="Company Logo"
           className="w-24 h-24"
           initial={{ scale: 0.9, opacity: 0.5 }}

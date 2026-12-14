@@ -9,9 +9,11 @@ import {
   drawPdfField,
   loadPdfTemplate,
 } from "@/utils/forms/pdf";
+import ConsentFormNavigation from "./consent-form-navigation";
+import { useConsentDraft } from "@/hooks/use-consent-draft";
 
 export default function ConsentForm() {
-  const [form, setForm] = useState({
+  const [form, setForm] = useConsentDraft("consent-pdf", {
     consent: "",
     appointment: "",
     late: "",
@@ -134,6 +136,7 @@ export default function ConsentForm() {
 
   return (
     <div className="max-w-3xl mx-auto">
+      <ConsentFormNavigation title="Consent and Notices" />
       <div className="bg-white p-6 shadow border rounded-md">
         {/* Header */}
         <div className="text-center mb-6">

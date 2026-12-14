@@ -6,7 +6,15 @@ import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
-import { Loader } from "lucide-react";
+import {
+  CalendarDays,
+  Clock3,
+  Loader,
+  MapPin,
+  MessageSquareText,
+  Stethoscope,
+  Video,
+} from "lucide-react";
 import { ProfileUser } from "@/types/user-type";
 
 interface BookingTimeSlot {
@@ -169,7 +177,6 @@ export default function BookingPageComponent() {
       "sleep_history_questionnaire_pdf",
       "registration_pdf",
       "consent_pdf",
-      "insurance_card",
     ];
 
     const incomplete = requiredFields.some(
@@ -296,82 +303,142 @@ export default function BookingPageComponent() {
   };
 
   return (
-    <div className="min-h-screen lg:p-6 bg-gray-100 flex flex-col items-center">
-      <h1 className="text-3xl font-bold text-emerald-700 mb-6">
-        Book an Appointment
-      </h1>
+    <div className="space-y-6 pb-10">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
+          Schedule care
+        </p>
+        <h1 className="mt-1 text-2xl font-bold text-slate-950 sm:text-3xl">
+          Book an Appointment
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-slate-500">
+          Choose an available date and time, then tell us why you are visiting.
+        </p>
+      </div>
 
-      <div className="bg-white rounded-xl shadow-md p-6 w-full max-w-xl">
-        <h2 className="text-xl mb-4 font-semibold text-gray-800 text-center">
-          Select a Date
-        </h2>
+      <div className="mx-auto grid max-w-5xl gap-5 lg:grid-cols-[minmax(0,620px)_320px]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <CalendarDays className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="font-bold text-slate-950">Select a date</h2>
+              <p className="text-sm text-slate-500">Available days are shown on the calendar</p>
+            </div>
+          </div>
 
-        <Calendar
-          mode="single"
-          selected={selectedDate}
-          onSelect={setSelectedDate}
-          disabled={{ before: new Date() }}
-          className="w-full"
-        />
+          <Calendar
+            mode="single"
+            selected={selectedDate}
+            onSelect={(date) => {
+              setSelectedDate(date);
+              setSelectedTime(null);
+              setSelectedSlot(null);
+            }}
+            disabled={{ before: new Date() }}
+            className="mx-auto w-full rounded-xl border border-slate-200"
+          />
 
-        {selectedDate && (
-          <>
-            <h2 className="mt-6 text-lg font-medium text-gray-700">
-              Select a Time
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mt-3">
+          {selectedDate && (
+            <div className="mt-6 border-t border-slate-100 pt-6">
+              <div className="mb-3 flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                  <Clock3 className="h-4 w-4" />
+                </span>
+                <div>
+                  <h2 className="font-bold text-slate-950">Select a time</h2>
+                  <p className="text-xs text-slate-500">
+                    {format(selectedDate, "EEEE, MMMM d")}
+                  </p>
+                </div>
+              </div>
+
               {loadingTimes ? (
-                <p className="text-center col-span-full text-gray-500">
-                  <Loader className="animate-spin mx-auto" />
-                </p>
+                <div className="flex h-24 items-center justify-center">
+                  <Loader className="animate-spin text-emerald-600" />
+                </div>
               ) : availableTimeSlots.length === 0 ? (
-                <p className="text-center col-span-full text-gray-500">
-                  No available times
-                </p>
+                <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+                  No available times for this date.
+                </div>
               ) : (
-                availableTimeSlots.map((slot) => (
-                  <div
-                    key={slot.id}
-                    onClick={() => {
-                      setSelectedTime(slot.start_time!);
-                      setSelectedSlot(slot);
-                    }}
-                    className={`cursor-pointer text-center py-3 px-4 rounded-lg border transition hover:shadow-md ${
-                      selectedTime === slot.start_time
-                        ? "bg-emerald-600 text-white border-emerald-600"
-                        : "bg-white text-gray-700 border-gray-300"
-                    }`}
-                  >
-                    {format(new Date(slot.start_time!), "hh:mm a")}
-                    {slot?.clinic_type ? (
-                      <span className={getClinicType(slot.clinic_type)}>
-                        {SwitchWords(slot.clinic_type)}
-                      </span>
-                    ) : (
-                      <span className="bg-gray-100 text-gray-800 px-2">
-                        Loading...
-                      </span>
-                    )}
-                  </div>
-                ))
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {availableTimeSlots.map((slot) => {
+                    const selected = selectedTime === slot.start_time;
+                    const clinicType = slot.clinic_type || "";
+                    return (
+                      <button
+                        key={slot.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedTime(slot.start_time!);
+                          setSelectedSlot(slot);
+                        }}
+                        className={`rounded-xl border p-3 text-left transition ${
+                          selected
+                            ? "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-100"
+                            : "border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/40"
+                        }`}
+                      >
+                        <span className="block text-sm font-bold text-slate-950">
+                          {format(new Date(slot.start_time!), "hh:mm a")}
+                        </span>
+                        <span className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                          {clinicType === "telemedicine" ? (
+                            <Video className="h-3.5 w-3.5 text-emerald-700" />
+                          ) : (
+                            <MapPin className="h-3.5 w-3.5 text-emerald-700" />
+                          )}
+                          {SwitchWords(clinicType)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               )}
             </div>
+          )}
+        </div>
 
-            {/* Booking reason dropdown */}
-            <h2 className="mt-6 text-lg font-medium text-gray-700">
-              Reason for Booking
-            </h2>
-            <select
-              value={selectedReason}
-              onChange={(e) => setSelectedReason(e.target.value)}
-              className="w-full mt-2 p-2 border rounded-lg"
-            >
-              <option value="">-- Select a reason --</option>
-              <option value="consultation">Consultation</option>
-              <option value="wellness_coach">Wellness Coach</option>
-              <option value="sleep_study">Sleep Study</option>
-              <option value="custom">Custom</option>
-            </select>
+        <aside className="h-fit space-y-5 lg:sticky lg:top-24">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-slate-950">Booking details</h2>
+
+            <div className="mt-4 space-y-3">
+              <div className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-3 text-sm">
+                <span className="text-slate-500">Date</span>
+                <span className="font-bold text-slate-900">
+                  {selectedDate ? format(selectedDate, "MMM d, yyyy") : "Not selected"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-3 text-sm">
+                <span className="text-slate-500">Time</span>
+                <span className="font-bold text-slate-900">
+                  {selectedTime
+                    ? format(new Date(selectedTime), "hh:mm a")
+                    : "Not selected"}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <label className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-600">
+                <Stethoscope className="h-4 w-4 text-emerald-700" />
+                Reason for booking
+              </label>
+              <select
+                value={selectedReason}
+                onChange={(e) => setSelectedReason(e.target.value)}
+                className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              >
+                <option value="">Select a reason</option>
+                <option value="consultation">Consultation</option>
+                <option value="wellness_coach">Wellness Coach</option>
+                <option value="sleep_study">Sleep Study</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
 
             {selectedReason === "custom" && (
               <input
@@ -379,36 +446,48 @@ export default function BookingPageComponent() {
                 value={customReason}
                 onChange={(e) => setCustomReason(e.target.value)}
                 placeholder="Enter your reason"
-                className="w-full mt-3 p-2 border rounded-lg"
+                className="mt-3 h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
               />
             )}
-            {/* Always show message input after selecting reason */}
+
             {selectedReason && (
               <div className="mt-4">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Enter a message to send to Dr
+                <label className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-600">
+                  <MessageSquareText className="h-4 w-4 text-emerald-700" />
+                  Message for the doctor
                 </label>
                 <textarea
                   value={clientMessage}
                   onChange={(e) => setClientMessage(e.target.value)}
-                  placeholder="Type your message..."
-                  rows={3}
-                  className="w-full p-2 border rounded-lg resize-none"
+                  placeholder="Add any helpful details..."
+                  rows={4}
+                  className="w-full resize-none rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                 />
               </div>
             )}
-          </>
-        )}
 
-        <Button
-          className="mt-8 w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold disabled:bg-emerald-400 disabled:hover:bg-emerald-500 disabled:cursor-not-allowed cursor-pointer "
-          disabled={
-            !selectedDate || !selectedTime || isBooking || !selectedReason
-          }
-          onClick={handleBooking}
-        >
-          {isBooking ? "Booking..." : "Confirm Booking"}
-        </Button>
+            <Button
+              className="mt-5 h-11 w-full bg-emerald-700 text-sm font-bold text-white hover:bg-emerald-800 disabled:bg-slate-300"
+              disabled={
+                !selectedDate ||
+                !selectedTime ||
+                isBooking ||
+                !selectedReason ||
+                (selectedReason === "custom" && !customReason.trim())
+              }
+              onClick={handleBooking}
+            >
+              {isBooking ? (
+                <>
+                  <Loader className="mr-2 h-4 w-4 animate-spin" />
+                  Booking...
+                </>
+              ) : (
+                "Confirm Booking"
+              )}
+            </Button>
+          </div>
+        </aside>
       </div>
     </div>
   );

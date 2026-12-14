@@ -70,9 +70,11 @@ export default function StatsGrid({ user }: { user: User }) {
 
   if (loading)
     return (
-      <div className="flex items-center justify-center h-[80vh]">
-        <Loader className="animate-spin text-emerald-600" size={32} />
-      </div>
+      <Card className="h-32 animate-pulse border-slate-200">
+        <CardContent className="flex h-full items-center justify-center">
+          <Loader className="animate-spin text-emerald-600" size={24} />
+        </CardContent>
+      </Card>
     );
 
   return (

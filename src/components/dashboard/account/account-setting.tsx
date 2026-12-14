@@ -35,14 +35,17 @@ export default function AccountSettings({ user }: { user: ActiveUser }) {
     password && confirmPassword && password !== confirmPassword;
 
   return (
-    <div className="border rounded-xl p-5 shadow-sm">
-      <h2 className="text-xl font-semibold mb-4">Security</h2>
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700">Security</p>
+        <h2 className="mt-1 text-xl font-bold text-slate-950">Change password</h2>
+      </div>
       <div className="space-y-4">
         <div>
-          <label className="block font-medium">New Password</label>
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">New Password</label>
           <input
             type="password"
-            className="border px-3 py-2 rounded w-full"
+            className="h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
@@ -50,10 +53,10 @@ export default function AccountSettings({ user }: { user: ActiveUser }) {
         </div>
 
         <div>
-          <label className="block font-medium">Confirm Password</label>
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">Confirm Password</label>
           <input
             type="password"
-            className="border px-3 py-2 rounded w-full"
+            className="h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="••••••••"
@@ -65,7 +68,7 @@ export default function AccountSettings({ user }: { user: ActiveUser }) {
 
         <button
           onClick={updatePassword}
-          className="bg-emerald-600 text-white px-4 py-2 rounded-xl font-semibold"
+          className="min-h-11 w-full rounded-lg bg-emerald-700 px-5 text-sm font-bold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           disabled={
             (loading || !password || !confirmPassword || isMismatch) as boolean
           }

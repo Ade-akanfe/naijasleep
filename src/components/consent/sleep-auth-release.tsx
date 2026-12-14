@@ -1,21 +1,20 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { StandardFonts } from "pdf-lib";
+import { rgb, StandardFonts } from "pdf-lib";
 import { toast } from "sonner";
 import { createClient } from "@/utils/supabase/client";
 import {
-  answerEntries,
-  appendAnswerPages,
-  drawPdfField,
   loadPdfTemplate,
 } from "@/utils/forms/pdf";
+import ConsentFormNavigation from "./consent-form-navigation";
+import { useConsentDraft } from "@/hooks/use-consent-draft";
 
 interface SleepAuthReleaseFormData {
   firstName: string;
@@ -42,8 +41,212 @@ interface SleepAuthReleaseFormData {
   relationship: string;
 }
 
+async function appendAuthorizationAnswers(
+  pdfDoc: Awaited<ReturnType<typeof loadPdfTemplate>>,
+  formData: SleepAuthReleaseFormData,
+) {
+  const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+  const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const pageWidth = 595;
+  const pageHeight = 842;
+  const margin = 45;
+  const contentWidth = pageWidth - margin * 2;
+  const questionWidth = 215;
+  const answerWidth = contentWidth - questionWidth;
+  const lineHeight = 14;
+  const fontSize = 9;
+
+  let page = pdfDoc.addPage([pageWidth, pageHeight]);
+  let y = pageHeight - 45;
+
+  const newPage = () => {
+    page = pdfDoc.addPage([pageWidth, pageHeight]);
+    y = pageHeight - 45;
+  };
+
+  const wrapText = (text: string, maxWidth = contentWidth, size = fontSize) => {
+    const lines: string[] = [];
+    let line = "";
+
+    for (const word of String(text || "Not provided").split(/\s+/)) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (font.widthOfTextAtSize(candidate, size) > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+
+    if (line) lines.push(line);
+    return lines;
+  };
+
+  const ensureSpace = (height: number) => {
+    if (y - height < 45) newPage();
+  };
+
+  const drawTableHeader = () => {
+    page.drawRectangle({
+      x: margin,
+      y: y - 28,
+      width: contentWidth,
+      height: 28,
+      color: rgb(6 / 255, 78 / 255, 59 / 255),
+    });
+    page.drawText("Question", {
+      x: margin + 10,
+      y: y - 19,
+      size: 10,
+      font: boldFont,
+      color: rgb(1, 1, 1),
+    });
+    page.drawText("Answer", {
+      x: margin + questionWidth + 10,
+      y: y - 19,
+      size: 10,
+      font: boldFont,
+      color: rgb(1, 1, 1),
+    });
+    y -= 34;
+  };
+
+  const drawSection = (
+    title: string,
+    answers: Array<[string, string]>,
+  ) => {
+    ensureSpace(70);
+    page.drawText(title, {
+      x: margin,
+      y,
+      size: 13,
+      font: boldFont,
+      color: rgb(6 / 255, 78 / 255, 59 / 255),
+    });
+    y -= 30;
+    drawTableHeader();
+
+    for (let index = 0; index < answers.length; index += 1) {
+      const [question, rawAnswer] = answers[index];
+      const answer = rawAnswer.trim() || "Not provided";
+      const questionLines = wrapText(question, questionWidth - 20, 9);
+      const answerLines = wrapText(answer, answerWidth - 20, 9);
+      const rowHeight = Math.max(
+        questionLines.length,
+        answerLines.length,
+      ) * lineHeight + 12;
+
+      ensureSpace(rowHeight + 10);
+
+      if (y - rowHeight < 45) {
+        newPage();
+        page.drawText(title, {
+          x: margin,
+          y: pageHeight - 45,
+          size: 13,
+          font: boldFont,
+          color: rgb(6 / 255, 78 / 255, 59 / 255),
+        });
+        y = pageHeight - 75;
+        drawTableHeader();
+      }
+
+      if (index % 2 === 0) {
+        page.drawRectangle({
+          x: margin,
+          y: y - rowHeight,
+          width: contentWidth,
+          height: rowHeight,
+          color: rgb(248 / 255, 250 / 255, 252 / 255),
+        });
+      }
+
+      page.drawRectangle({
+        x: margin + questionWidth,
+        y: y - rowHeight,
+        width: 1,
+        height: rowHeight,
+        color: rgb(203 / 255, 213 / 255, 225 / 255),
+      });
+
+      let textY = y - 16;
+      for (const line of questionLines) {
+        page.drawText(line, {
+          x: margin + 10,
+          y: textY,
+          size: 9,
+          font: boldFont,
+          color: rgb(30 / 255, 41 / 255, 59 / 255),
+          maxWidth: questionWidth - 20,
+        });
+        textY -= lineHeight;
+      }
+
+      textY = y - 16;
+      for (const line of answerLines) {
+        page.drawText(line, {
+          x: margin + questionWidth + 10,
+          y: textY,
+          size: 9,
+          font,
+          color: rgb(51 / 255, 65 / 255, 85 / 255),
+          maxWidth: answerWidth - 20,
+        });
+        textY -= lineHeight;
+      }
+
+      y -= rowHeight;
+    }
+    y -= 18;
+  };
+
+  page.drawText("Authorization Responses", {
+    x: margin,
+    y,
+    size: 20,
+    font: boldFont,
+    color: rgb(15 / 255, 23 / 255, 42 / 255),
+  });
+  y -= 34;
+
+  drawSection("Patient Details", [
+    ["Full name", [formData.firstName, formData.middleName, formData.lastName].filter(Boolean).join(" ")],
+    ["Cell phone", formData.cellPhone],
+    ["Other names used", formData.otherNames],
+    ["Date of birth", formData.dob],
+    ["Social Security number", formData.ssn],
+  ]);
+
+  drawSection("Authorization Information", [
+    ["Patient information is needed for", formData.purpose],
+    ["Other purpose", formData.otherPurpose],
+    ["Date(s) of treatment", formData.treatmentDates],
+    ["Information to be released or accessed", formData.infoReleased.join(", ")],
+  ]);
+
+  drawSection("Delivery Preferences", [
+    ["Format requested", formData.format],
+    ["Method of delivery", formData.delivery],
+    ["Email", formData.email],
+    ["Email security", formData.encryption],
+  ]);
+
+  drawSection("Recipient and Expiration", [
+    ["Hospital, facility or practice", formData.facility],
+    ["Address and phone", formData.recipient],
+    ["Authorization expiration", formData.expiry || "180 days from signature date"],
+  ]);
+
+  drawSection("Signature", [
+    ["Signature", formData.patientSignature],
+    ["Printed name", formData.patientName],
+    ["Date", formData.signatureDate],
+    ["Relationship to patient", formData.relationship],
+  ]);
+}
+
 export default function SleepAuthReleaseForm() {
-  const [formData, setFormData] = useState<SleepAuthReleaseFormData>({
+  const [formData, setFormData] = useConsentDraft<SleepAuthReleaseFormData>("sleep-auth-pdf", {
     firstName: "",
     middleName: "",
     lastName: "",
@@ -71,6 +274,49 @@ export default function SleepAuthReleaseForm() {
 
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const prefillPatientDetails = async () => {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) return;
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name, phone, dob")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      const fullName =
+        profile?.full_name ??
+        (typeof user.user_metadata?.full_name === "string"
+          ? user.user_metadata.full_name
+          : "");
+      const nameParts = fullName.trim().split(/\s+/);
+      const today = new Date().toISOString().slice(0, 10);
+
+      setFormData((current) => ({
+        ...current,
+        firstName: current.firstName || nameParts[0] || "",
+        middleName:
+          current.middleName ||
+          (nameParts.length > 2 ? nameParts.slice(1, -1).join(" ") : ""),
+        lastName:
+          current.lastName ||
+          (nameParts.length > 1 ? nameParts[nameParts.length - 1] : ""),
+        cellPhone: current.cellPhone || profile?.phone || "",
+        dob: current.dob || profile?.dob || "",
+        patientSignature: current.patientSignature || fullName,
+        patientName: current.patientName || fullName,
+        signatureDate: current.signatureDate || today,
+      }));
+    };
+
+    void prefillPatientDetails();
+  }, [setFormData]);
 
   // Handle text/textarea
   const handleChange = (
@@ -107,32 +353,11 @@ export default function SleepAuthReleaseForm() {
       const pdfDoc = await loadPdfTemplate(
         "/document/SLEEP%20AUTH%20RELEASE%20FORM.pdf"
       );
-      const pages = pdfDoc.getPages();
-      const firstPage = pages[0];
-      const secondPage = pages[1];
-      if (!secondPage) throw new Error("Authorization template is incomplete.");
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      if (pdfDoc.getPageCount() < 1) {
+        throw new Error("Authorization template is incomplete.");
+      }
 
-      drawPdfField(firstPage, formData.lastName, 30, 748, 115, font);
-      drawPdfField(firstPage, formData.middleName, 165, 748, 115, font);
-      drawPdfField(firstPage, formData.firstName, 303, 748, 115, font);
-      drawPdfField(firstPage, formData.cellPhone, 440, 748, 110, font);
-      drawPdfField(firstPage, formData.otherNames, 30, 700, 160, font);
-      drawPdfField(firstPage, formData.dob, 205, 700, 155, font);
-      drawPdfField(firstPage, formData.treatmentDates, 30, 555, 400, font);
-      drawPdfField(firstPage, formData.facility, 30, 515, 250, font);
-      drawPdfField(firstPage, formData.recipient, 300, 515, 250, font);
-      drawPdfField(firstPage, formData.expiry, 30, 34, 500, font);
-      drawPdfField(secondPage, formData.patientSignature, 30, 780, 190, font);
-      drawPdfField(secondPage, formData.patientName, 220, 780, 190, font);
-      drawPdfField(secondPage, formData.signatureDate, 430, 780, 120, font);
-      drawPdfField(secondPage, formData.relationship, 30, 700, 220, font);
-
-      await appendAnswerPages(
-        pdfDoc,
-        "Additional authorization responses",
-        answerEntries(formData)
-      );
+      await appendAuthorizationAnswers(pdfDoc, formData);
 
       // Save + Preview
       const pdfBytes = await pdfDoc.save();
@@ -194,6 +419,7 @@ export default function SleepAuthReleaseForm() {
 
   return (
     <div className="max-w-3xl mx-auto p-5 lg:p-8 space-y-6 bg-white shadow-md rounded-2xl">
+      <ConsentFormNavigation title="Authorization for Release of Patient Information" />
       <h1 className="text-2xl font-bold text-center">
         Authorization for Release of Patient Information
       </h1>
@@ -203,36 +429,42 @@ export default function SleepAuthReleaseForm() {
         <Input
           name="firstName"
           placeholder="First Name"
+          value={formData.firstName}
           onChange={handleChange}
         />
         <Input
           name="middleName"
           placeholder="Middle Name"
+          value={formData.middleName}
           onChange={handleChange}
         />
         <Input
           name="lastName"
           placeholder="Last Name"
+          value={formData.lastName}
           onChange={handleChange}
         />
       </div>
       <Input
         name="cellPhone"
         placeholder="Cell Phone"
+        value={formData.cellPhone}
         onChange={handleChange}
       />
       <Input
         name="otherNames"
         placeholder="Other Names Used"
+        value={formData.otherNames}
         onChange={handleChange}
       />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Label>Date of Birth: </Label>
-        <Input type="date" name="dob" onChange={handleChange} />
+        <Input type="date" name="dob" value={formData.dob} onChange={handleChange} />
         <Label>Social Security Number: </Label>
         <Input
           name="ssn"
           placeholder="Social Security Number"
+          value={formData.ssn}
           onChange={handleChange}
         />
       </div>
@@ -245,7 +477,7 @@ export default function SleepAuthReleaseForm() {
       </p>
       <div>
         <Label>PATIENT INFORMATION IS NEEDED FOR:</Label>
-        <RadioGroup onValueChange={(val) => handleRadioChange("purpose", val)}>
+        <RadioGroup value={formData.purpose} onValueChange={(val) => handleRadioChange("purpose", val)}>
           {[
             "Continuing Medical Care",
             "Military",
@@ -264,6 +496,7 @@ export default function SleepAuthReleaseForm() {
         <Input
           name="otherPurpose"
           placeholder="If Other, specify"
+          value={formData.otherPurpose}
           onChange={handleChange}
           className="mt-2"
         />
@@ -273,6 +506,7 @@ export default function SleepAuthReleaseForm() {
       <Input
         name="treatmentDates"
         placeholder="Date(s) of Treatment"
+        value={formData.treatmentDates}
         onChange={handleChange}
       />
 
@@ -297,6 +531,7 @@ export default function SleepAuthReleaseForm() {
           ].map((item) => (
             <label key={item} className="flex items-center space-x-2">
               <Checkbox
+                checked={formData.infoReleased.includes(item)}
                 onCheckedChange={() =>
                   handleCheckboxChange("infoReleased", item)
                 }
@@ -310,7 +545,7 @@ export default function SleepAuthReleaseForm() {
       {/* Format Requested */}
       <div>
         <Label>FORMAT REQUESTED:</Label>
-        <RadioGroup onValueChange={(val) => handleRadioChange("format", val)}>
+        <RadioGroup value={formData.format} onValueChange={(val) => handleRadioChange("format", val)}>
           <label className="flex items-center space-x-2">
             <RadioGroupItem value="Paper" id="paper" /> <span>Paper</span>
           </label>
@@ -324,7 +559,7 @@ export default function SleepAuthReleaseForm() {
       {/* Delivery */}
       <div className="my-3 py-3">
         <Label>METHOD OF DELIVERY:</Label>
-        <RadioGroup onValueChange={(val) => handleRadioChange("delivery", val)}>
+        <RadioGroup value={formData.delivery} onValueChange={(val) => handleRadioChange("delivery", val)}>
           {["Pick Up", "Mail", "Release to MyChart", "Fax", "Email"].map(
             (item) => (
               <label key={item} className="flex items-center space-x-2">
@@ -336,9 +571,11 @@ export default function SleepAuthReleaseForm() {
         <Input
           name="email"
           placeholder="Email (if chosen)"
+          value={formData.email}
           onChange={handleChange}
         />
         <RadioGroup
+          value={formData.encryption}
           onValueChange={(val) => handleRadioChange("encryption", val)}
         >
           <label className="flex items-center space-x-2">
@@ -407,6 +644,7 @@ export default function SleepAuthReleaseForm() {
       <Input
         name="expiry"
         placeholder="Authorization expiration (default 180 days)"
+        value={formData.expiry}
         onChange={handleChange}
       />
 
@@ -418,6 +656,7 @@ export default function SleepAuthReleaseForm() {
         <Input
           name="patientSignature"
           placeholder={`Signature of Patient or Legally Authorization Representative`}
+          value={formData.patientSignature}
           onChange={handleChange}
         />
         <Label>
@@ -426,16 +665,18 @@ export default function SleepAuthReleaseForm() {
         <Input
           name="patientName"
           placeholder="Printed Name of Patient or Legally Authorized Representative"
+          value={formData.patientName}
           onChange={handleChange}
         />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Label>Date:</Label>
-        <Input type="date" name="signatureDate" onChange={handleChange} />
+        <Input type="date" name="signatureDate" value={formData.signatureDate} onChange={handleChange} />
         <Label>Relationship to Patient</Label>
         <Input
           name="relationship"
           placeholder="Relationship to Patient"
+          value={formData.relationship}
           onChange={handleChange}
         />
       </div>

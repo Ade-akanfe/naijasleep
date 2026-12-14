@@ -73,29 +73,19 @@ export default function Dashboard() {
       </div>
     );
 
-  console.log(
-    profile &&
-      (!profile?.hippa_pdf ||
-        !profile?.sleep_bang_pdf ||
-        !profile?.sleep_auth_pdf ||
-        !profile?.sleep_epworth_pdf ||
-        !profile?.sleep_history_questionnaire_pdf ||
-        !profile?.registration_pdf ||
-        !profile?.insurance_card ||
-        !profile?.consent_pdf)
-  );
+  const formsIncomplete =
+    !!profile &&
+    (!profile.hippa_pdf ||
+      !profile.sleep_bang_pdf ||
+      !profile.sleep_auth_pdf ||
+      !profile.sleep_epworth_pdf ||
+      !profile.sleep_history_questionnaire_pdf ||
+      !profile.registration_pdf ||
+      !profile.consent_pdf);
 
   return (
     <div className="space-y-6 pb-10">
-      {profile &&
-        (!profile?.hippa_pdf ||
-          !profile?.sleep_bang_pdf ||
-          !profile?.sleep_auth_pdf ||
-          !profile?.sleep_epworth_pdf ||
-          !profile?.sleep_history_questionnaire_pdf ||
-          !profile?.registration_pdf ||
-          !profile?.insurance_card ||
-          !profile?.consent_pdf) && (
+      {formsIncomplete && (
           <FormNotification
             title="Consent Forms"
             message="Please complete your consent and registration forms to ensure we have all the necessary information for your care."
@@ -103,15 +93,15 @@ export default function Dashboard() {
             linkHref="/dashboard/consents"
           />
         )}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0 space-y-6">
           <WelcomeCard />
           <UpcomingAppointments userId={user?.id} />
           <ServiceShortcuts />
           <WellnessResources />
         </div>
 
-        <aside className="space-y-6">
+        <aside className="min-w-0 space-y-6">
           <StatsGrid user={user as User} />
           {/* <QuickActions /> */}
           {profile && <Notifications formHeader={profile} />}
