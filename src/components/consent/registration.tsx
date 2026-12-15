@@ -322,7 +322,7 @@ export default function RegistrationForm() {
 
   async function generatePdf() {
     try {
-      const pdfDoc = await loadPdfTemplate("/document/REGISTRATION.pdf");
+      const pdfDoc = await loadPdfTemplate("/document/REGISTRATION%20(1).pdf");
       if (pdfDoc.getPageCount() < 1) {
         throw new Error("Registration template is incomplete.");
       }

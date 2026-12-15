@@ -27,7 +27,6 @@ export default function BookingPageComponent() {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [selectedReason, setSelectedReason] = useState<string>(""); // NEW
-  const [customReason, setCustomReason] = useState<string>(""); // NEW
 
   const [user, setUser] = useState<string | null>(null);
   const [isBooking, setIsBooking] = useState(false);
@@ -40,6 +39,34 @@ export default function BookingPageComponent() {
   );
 
   const [clientMessage, setClientMessage] = useState<string>(""); // NEW
+
+  const bookingOptions = {
+    initial_consultation: {
+      label: "Initial Consultation",
+      price: "₦80,000",
+    },
+    follow_up_consultation: {
+      label: "Follow Up Consultation",
+      price: "₦45,000",
+    },
+    home_sleep_study: {
+      label: "Home Sleep Study",
+      price: "₦350,000",
+    },
+    in_lab_sleep_study: {
+      label: "In-Lab Sleep Study",
+      price: "₦850,000",
+    },
+    cpap: {
+      label: "CPAP",
+      price: "Variable",
+    },
+  } as const;
+
+  const selectedBookingOption =
+    selectedReason && selectedReason in bookingOptions
+      ? bookingOptions[selectedReason as keyof typeof bookingOptions]
+      : null;
 
   const supabase = createClient();
 
@@ -137,10 +164,7 @@ export default function BookingPageComponent() {
   const handleBooking = async () => {
     if (!selectedDate || !selectedTime || !selectedSlot || !user) return;
 
-    if (
-      !selectedReason ||
-      (selectedReason === "custom" && !customReason.trim())
-    ) {
+    if (!selectedReason) {
       toast.error("Please select a booking reason");
       return;
     }
@@ -227,7 +251,7 @@ export default function BookingPageComponent() {
     setIsBooking(true);
 
     const reasonToSave =
-      selectedReason === "custom" ? customReason.trim() : selectedReason;
+      selectedBookingOption?.label || selectedReason;
 
     const { error } = await supabase
       .from("calendar_slots")
@@ -246,7 +270,6 @@ export default function BookingPageComponent() {
       setSelectedDate(undefined);
       setSelectedTime(null);
       setSelectedReason("");
-      setCustomReason("");
       await fetchAvailableSlots();
     }
 
@@ -430,21 +453,21 @@ export default function BookingPageComponent() {
                 className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
               >
                 <option value="">Select a reason</option>
-                <option value="consultation">Consultation</option>
-                <option value="wellness_coach">Wellness Coach</option>
-                <option value="sleep_study">Sleep Study</option>
-                <option value="custom">Custom</option>
+                {Object.entries(bookingOptions).map(([value, option]) => (
+                  <option key={value} value={value}>
+                    {option.label}
+                  </option>
+                ))}
               </select>
             </div>
 
-            {selectedReason === "custom" && (
-              <input
-                type="text"
-                value={customReason}
-                onChange={(e) => setCustomReason(e.target.value)}
-                placeholder="Enter your reason"
-                className="mt-3 h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
-              />
+            {selectedBookingOption && (
+              <div className="mt-3 flex items-center justify-between rounded-xl border border-sky-100 bg-sky-50 px-3 py-3">
+                <span className="text-sm text-slate-600">Selected service</span>
+                <span className="text-base font-black text-sky-700">
+                  {selectedBookingOption.price}
+                </span>
+              </div>
             )}
 
             {selectedReason && (
@@ -469,8 +492,7 @@ export default function BookingPageComponent() {
                 !selectedDate ||
                 !selectedTime ||
                 isBooking ||
-                !selectedReason ||
-                (selectedReason === "custom" && !customReason.trim())
+                !selectedReason
               }
               onClick={handleBooking}
             >

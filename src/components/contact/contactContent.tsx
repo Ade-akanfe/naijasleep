@@ -56,16 +56,26 @@ export default function ContactPage() {
           <ul className="space-y-4 text-gray-700 text-lg">
             <li>
               <strong>Office Phone:</strong>{" "}
-              <a href="tel:+2348105535967" className="text-emerald-700 hover:underline">
-                +234 8105535967
+              <a href="tel:+2347084332261" className="text-emerald-700 hover:underline">
+                07084332261
               </a>
             </li>
             <li>
               <strong>Office:</strong>{" "}
-              <span className="text-emerald-700">Lagos, Nigeria</span>
+              <span className="text-emerald-700">
+                No. 7 Dakala Street, Off Parakou Crescent, Wuse Zone 2,
+                FCT, Abuja, Nigeria
+              </span>
             </li>
             <li>
               <strong>Email:</strong>{" "}
+              <a
+                href="mailto:admin@naijasleep.com"
+                className="text-emerald-700 hover:underline"
+              >
+                admin@naijasleep.com
+              </a>
+              {" | "}
               <a
                 href="mailto:naijasleep16@gmail.com"
                 className="text-emerald-700 hover:underline"

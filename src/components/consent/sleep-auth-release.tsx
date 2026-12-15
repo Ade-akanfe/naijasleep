@@ -264,7 +264,7 @@ export default function SleepAuthReleaseForm() {
     encryption: "",
     facility: "Center for Sleep and Wellness Limited",
     recipient:
-      "10a Kola Alaga Street, Akobo, Oyo State | +234 708 433 2261",
+      "No. 7 Dakala Street, Off Parakou Crescent, Wuse Zone 2, FCT, Abuja, Nigeria | 07084332261",
     expiry: "",
     patientSignature: "",
     patientName: "",
@@ -351,7 +351,7 @@ export default function SleepAuthReleaseForm() {
     setLoading(true);
     try {
       const pdfDoc = await loadPdfTemplate(
-        "/document/SLEEP%20AUTH%20RELEASE%20FORM.pdf"
+        "/document/SLEEP%20AUTH%20RELEASE%20FORM%20(1).pdf"
       );
       if (pdfDoc.getPageCount() < 1) {
         throw new Error("Authorization template is incomplete.");

@@ -238,7 +238,7 @@ export default function SleepHistoryForm() {
       ]);
 
       const pdfDoc = await loadPdfTemplate(
-        "/document/SLEEP%20HISTORY%20QUESTIONNAIRE.pdf"
+        "/document/SLEEP%20HISTORY%20QUESTIONNAIRE%20(1).pdf"
       );
       if (pdfDoc.getPageCount() < 1) {
         throw new Error("Sleep history template is incomplete.");

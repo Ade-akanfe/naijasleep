@@ -42,7 +42,7 @@ const contactDetails = [
   {
     icon: <MdLocationOn className="w-4 h-4" />,
     label: "Location & Coverage",
-    value: "Lagos, Nigeria (Serving All 36 States & Diaspora)",
+    value: "No. 7 Dakala Street, Off Parakou Crescent, Wuse Zone 2, FCT, Abuja, Nigeria",
     href: null,
   },
   {
@@ -54,14 +54,14 @@ const contactDetails = [
   {
     icon: <FaEnvelope className="w-4 h-4" />,
     label: "Email Support",
-    value: "naijasleep16@gmail.com",
-    href: "mailto:naijasleep16@gmail.com",
+    value: "admin@naijasleep.com",
+    href: "mailto:admin@naijasleep.com",
   },
   {
     icon: <FaPhone className="w-4 h-4" />,
     label: "Phone / Contact",
-    value: "+234 8105535967",
-    href: "tel:+2348105535967",
+    value: "07084332261",
+    href: "tel:+2347084332261",
   },
   {
     icon: <MdAccessTime className="w-4 h-4" />,
@@ -256,6 +256,13 @@ export default function ContactLandingPage() {
                   className="text-emerald-600 font-semibold hover:underline"
                 >
                   naijasleep16@gmail.com
+                </a>{" "}
+                or{" "}
+                <a
+                  href="mailto:admin@naijasleep.com"
+                  className="text-emerald-600 font-semibold hover:underline"
+                >
+                  admin@naijasleep.com
                 </a>{" "}
                 with your name and preferred callback time.
               </p>

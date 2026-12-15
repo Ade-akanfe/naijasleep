@@ -214,7 +214,7 @@ export default function EpworthScale() {
     try {
       setLoading(true);
 
-      const pdfDoc = await loadPdfTemplate("/document/SLEEP%20EPWORTH.pdf");
+      const pdfDoc = await loadPdfTemplate("/document/SLEEP%20EPWORTH%20(1).pdf");
       const pages = pdfDoc.getPages();
       const firstPage = pages[0];
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);

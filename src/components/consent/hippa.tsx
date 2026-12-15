@@ -58,7 +58,7 @@ export default function HIPAAPrivacyNotice() {
     try {
       setLoading(true);
 
-      const pdfDoc = await loadPdfTemplate("/document/PRIVACY%20NOTICE.pdf");
+      const pdfDoc = await loadPdfTemplate("/document/PRIVACY%20NOTICE%20(1).pdf");
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
       const acknowledgementPage = pdfDoc.addPage([594.96, 841.92]);
@@ -211,8 +211,9 @@ export default function HIPAAPrivacyNotice() {
         <h1 className="font-bold text-lg">
           Center for Sleep and Wellness
         </h1>
-        <p>10a Kola Alaga Street, Akobo, Oyo State</p>
-        <p>Office: +234 708 433 2261</p>
+        <p>No. 7 Dakala Street, Off Parakou Crescent</p>
+        <p>Wuse Zone 2, Federal Capital Territory, Abuja, Nigeria</p>
+        <p>Office: 07084332261</p>
         <p>Website: www.naijasleep.com | Email: naijasleep16@gmail.com</p>
       </div>
 

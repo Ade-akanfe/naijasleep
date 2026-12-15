@@ -33,7 +33,7 @@ export default function ConsentForm() {
   const handleDownloadPDF = async () => {
     setLoading(true);
     try {
-      const pdfDoc = await loadPdfTemplate("/document/CONSENT%20FORM.pdf");
+      const pdfDoc = await loadPdfTemplate("/document/CONSENT%20FORM%20(1).pdf");
       const page = pdfDoc.getPages()[0];
       if (!page) throw new Error("Consent template is incomplete.");
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
@@ -143,8 +143,9 @@ export default function ConsentForm() {
           <h1 className="font-bold text-lg text-black">
             Center for Sleep and Wellness
           </h1>
-          <p>10a Kola Alaga Street, Akobo, Oyo State</p>
-          <p>Office: +234 708 433 2261</p>
+          <p>No. 7 Dakala Street, Off Parakou Crescent</p>
+          <p>Wuse Zone 2, Federal Capital Territory, Abuja, Nigeria</p>
+          <p>Office: 07084332261</p>
           <p>Website: www.naijasleep.com | Email: naijasleep16@gmail.com</p>
         </div>
 

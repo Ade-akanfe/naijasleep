@@ -193,7 +193,7 @@ export default function StopBangForm() {
     setLoading(true);
     try {
       const pdfDoc = await loadPdfTemplate(
-        "/document/SLEEP%20STOP%20BANG.pdf"
+        "/document/SLEEP%20STOP%20BANG%20(1).pdf"
       );
       const pages = pdfDoc.getPages();
       const firstPage = pages[0];
@@ -295,8 +295,9 @@ export default function StopBangForm() {
         <h1 className="font-bold text-lg">
           Center for Sleep and Wellness
         </h1>
-        <p>10a Kola Alaga Street, Akobo, Oyo State</p>
-        <p>Office: +234 708 433 2261</p>
+        <p>No. 7 Dakala Street, Off Parakou Crescent</p>
+        <p>Wuse Zone 2, Federal Capital Territory, Abuja, Nigeria</p>
+        <p>Office: 07084332261</p>
         <p>Website: www.naijasleep.com | Email: naijasleep16@gmail.com</p>
       </div>
 
