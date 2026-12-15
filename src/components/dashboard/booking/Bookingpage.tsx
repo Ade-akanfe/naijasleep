@@ -16,6 +16,7 @@ import {
   Video,
 } from "lucide-react";
 import { ProfileUser } from "@/types/user-type";
+import { SERVICE_PRICES } from "@/config/service-pricing";
 
 interface BookingTimeSlot {
   start_time?: string;
@@ -40,28 +41,12 @@ export default function BookingPageComponent() {
 
   const [clientMessage, setClientMessage] = useState<string>(""); // NEW
 
-  const bookingOptions = {
-    initial_consultation: {
-      label: "Initial Consultation",
-      price: "₦80,000",
-    },
-    follow_up_consultation: {
-      label: "Follow Up Consultation",
-      price: "₦45,000",
-    },
-    home_sleep_study: {
-      label: "Home Sleep Study",
-      price: "₦350,000",
-    },
-    in_lab_sleep_study: {
-      label: "In-Lab Sleep Study",
-      price: "₦850,000",
-    },
-    cpap: {
-      label: "CPAP",
-      price: "Variable",
-    },
-  } as const;
+  const bookingOptions = Object.fromEntries(
+    SERVICE_PRICES.map((service) => [
+      service.key,
+      { label: service.label, price: service.priceLabel },
+    ]),
+  ) as Record<string, { label: string; price: string }>;
 
   const selectedBookingOption =
     selectedReason && selectedReason in bookingOptions

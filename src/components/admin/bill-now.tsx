@@ -3,6 +3,7 @@
 import Bookings from "@/types/booking-type";
 import { useState, useEffect } from "react";
 import { formatNairaInput, parseNairaInput } from "@/utils/payments/amount";
+import { SERVICE_PRICES } from "@/config/service-pricing";
 
 interface BillNowProps {
   slot: Bookings;
@@ -10,11 +11,7 @@ interface BillNowProps {
 }
 
 export default function BillNow({ slot, onPriceSelect }: BillNowProps) {
-  const pricingPlans = [
-    { title: "Consultation", price: 45000 },
-    { title: "Sleep Study", price: 120000 },
-    { title: "Wellness Coach", price: 75000 },
-  ];
+  const pricingPlans = SERVICE_PRICES;
 
   const formatNaira = (amount: number) =>
     new Intl.NumberFormat("en-NG", {
@@ -26,23 +23,31 @@ export default function BillNow({ slot, onPriceSelect }: BillNowProps) {
   const normalizeType = (type?: string) =>
     type ? type.toLowerCase().replace(/\s+/g, "_") : "";
 
-  const initialPlan = pricingPlans.find(
-    (p) => normalizeType(p.title) === normalizeType(slot.type),
+  const initialPlan = pricingPlans.find((service) =>
+    normalizeType(service.label) === normalizeType(slot.type),
   );
 
   const [selectedPlan, setSelectedPlan] = useState(
-    initialPlan ? initialPlan.title : "",
+    initialPlan ? initialPlan.label : "",
   );
   const [customAmount, setCustomAmount] = useState(
-    initialPlan ? formatNairaInput(String(initialPlan.price)) : "",
+    initialPlan
+      ? formatNairaInput(String((initialPlan.priceKobo || 0) / 100))
+      : "",
   );
 
   useEffect(() => {
     let price = 0;
-    if (selectedPlan === "Custom") {
+    if (selectedPlan === "Custom" || selectedPlan === "CPAP") {
       price = parseNairaInput(customAmount);
     } else {
-      price = pricingPlans.find((p) => p.title === selectedPlan)?.price || 0;
+      const selectedService = pricingPlans.find(
+        (service) => service.label === selectedPlan,
+      );
+      price =
+        selectedService?.priceKobo != null
+          ? selectedService.priceKobo / 100
+          : 0;
     }
     if (price > 0) {
       onPriceSelect(slot.id!, price);
@@ -72,14 +77,14 @@ export default function BillNow({ slot, onPriceSelect }: BillNowProps) {
       >
         <option value="">-- Select Price --</option>
         {pricingPlans.map((plan) => (
-          <option key={plan.title} value={plan.title}>
-            {plan.title} ({formatNaira(plan.price)})
+          <option key={plan.key} value={plan.label}>
+          {plan.label} — {plan.priceLabel}
           </option>
         ))}
         <option value="Custom">Custom amount (NGN)</option>
       </select>
 
-      {selectedPlan === "Custom" && (
+      {(selectedPlan === "Custom" || selectedPlan === "CPAP") && (
         <input
           type="text"
           inputMode="decimal"

@@ -174,13 +174,6 @@ export async function POST(req: Request) {
         { status: 409 },
       );
     }
-    if (Number(booking.amount_billed || 0) > 0) {
-      return NextResponse.json(
-        { error: "This booking already has a billed amount recorded." },
-        { status: 409 },
-      );
-    }
-
     const { data: method, error: methodError } = await context.supabase
       .from("payment_methods")
       .select("id,reusable,status")

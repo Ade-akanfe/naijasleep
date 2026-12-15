@@ -21,6 +21,10 @@ import CardInterface from "@/types/card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
 import { formatNairaInput, parseNairaInput } from "@/utils/payments/amount";
+import {
+  SERVICE_PRICES,
+  findServicePrice,
+} from "@/config/service-pricing";
 
 type ProfileTab = "profile" | "bookings" | "payments" | "forms";
 
@@ -69,6 +73,8 @@ export default function ProfilePage() {
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
   const [billingAmountInput, setBillingAmountInput] = useState("");
+  const [selectedServiceKey, setSelectedServiceKey] = useState<string>("custom");
+  const [billingMode, setBillingMode] = useState<"fixed" | "custom">("custom");
   const [isBilling, setIsBilling] = useState(false);
   const [updatingBookingId, setUpdatingBookingId] = useState<string | null>(
     null,
@@ -882,16 +888,43 @@ export default function ProfilePage() {
                   id="select_slot"
                   className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3"
                   value={selectedSlotId || ""}
-                  onChange={(event) => setSelectedSlotId(event.target.value)}
+                  onChange={(event) => {
+                    const slotId = event.target.value;
+                    setSelectedSlotId(slotId);
+                    const slot = slots.find((item) => item.id === slotId);
+                    const service = findServicePrice(slot?.type);
+
+                    if (service?.key && service.priceKobo !== null) {
+                      setSelectedServiceKey(service.key);
+                      setBillingMode("fixed");
+                      setBillingAmountInput(
+                        formatNairaInput(
+                          String(service.priceKobo / 100),
+                        ),
+                      );
+                    } else if (service?.key === "cpap") {
+                      setSelectedServiceKey("cpap");
+                      setBillingMode("custom");
+                      setBillingAmountInput("");
+                    } else {
+                      setSelectedServiceKey("custom");
+                      setBillingMode("custom");
+                      setBillingAmountInput(
+                        slot?.amount_billed
+                          ? formatNairaInput(
+                              String(Number(slot.amount_billed) / 100),
+                            )
+                          : "",
+                      );
+                    }
+                  }}
                 >
                   <option value="" disabled>
                     Select a booking
                   </option>
                   {slots
                     .filter(
-                      (slot) =>
-                        slot.status !== "cancelled" &&
-                        Number(slot.amount_billed || 0) <= 0,
+                      (slot) => slot.status !== "cancelled",
                     )
                     .map((slot) => (
                       <option key={slot.id} value={slot.id}>
@@ -899,29 +932,106 @@ export default function ProfilePage() {
                           ? new Date(slot.start_time).toLocaleString()
                           : "Booking"}{" "}
                         — {slot.type || "Appointment"}
+                        {Number(slot.amount_billed || 0) > 0
+                          ? ` — Billed ${formatNairaInput(
+                              String(Number(slot.amount_billed) / 100),
+                            )}`
+                          : ""}
                       </option>
                     ))}
                 </select>
               </div>
-              <div className="space-y-2">
-                <label htmlFor="re_bill_amount" className="text-sm font-medium">
-                  Amount (NGN)
-                </label>
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  id="re_bill_amount"
-                  className="h-11 w-full rounded-xl border border-slate-200 px-3"
-                  value={billingAmountInput}
-                  onChange={(event) =>
-                    setBillingAmountInput(formatNairaInput(event.target.value))
-                  }
-                  placeholder="Enter amount in naira"
-                />
-                <p className="text-xs text-slate-500">
-                  Enter the amount in naira. It will be converted to kobo for
-                  Paystack.
-                </p>
+              <div className="space-y-2 md:col-span-2">
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div className="space-y-2">
+                    <label htmlFor="billing_service" className="text-sm font-medium">
+                      Service / type
+                    </label>
+                    <select
+                      id="billing_service"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3"
+                      value={selectedServiceKey}
+                      onChange={(event) => {
+                        const key = event.target.value;
+                        setSelectedServiceKey(key);
+                        const service = SERVICE_PRICES.find(
+                          (item) => item.key === key,
+                        );
+                        if (service && service.priceKobo !== null) {
+                          setBillingMode("fixed");
+                          setBillingAmountInput(
+                            formatNairaInput(
+                              String(service.priceKobo / 100),
+                            ),
+                          );
+                        } else {
+                          setBillingMode("custom");
+                          setBillingAmountInput("");
+                        }
+                      }}
+                      disabled={!selectedSlotId}
+                    >
+                      <option value="custom">Custom / variable</option>
+                      {SERVICE_PRICES.map((service) => (
+                        <option key={service.key} value={service.key}>
+                          {service.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label htmlFor="billing_mode" className="text-sm font-medium">
+                      Price mode
+                    </label>
+                    <select
+                      id="billing_mode"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3"
+                      value={billingMode}
+                      onChange={(event) => {
+                        const mode = event.target.value as "fixed" | "custom";
+                        setBillingMode(mode);
+                        if (mode === "fixed") {
+                          const service = SERVICE_PRICES.find(
+                            (item) => item.key === selectedServiceKey,
+                          );
+                          if (service?.priceKobo != null) {
+                            setBillingAmountInput(
+                              formatNairaInput(
+                                String(service.priceKobo / 100),
+                              ),
+                            );
+                          }
+                        }
+                      }}
+                      disabled={!selectedSlotId}
+                    >
+                      <option value="fixed">Fixed price</option>
+                      <option value="custom">Custom amount</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label htmlFor="re_bill_amount" className="text-sm font-medium">
+                      Amount (NGN)
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      id="re_bill_amount"
+                      className="h-11 w-full rounded-xl border border-slate-200 px-3"
+                      value={billingAmountInput}
+                      readOnly={billingMode === "fixed"}
+                      onChange={(event) =>
+                        setBillingAmountInput(formatNairaInput(event.target.value))
+                      }
+                      placeholder="Enter amount in naira"
+                    />
+                    <p className="text-xs text-slate-500">
+                      Fixed prices are converted to kobo automatically.
+                    </p>
+                  </div>
+                </div>
               </div>
               <div className="flex items-end">
                 <Button
