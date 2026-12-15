@@ -18,7 +18,7 @@ const trustStats = [
   { value: "10,000+", label: "Sleep Assessments Completed" },
   { value: "100%", label: "Virtual Care (Zero Travel)" },
   { value: "36 States", label: "Nationwide Telehealth Access" },
-  { value: "Dual", label: "US & Nigeria Certified Rigor" },
+  { value: "Expert Care", label: "Board-Certified Specialists" },
 ];
 
 const highlights = [
@@ -112,7 +112,7 @@ export default function LandingHomePage() {
                 ))}
               </motion.div>
 
-              {/* Dual Action Buttons */}
+              {/* Primary Action Buttons */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -249,14 +249,17 @@ export default function LandingHomePage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
-            className="mt-16 pt-10 border-t border-emerald-800/60 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 w-full"
+            className="mt-16 grid w-full grid-cols-2 gap-3 border-t border-emerald-800/60 pt-8 md:grid-cols-4 md:gap-4"
           >
             {trustStats.map((stat, idx) => (
-              <div key={idx} className="flex flex-col items-center lg:items-start text-center lg:text-left">
-                <span className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
+              <div
+                key={idx}
+                className="flex min-h-28 flex-col items-center justify-center rounded-2xl border border-emerald-300/15 bg-white/[0.06] px-3 py-4 text-center shadow-sm backdrop-blur-sm md:min-h-32"
+              >
+                <span className="text-xl font-black tracking-tight text-white sm:text-2xl lg:text-3xl">
                   {stat.value}
                 </span>
-                <span className="text-xs sm:text-sm text-emerald-200/80 font-medium mt-1">
+                <span className="mt-2 max-w-40 text-xs font-medium leading-5 text-emerald-100/80 sm:text-sm">
                   {stat.label}
                 </span>
               </div>
