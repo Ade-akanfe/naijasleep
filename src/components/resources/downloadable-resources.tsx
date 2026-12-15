@@ -11,7 +11,7 @@ const downloadableResources = [
     desc: "A practical guide to building routines that promote restful, restorative sleep.",
   },
   {
-    doc: "/document/SWIT-STUDY-PRESLEEP.pdf",
+    doc: "/document/NAIJASLEEP-Sleep-Diary.pdf",
     text: "Home Sleep Study Pre-Sleep Questionnaire",
     desc: "Complete this form before your home sleep study for accurate results.",
   },
@@ -36,12 +36,12 @@ const downloadableResources = [
     desc: "Track your sleep patterns over time to help your care team spot trends.",
   },
   {
-    doc: "/document/SWIT-Epworth.pdf",
+    doc: "/document/SLEEP EPWORTH.pdf",
     text: "Epworth Sleepiness Scale",
     desc: "Measure your level of daytime sleepiness with this clinical assessment.",
   },
   {
-    doc: "/document/SWIT-STOP-BANG.pdf",
+    doc: "/document/SLEEP STOP BANG.pdf",
     text: "Stop Bang",
     desc: "A quick screening tool used to identify risk of obstructive sleep apnea.",
   },

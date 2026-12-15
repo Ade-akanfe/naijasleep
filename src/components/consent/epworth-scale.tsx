@@ -135,7 +135,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -165,6 +165,35 @@ export default function EpworthScale() {
     date: "",
   });
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const prefillSignOff = async () => {
+      const supabase = createClient();
+      const { data: auth } = await supabase.auth.getUser();
+      const user = auth?.user;
+      if (!user) return;
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      const fullName =
+        profile?.full_name ||
+        (typeof user.user_metadata?.full_name === "string"
+          ? user.user_metadata.full_name
+          : "");
+
+      setForm((current) => ({
+        ...current,
+        signature: current.signature || fullName,
+        date: current.date || new Date().toISOString().slice(0, 10),
+      }));
+    };
+
+    void prefillSignOff();
+  }, [setForm]);
 
   const handleChange = (name: string, value: string | number) => {
     setForm({ ...form, [name]: value });

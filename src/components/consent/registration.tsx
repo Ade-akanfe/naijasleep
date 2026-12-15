@@ -235,42 +235,19 @@ export default function RegistrationForm() {
     lastName: "",
     firstName: "",
     middleName: "",
-    ssn: "",
-    tdl: "",
     dob: "",
     age: "",
     sex: "",
     maritalStatus: "",
-    homePhone: "",
     cellPhone: "",
     workPhone: "",
     email: "",
     address1: "",
-    address2: "",
     city: "",
     state: "",
     zip: "",
-    race: "",
     ethnicity: "",
     advancedDirective: "",
-
-    // Employer
-    employerName: "",
-    employerTitle: "",
-    employerPhone: "",
-    employerAddress1: "",
-    employerAddress2: "",
-    employerCity: "",
-    employerState: "",
-    employerZip: "",
-
-    // Communication
-    communication: "",
-
-    // Emergency
-    emergencyName: "",
-    emergencyRelation: "",
-    emergencyPhone: "",
 
     // Referral
     referral: "",
@@ -280,39 +257,9 @@ export default function RegistrationForm() {
     pLastName: "",
     pFirstName: "",
     pMiddleName: "",
-    pSSN: "",
-    pTDL: "",
     pDOB: "",
     pAge: "",
-    pRelation: "",
-    pAddress1: "",
-    pAddress2: "",
-    pCity: "",
-    pState: "",
-    pZip: "",
-    pHomePhone: "",
-    pCellPhone: "",
-    pWorkPhone: "",
-    pEmployer: "",
-    pTitle: "",
     pInsurance: "",
-    pSubscriberID: "",
-    pGroupNo: "",
-
-    // Secondary Insurance
-    sLastName: "",
-    sFirstName: "",
-    sMiddleName: "",
-    sSSN: "",
-    sTDL: "",
-    sDOB: "",
-    sAge: "",
-    sRelation: "",
-    sEmployer: "",
-    sTitle: "",
-    sInsurance: "",
-    sSubscriberID: "",
-    sGroupNo: "",
 
     // Consent
     signature: "",
@@ -329,7 +276,7 @@ export default function RegistrationForm() {
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("full_name, email, phone, dob, address1, address2, city, state, zip")
+        .select("full_name, email, phone, dob, address1, city, state, zip")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -354,7 +301,6 @@ export default function RegistrationForm() {
         cellPhone: current.cellPhone || profile?.phone || "",
         email: current.email || profile?.email || user.email || "",
         address1: current.address1 || profile?.address1 || "",
-        address2: current.address2 || profile?.address2 || "",
         city: current.city || profile?.city || "",
         state: current.state || profile?.state || "",
         zip: current.zip || profile?.zip || "",
@@ -528,64 +474,26 @@ export default function RegistrationForm() {
 
       drawSection("Patient Information", [
         ["Full name", [formData.firstName, formData.middleName, formData.lastName].filter(Boolean).join(" ")],
-        ["Social Security number", formData.ssn],
-        ["TDL", formData.tdl],
         ["Date of birth", formData.dob],
         ["Age", formData.age],
         ["Sex", formData.sex],
         ["Marital status", formData.maritalStatus],
-        ["Phone numbers", `Home: ${formData.homePhone || "Not provided"} | Cell: ${formData.cellPhone || "Not provided"} | Work: ${formData.workPhone || "Not provided"}`],
+        ["Phone numbers", `Cell: ${formData.cellPhone || "Not provided"} | Work: ${formData.workPhone || "Not provided"}`],
         ["Email", formData.email],
-        ["Address", [formData.address1, formData.address2, formData.city, formData.state, formData.zip].filter(Boolean).join(", ")],
-        ["Race", formData.race],
+        ["Address", [formData.address1, formData.city, formData.state, formData.zip].filter(Boolean).join(", ")],
         ["Ethnicity", formData.ethnicity],
         ["Advanced directive", formData.advancedDirective],
       ]);
-
-      drawSection("Employer and Communication", [
-        ["Employer name", formData.employerName],
-        ["Professional title", formData.employerTitle],
-        ["Employer phone", formData.employerPhone],
-        ["Employer address", [formData.employerAddress1, formData.employerAddress2, formData.employerCity, formData.employerState, formData.employerZip].filter(Boolean).join(", ")],
-        ["Communication preference", formData.communication],
-      ]);
-
-      drawSection("Emergency Contact and Referral", [
-        ["Emergency contact name", formData.emergencyName],
-        ["Relationship", formData.emergencyRelation],
-        ["Emergency phone", formData.emergencyPhone],
+      drawSection("Referral", [
         ["Heard about us through", formData.referral],
         ["Referral details", formData.referralOther],
       ]);
 
-      drawSection("Primary Insurance", [
+      drawSection("HMO / Insurance Provider", [
         ["Policyholder name", [formData.pFirstName, formData.pMiddleName, formData.pLastName].filter(Boolean).join(" ")],
-        ["SSN", formData.pSSN],
-        ["TDL", formData.pTDL],
         ["Date of birth", formData.pDOB],
         ["Age", formData.pAge],
-        ["Relationship", formData.pRelation],
-        ["Address", [formData.pAddress1, formData.pAddress2, formData.pCity, formData.pState, formData.pZip].filter(Boolean).join(", ")],
-        ["Phone numbers", `Home: ${formData.pHomePhone || "Not provided"} | Cell: ${formData.pCellPhone || "Not provided"} | Work: ${formData.pWorkPhone || "Not provided"}`],
-        ["Employer", formData.pEmployer],
-        ["Title", formData.pTitle],
         ["Insurance name", formData.pInsurance],
-        ["Subscriber ID", formData.pSubscriberID],
-        ["Group number", formData.pGroupNo],
-      ]);
-
-      drawSection("Secondary Insurance", [
-        ["Policyholder name", [formData.sFirstName, formData.sMiddleName, formData.sLastName].filter(Boolean).join(" ")],
-        ["SSN", formData.sSSN],
-        ["TDL", formData.sTDL],
-        ["Date of birth", formData.sDOB],
-        ["Age", formData.sAge],
-        ["Relationship", formData.sRelation],
-        ["Employer", formData.sEmployer],
-        ["Title", formData.sTitle],
-        ["Insurance name", formData.sInsurance],
-        ["Subscriber ID", formData.sSubscriberID],
-        ["Group number", formData.sGroupNo],
       ]);
 
       drawSection("Consent and Signature", [
@@ -726,39 +634,7 @@ export default function RegistrationForm() {
         </div>
 
         {/* Personal Info */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
-          <div className="flex flex-col">
-            <Label
-              htmlFor="ssn"
-              className="mb-1 text-sm font-medium text-gray-700"
-            >
-              Social Security Number
-            </Label>
-            <Input
-              id="ssn"
-              name="ssn"
-              placeholder="Social Security Number"
-              value={formData.ssn}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <Label
-              htmlFor="tdl"
-              className="mb-1 text-sm font-medium text-gray-700"
-            >
-              TDL#
-            </Label>
-            <Input
-              id="tdl"
-              name="tdl"
-              placeholder="TDL#"
-              value={formData.tdl}
-              onChange={handleChange}
-            />
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
           <div className="flex flex-col">
             <Label
               htmlFor="dob"
@@ -828,23 +704,7 @@ export default function RegistrationForm() {
         </div>
 
         {/* Contact Info */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
-          <div className="flex flex-col">
-            <Label
-              htmlFor="homePhone"
-              className="mb-1 text-sm font-medium text-gray-700"
-            >
-              Home Phone
-            </Label>
-            <Input
-              id="homePhone"
-              name="homePhone"
-              placeholder="Home Phone"
-              value={formData.homePhone}
-              onChange={handleChange}
-            />
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
           <div className="flex flex-col">
             <Label
               htmlFor="cellPhone"
@@ -896,7 +756,7 @@ export default function RegistrationForm() {
         </div>
 
         {/* Address */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+        <div className="mt-3">
           <div className="flex flex-col">
             <Label
               htmlFor="address1"
@@ -909,22 +769,6 @@ export default function RegistrationForm() {
               name="address1"
               placeholder="Patient Address Line 1"
               value={formData.address1}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <Label
-              htmlFor="address2"
-              className="mb-1 text-sm font-medium text-gray-700"
-            >
-              Patient Address Line 2
-            </Label>
-            <Input
-              id="address2"
-              name="address2"
-              placeholder="Patient Address Line 2"
-              value={formData.address2}
               onChange={handleChange}
             />
           </div>
@@ -981,24 +825,8 @@ export default function RegistrationForm() {
           </div>
         </div>
 
-        {/* Race & Ethnicity */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-          <div className="flex flex-col">
-            <Label
-              htmlFor="race"
-              className="mb-1 text-sm font-medium text-gray-700"
-            >
-              Race
-            </Label>
-            <Input
-              id="race"
-              name="race"
-              placeholder="Race"
-              value={formData.race}
-              onChange={handleChange}
-            />
-          </div>
-
+        {/* Ethnicity */}
+        <div className="mt-3">
           <div className="flex flex-col">
             <Label
               htmlFor="ethnicity"
@@ -1035,102 +863,6 @@ export default function RegistrationForm() {
         </div>
       </section>
 
-      {/* Employer */}
-      <section>
-        <h3 className="font-semibold mb-2">Employer Information</h3>
-        <Input
-          name="employerName"
-          placeholder="Employer Name"
-          className="mt-2"
-          value={formData.employerName}
-          onChange={handleChange}
-        />
-        <Input
-          name="employerTitle"
-          placeholder="Professional Title"
-          className="mt-2"
-          value={formData.employerTitle}
-          onChange={handleChange}
-        />
-        <Input
-          name="employerPhone"
-          placeholder="Employer Phone"
-          className="mt-2"
-          value={formData.employerPhone}
-          onChange={handleChange}
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-          <Input
-            name="employerAddress1"
-            placeholder="Employer Address Line 1"
-            value={formData.employerAddress1}
-            onChange={handleChange}
-          />
-          <Input
-            name="employerAddress2"
-            placeholder="Employer Address Line 2"
-            value={formData.employerAddress2}
-            onChange={handleChange}
-          />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
-          <Input
-            name="employerCity"
-            placeholder="City"
-            value={formData.employerCity}
-            onChange={handleChange}
-          />
-          <Input
-            name="employerState"
-            placeholder="State"
-            value={formData.employerState}
-            onChange={handleChange}
-          />
-          <Input
-            name="employerZip"
-            placeholder="Zip"
-            value={formData.employerZip}
-            onChange={handleChange}
-          />
-        </div>
-      </section>
-
-      {/* Communication */}
-      <section>
-        <h3 className="font-semibold mb-2">Communication Preference</h3>
-        <Input
-          name="communication"
-          placeholder="Preferred Method (Phone, Email, etc.)"
-          value={formData.communication}
-          onChange={handleChange}
-        />
-      </section>
-
-      {/* Emergency Contact */}
-      <section>
-        <h3 className="font-semibold mb-2">Emergency Contact</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Input
-            name="emergencyName"
-            placeholder="Name"
-            value={formData.emergencyName}
-            onChange={handleChange}
-          />
-          <Input
-            name="emergencyRelation"
-            placeholder="Relationship to Patient"
-            value={formData.emergencyRelation}
-            onChange={handleChange}
-          />
-          <Input
-            name="emergencyPhone"
-            placeholder="Cell Phone"
-            value={formData.emergencyPhone}
-            onChange={handleChange}
-          />
-        </div>
-      </section>
-
       {/* Referral */}
       <section>
         <h3 className="font-semibold mb-2">How did you hear about us?</h3>
@@ -1157,9 +889,12 @@ export default function RegistrationForm() {
         />
       </section>
 
-      {/* Primary Insurance */}
+      {/* HMO / Insurance Provider */}
       <section>
-        <h3 className="font-semibold mb-2">Primary Insurance</h3>
+        <h3 className="font-semibold mb-2">HMO / Insurance Provider</h3>
+        <p className="mb-3 text-sm text-gray-600">
+          Please send a copy of your card to our office.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Input
             name="pLastName"
@@ -1180,19 +915,7 @@ export default function RegistrationForm() {
             onChange={handleChange}
           />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
-          <Input
-            name="pSSN"
-            placeholder="Social Security Number"
-            value={formData.pSSN}
-            onChange={handleChange}
-          />
-          <Input
-            name="pTDL"
-            placeholder="TDL#"
-            value={formData.pTDL}
-            onChange={handleChange}
-          />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
           <Input
             type="date"
             name="pDOB"
@@ -1200,203 +923,18 @@ export default function RegistrationForm() {
             value={formData.pDOB}
             onChange={handleChange}
           />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
           <Input
             name="pAge"
             placeholder="Age"
             value={formData.pAge}
             onChange={handleChange}
           />
-          <Input
-            name="pRelation"
-            placeholder="Primary Relationship to Insured"
-            value={formData.pRelation}
-            onChange={handleChange}
-          />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-          <Input
-            name="pAddress1"
-            placeholder="Patient Address Line 1"
-            value={formData.pAddress1}
-            onChange={handleChange}
-          />
-          <Input
-            name="pAddress2"
-            placeholder="Patient Address Line 2"
-            value={formData.pAddress2}
-            onChange={handleChange}
-          />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
-          <Input
-            name="pCity"
-            placeholder="City"
-            value={formData.pCity}
-            onChange={handleChange}
-          />
-          <Input
-            name="pState"
-            placeholder="State"
-            value={formData.pState}
-            onChange={handleChange}
-          />
-          <Input
-            name="pZip"
-            placeholder="Zip"
-            value={formData.pZip}
-            onChange={handleChange}
-          />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
-          <Input
-            name="pHomePhone"
-            placeholder="Home Phone"
-            value={formData.pHomePhone}
-            onChange={handleChange}
-          />
-          <Input
-            name="pCellPhone"
-            placeholder="Cell Phone"
-            value={formData.pCellPhone}
-            onChange={handleChange}
-          />
-          <Input
-            name="pWorkPhone"
-            placeholder="Work Phone"
-            value={formData.pWorkPhone}
-            onChange={handleChange}
-          />
-        </div>
-        <Input
-          name="pEmployer"
-          placeholder="Policyholder Employer"
-          className="mt-2"
-          value={formData.pEmployer}
-          onChange={handleChange}
-        />
-        <Input
-          name="pTitle"
-          placeholder="Professional Title"
-          className="mt-2"
-          value={formData.pTitle}
-          onChange={handleChange}
-        />
         <Input
           name="pInsurance"
-          placeholder="Primary Insurance Name"
+          placeholder="Insurance Provider Name"
           className="mt-2"
           value={formData.pInsurance}
-          onChange={handleChange}
-        />
-        <Input
-          name="pSubscriberID"
-          placeholder="Primary Subscriber ID"
-          className="mt-2"
-          value={formData.pSubscriberID}
-          onChange={handleChange}
-        />
-        <Input
-          name="pGroupNo"
-          placeholder="Primary Group No."
-          className="mt-2"
-          value={formData.pGroupNo}
-          onChange={handleChange}
-        />
-      </section>
-
-      {/* Secondary Insurance */}
-      <section>
-        <h3 className="font-semibold mb-2">Secondary Insurance</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Input
-            name="sLastName"
-            placeholder="Last Name"
-            value={formData.sLastName}
-            onChange={handleChange}
-          />
-          <Input
-            name="sFirstName"
-            placeholder="First Name"
-            value={formData.sFirstName}
-            onChange={handleChange}
-          />
-          <Input
-            name="sMiddleName"
-            placeholder="Middle Name / MI"
-            value={formData.sMiddleName}
-            onChange={handleChange}
-          />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
-          <Input
-            name="sSSN"
-            placeholder="Social Security Number"
-            value={formData.sSSN}
-            onChange={handleChange}
-          />
-          <Input
-            name="sTDL"
-            placeholder="TDL#"
-            value={formData.sTDL}
-            onChange={handleChange}
-          />
-          <Input
-            type="date"
-            name="sDOB"
-            placeholder="Date of Birth"
-            value={formData.sDOB}
-            onChange={handleChange}
-          />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-          <Input
-            name="sAge"
-            placeholder="Age"
-            value={formData.sAge}
-            onChange={handleChange}
-          />
-          <Input
-            name="sRelation"
-            placeholder="Secondary Relationship to Insured"
-            value={formData.sRelation}
-            onChange={handleChange}
-          />
-        </div>
-        <Input
-          name="sEmployer"
-          placeholder="Policyholder Employer"
-          className="mt-2"
-          value={formData.sEmployer}
-          onChange={handleChange}
-        />
-        <Input
-          name="sTitle"
-          placeholder="Professional Title"
-          className="mt-2"
-          value={formData.sTitle}
-          onChange={handleChange}
-        />
-        <Input
-          name="sInsurance"
-          placeholder="Secondary Insurance Name"
-          className="mt-2"
-          value={formData.sInsurance}
-          onChange={handleChange}
-        />
-        <Input
-          name="sSubscriberID"
-          placeholder="Secondary Subscriber ID"
-          className="mt-2"
-          value={formData.sSubscriberID}
-          onChange={handleChange}
-        />
-        <Input
-          name="sGroupNo"
-          placeholder="Secondary Group No."
-          className="mt-2"
-          value={formData.sGroupNo}
           onChange={handleChange}
         />
       </section>
@@ -1405,7 +943,14 @@ export default function RegistrationForm() {
       <section>
         <h3 className="font-semibold mb-2">Assignment and Release</h3>
         <p className="text-sm text-gray-700 leading-relaxed mb-2">
-          The above information is true to the best of my knowledge. ...
+          The above information is true to the best of my knowledge. I authorize
+          Center for Sleep and Wellness to file my medical claims to my HMO /
+          insurance provider and release medical information necessary to process
+          those claims. I authorize payment of medical benefits to Center for
+          Sleep and Wellness. I understand that I am financially responsible for
+          all charges whether or not they are paid or covered by my insurance.
+          I consent to treatment and authorize the use of this signature on
+          insurance submissions.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
           <Input

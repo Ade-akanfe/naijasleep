@@ -5,12 +5,14 @@ import Image from "next/image";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import ConsentFormNavigation from "./consent-form-navigation";
+import { useRouter } from "next/navigation";
 
 export default function InsuranceCardUpload() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -27,9 +29,8 @@ export default function InsuranceCardUpload() {
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setDragOver(false);
-    setLoading(true);
     const droppedFile = e.dataTransfer.files?.[0];
-    if (!droppedFile) return; // Do nothing if empty drop
+    if (!droppedFile) return;
 
     if (droppedFile.size <= 3 * 1024 * 1024) {
       setFile(droppedFile);
@@ -108,6 +109,7 @@ export default function InsuranceCardUpload() {
         toast.success(
           "Insurance card uploaded & profile updated successfully!"
         );
+        router.push("/dashboard/consents");
       }
     } catch (error) {
       toast.error("An unexpected error occurred. Please try again.");
@@ -178,17 +180,26 @@ export default function InsuranceCardUpload() {
       </div>
 
       {/* Submit button */}
-      <button
-        onClick={handleSubmit}
-        className={`w-full py-3 rounded-lg font-semibold transition mb-8 disabled:bg-emerald-400 ${
-          file
-            ? "bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
-            : "bg-gray-300 text-gray-600 cursor-not-allowed"
-        }`}
-        disabled={!file || loading}
-      >
-        {loading ? "Uploading..." : "Continue"}
-      </button>
+      <div className="grid gap-3 pb-8 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => router.push("/dashboard/consents")}
+          className="w-full rounded-lg border border-slate-300 bg-white py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          Continue without insurance
+        </button>
+        <button
+          onClick={handleSubmit}
+          className={`w-full py-3 rounded-lg font-semibold transition disabled:bg-emerald-400 ${
+            file
+              ? "bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
+              : "bg-gray-300 text-gray-600 cursor-not-allowed"
+          }`}
+          disabled={!file || loading}
+        >
+          {loading ? "Uploading..." : "Upload & continue"}
+        </button>
+      </div>
     </div>
   );
 }

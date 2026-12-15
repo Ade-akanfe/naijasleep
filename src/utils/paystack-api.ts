@@ -95,6 +95,7 @@ export function initializePaystackTransaction(input: {
   reference: string;
   callback_url: string;
   metadata: Record<string, string>;
+  channels?: string[];
 }) {
   return paystackRequest<{
     authorization_url: string;

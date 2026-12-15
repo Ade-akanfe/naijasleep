@@ -87,6 +87,7 @@ export async function POST(req: Request) {
         currency: "NGN",
         reference,
         callback_url: new URL("/account/cards", req.url).toString(),
+        channels: ["card"],
         metadata: {
           action: "card_authorization",
           transaction_id: transaction.id,

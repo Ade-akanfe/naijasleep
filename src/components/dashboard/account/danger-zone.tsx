@@ -2,6 +2,7 @@
 
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 
 export default function DangerZone() {
@@ -9,8 +10,13 @@ export default function DangerZone() {
   const supabase = createClient();
 
   const logout = async () => {
-    await supabase.auth.signOut();
-    router.push("/login");
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast.error("Unable to log out. Please try again.");
+      return;
+    }
+    router.replace("/auth");
+    router.refresh();
   };
 
   const deleteAccount = async () => {

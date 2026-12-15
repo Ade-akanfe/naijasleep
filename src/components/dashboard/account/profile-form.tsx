@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { createClient } from "@/utils/supabase/client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { UserProfile } from "./account";
 
@@ -24,6 +24,42 @@ export default function ProfileForm({ user }: { user: UserProfile }) {
   });
 
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      if (!user.id) return;
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("full_name,phone,dob,sex,language,address1,address2,city,state,zip")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Failed to load profile information:", error);
+        return;
+      }
+      if (!data) return;
+
+      const nameParts = (data.full_name || "").trim().split(/\s+/);
+      setFormData((current) => ({
+        ...current,
+        firstName: nameParts[0] || current.firstName,
+        lastName: nameParts.length > 1 ? nameParts.slice(1).join(" ") : current.lastName,
+        phone: data.phone || current.phone,
+        dob: data.dob || current.dob,
+        sex: data.sex || current.sex,
+        language: data.language || current.language,
+        address1: data.address1 || current.address1,
+        address2: data.address2 || current.address2,
+        city: data.city || current.city,
+        state: data.state || current.state,
+        zip: data.zip || current.zip,
+      }));
+    };
+
+    void loadProfile();
+  }, [supabase, user.id]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>

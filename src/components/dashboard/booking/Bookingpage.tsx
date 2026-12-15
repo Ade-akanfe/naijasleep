@@ -149,7 +149,7 @@ export default function BookingPageComponent() {
     const { data, error: profileError } = await supabase
       .from("profiles")
       .select(
-        "id,full_name, phone, language, state, city, address1, email,hippa_pdf,sleep_bang_pdf,sleep_auth_pdf,sleep_epworth_pdf,sleep_history_questionnaire_pdf,registration_pdf,consent_pdf,insurance_card",
+        "id,full_name, phone, language, state, city, address1, email,hippa_pdf,sleep_bang_pdf,sleep_auth_pdf,sleep_epworth_pdf,sleep_history_questionnaire_pdf,registration_pdf,consent_pdf",
       )
       .eq("id", user)
       .single();
@@ -163,13 +163,6 @@ export default function BookingPageComponent() {
     }
 
     const requiredFields = [
-      "full_name",
-      "phone",
-      "language",
-      "state",
-      "city",
-      "address1",
-      "email",
       "hippa_pdf",
       "sleep_bang_pdf",
       "sleep_auth_pdf",
@@ -185,7 +178,7 @@ export default function BookingPageComponent() {
 
     if (incomplete) {
       toast.error(
-        "Please complete your profile before booking an appointment.",
+        "Please complete the required consent forms before booking.",
       );
       return;
     }
@@ -265,10 +258,14 @@ export default function BookingPageComponent() {
 
     if (!response.ok) {
       const result = await response.json();
-      toast.error(result.message || "Something went wrong");
+      toast.success("Your booking was successful.");
+      toast.warning(
+        result.message ||
+          "Your booking was saved, but the confirmation email could not be sent.",
+      );
+    } else {
+      toast.success("Your booking was successful! Confirmation emails sent.");
     }
-
-    toast.success("Your booking was successful!");
     setIsBooking(false);
   };
 

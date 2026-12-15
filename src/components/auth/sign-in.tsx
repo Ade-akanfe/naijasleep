@@ -96,7 +96,7 @@ export default function SignInPage() {
 
           <div className="relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
-              <span>ðŸ‡³ðŸ‡¬</span>
+              {/* <span>ðŸ‡³ðŸ‡¬</span> */}
               <span>Patient Portal</span>
             </div>
 

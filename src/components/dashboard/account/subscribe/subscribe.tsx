@@ -25,10 +25,8 @@ const plans = [
 
 export default function PremiumPage() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
 
-  const handleSelect = (title: string) => {
-    setSelectedPlan(title);
+  const handleSelect = () => {
     setModalOpen(true);
   };
 
@@ -46,14 +44,13 @@ export default function PremiumPage() {
             key={plan.title}
             title={plan.title}
             description={plan.description}
-            onSelect={() => handleSelect(plan.title)}
+            onSelect={handleSelect}
           />
         ))}
       </div>
       <PaymentModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        selectedPlan={selectedPlan}
       />
     </div>
   );

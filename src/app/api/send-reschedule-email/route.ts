@@ -23,7 +23,8 @@ const SwitchWords = (type: string) => {
   }
 };
 
-const resend = new Resend(process.env.RESEND_API_KEY!);
+const resendApiKey = process.env.RESEND_API_KEY;
+const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 function generateGoogleCalendarLink(
   title: string,
@@ -75,6 +76,13 @@ function generateICSFile(
 }
 export async function POST(req: Request) {
   try {
+    if (!resend) {
+      return NextResponse.json(
+        { message: "Email service is not configured" },
+        { status: 500 }
+      );
+    }
+
     const { id, message } = await req.json();
 
     if (!id)
@@ -164,7 +172,7 @@ export async function POST(req: Request) {
     );
 
     // Send emails
-    await Promise.all([
+    const [adminResult, clientResult] = await Promise.all([
       resend.emails.send({
         from: EMAIL_FROM,
         to: adminRes.data.email,
@@ -190,6 +198,19 @@ export async function POST(req: Request) {
         ],
       }),
     ]);
+
+    const adminError = "error" in adminResult ? adminResult.error : null;
+    const clientError = "error" in clientResult ? clientResult.error : null;
+    if (adminError || clientError) {
+      console.error("Reschedule email delivery failed:", {
+        adminError,
+        clientError,
+      });
+      return NextResponse.json(
+        { message: "The reschedule was saved, but confirmation emails could not be delivered." },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ message: "Emails sent" });
   } catch (err: unknown) {

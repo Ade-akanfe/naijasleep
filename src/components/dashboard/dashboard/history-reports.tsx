@@ -20,7 +20,7 @@ export default function HistoryReports({ userId }: { userId?: string }) {
         .from("calendar_slots")
         .select("*")
         .eq("booked_by", userId)
-        .gt("end_time", new Date().toISOString()) // past events
+        .lt("end_time", new Date().toISOString())
         .order("start_time", { ascending: true })
         .limit(50);
       setPast(data ?? []);
@@ -31,7 +31,11 @@ export default function HistoryReports({ userId }: { userId?: string }) {
 
   const downloadReport = async (p: PastAppointment) => {
     try {
-      generatePDFReport(p);
+      if (p.report_url) {
+        window.open(p.report_url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      await generatePDFReport(p);
     } catch (error) {
       console.log(error);
     }

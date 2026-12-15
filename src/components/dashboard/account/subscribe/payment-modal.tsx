@@ -9,19 +9,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
+import { CreditCard } from "lucide-react";
 
 interface PaymentModalProps {
   open: boolean;
   onClose: () => void;
-  selectedPlan: string | null;
 }
 
 export function PaymentModal({
   open,
   onClose,
-  selectedPlan,
 }: PaymentModalProps) {
-  const [method, setMethod] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const supabase = createClient();
@@ -36,33 +34,20 @@ export function PaymentModal({
   }, []);
 
   const handleCheckout = async () => {
-    if (!method) return;
     setLoading(true);
     let redirecting = false;
 
     try {
-      let endpoint = "";
-      if (method === "Paystack") {
-        endpoint = "/api/paystack/checkout";
-      } else if (method === "PayPal") {
-        endpoint = "/api/paypal/checkout";
-      } else {
-        alert("Manual payment not yet implemented.");
-        return;
-      }
-
       if (!userEmail) {
         throw new Error("User email not found. Please log in again.");
       }
 
-      const res = await fetch(endpoint, {
+      const res = await fetch("/api/paystack/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: userEmail,
-          ...(method === "Paystack"
-            ? { idempotencyKey: crypto.randomUUID() }
-            : {}),
+          idempotencyKey: crypto.randomUUID(),
         }),
       });
 
@@ -86,33 +71,19 @@ export function PaymentModal({
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="space-y-4">
         <DialogHeader>
-          <DialogTitle>Link Payment Method</DialogTitle>
+          <DialogTitle>Link a Card</DialogTitle>
         </DialogHeader>
-        <div className="space-y-2">
-          <Button
-            variant={method === "Paystack" ? "default" : "outline"}
-            onClick={() => setMethod("Paystack")}
-            disabled={loading}
-          >
-            Paystack (Naira)
-          </Button>
-          <Button
-            variant={method === "PayPal" ? "default" : "outline"}
-            onClick={() => setMethod("PayPal")}
-            disabled={loading}
-          >
-            PayPal
-          </Button>
-          <Button
-            variant={method === "Manual" ? "default" : "outline"}
-            onClick={() => setMethod("Manual")}
-            disabled={loading}
-          >
-            Manual
-          </Button>
+        <div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-emerald-700 shadow-sm">
+            <CreditCard className="h-5 w-5" />
+          </span>
+          <div>
+            <p className="font-bold text-slate-900">Debit or credit card</p>
+            <p className="text-xs text-slate-500">Card payment only</p>
+          </div>
         </div>
         <Button
-          disabled={!method || loading}
+          disabled={loading}
           onClick={handleCheckout}
           className="w-full bg-emerald-600 hover:bg-emerald-700"
         >

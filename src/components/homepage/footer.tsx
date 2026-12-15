@@ -29,7 +29,7 @@ const Footer = () => {
           <form className="mt-2 flex flex-col gap-3 sm:flex-row">
             <input
               type="email"
-              placeholder="Type your emailâ€¦"
+              placeholder="Type your email"
               className="w-full flex-grow rounded-full bg-white px-4 py-3 text-sm text-gray-900 placeholder-gray-500 transition focus:outline-none focus:ring-2 focus:ring-emerald-300"
             />
             <button
@@ -78,7 +78,7 @@ const Footer = () => {
       </div>
 
       <div className="mx-auto mt-6 w-full max-w-7xl border-t border-gray-700 py-5 text-center text-sm text-gray-500">
-        Â© {new Date().getFullYear()} Center for Sleep and Wellness. All rights
+        © {new Date().getFullYear()} Center for Sleep and Wellness. All rights
         reserved.
       </div>
     </footer>

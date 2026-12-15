@@ -19,13 +19,16 @@ const generatePDFReport = async (appt: PastAppointment) => {
   // Company Info & Logo
   const companyName = "Center for Sleep and Wellness Limited";
   const companyEmail = "naijasleep16@gmail.com";
-  const logoUrl = "/images/logo.jpg";
+  const logoUrl = "/naijasleep-logo.png";
 
   try {
     const img = new Image();
     img.src = logoUrl;
-    await new Promise((res) => (img.onload = res));
-    doc.addImage(img, "JPG", 14, 10, 30, 30);
+    await new Promise((resolve, reject) => {
+      img.onload = () => resolve(true);
+      img.onerror = () => reject(new Error("Logo could not be loaded"));
+    });
+    doc.addImage(img, "PNG", 14, 10, 30, 30);
   } catch {
     console.warn("Logo not loaded.");
   }
@@ -61,7 +64,12 @@ const generatePDFReport = async (appt: PastAppointment) => {
       ["End Time", new Date(appt.end_time).toLocaleString()],
       [
         "Amount Billed",
-        appt.amount_billed ? `$${(appt.amount_billed / 100).toFixed(2)}` : "—",
+        appt.amount_billed
+          ? `₦${(appt.amount_billed / 100).toLocaleString("en-NG", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}`
+          : "—",
       ],
       ["Status", appt.completed ? "✅ Completed" : "❌ Pending"],
       ["Notes", appt.client_message || "—"],

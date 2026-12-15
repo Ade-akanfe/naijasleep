@@ -173,7 +173,6 @@ export default function SleepHistoryForm() {
       drawSection("Patient Information", [
         ["Full name", [form.firstName, form.middleName, form.lastName].filter(Boolean).join(" ")],
         ["Date of birth", form.dob],
-        ["Medical record number", form.mrn],
       ]);
 
       drawSection("Snoring and Daytime Sleepiness", [
@@ -185,6 +184,7 @@ export default function SleepHistoryForm() {
         ["Snore in a chair?", form.snoreChair],
         ["Disturbs others?", `${form.snoreDisturb || ""}${form.snoreDisturbWho ? ` — ${form.snoreDisturbWho}` : ""}`],
         ["Anyone noticed breathing stops?", form.snoreApnea],
+        ["Gasp or choke while sleeping?", form.snoreGasp],
         ["Dry mouth or headaches?", `${form.dryMouth || ""}${form.headaches ? ` — Headaches: ${form.headaches}` : ""}`],
         ["Sleepy during the daytime?", form.daytimeSleepy],
         ["Days per week", form.sleepyDaysPerWeek],
@@ -223,17 +223,14 @@ export default function SleepHistoryForm() {
         ["What relieves nightmares?", form.nightmaresRelief],
         ["Nightmare frequency", form.nightmaresFrequency],
         ["Interfere with sleep?", form.nightmaresInterfere],
-        ["Weekday bedtime", form.weekdayBedtime],
-        ["Weekend bedtime", form.weekendBedtime],
-        ["Weekday wake-up", form.weekdayWakeup],
-        ["Weekend wake-up", form.weekendWakeup],
+        ["Bedtime", form.bedtime],
+        ["Wake-up time", form.wakeup],
         ["Minutes to fall asleep", form.sleepLatencyMinutes],
         ["Wake during the night?", `${form.wakeAtNight || ""}${form.wakeTimesPerNight ? ` — ${form.wakeTimesPerNight} times` : ""}`],
         ["Fall asleep again easily?", form.fallBackAsleep],
         ["Work hours", form.workHours],
         ["How do you occupy your day?", form.occupyDay],
         ["Evening activities", form.eveningActivities],
-        ["Night or rotating shifts?", form.shiftWork],
         ["Family sleep disorder?", form.familySleepProblems],
         ["Family member and disorder", form.familySleepProblemsType],
         ["Patient signature", form.signature],
@@ -327,7 +324,7 @@ export default function SleepHistoryForm() {
 
       {/* Patient Info */}
       {/* Patient Info */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-5 text-sm">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-5 text-sm">
         {/* First Name */}
         <div className="flex flex-col">
           <label className="text-sm font-medium text-gray-700 mb-1">
@@ -380,16 +377,6 @@ export default function SleepHistoryForm() {
           />
         </div>
 
-        {/* MRN */}
-        <div className="flex flex-col col-span-2 md:col-span-1">
-          <label className="text-sm font-medium text-gray-700 mb-1">MRN</label>
-          <input
-            type="text"
-            value={form.mrn || ""}
-            onChange={(e) => handleChange("mrn", e.target.value)}
-            className="border-b-2 border-black focus:outline-none active:outline-none p-1"
-          />
-        </div>
       </div>
 
       {/* Example Question 1 */}
@@ -601,6 +588,33 @@ export default function SleepHistoryForm() {
             </label>
           </div>
         </div>
+
+        {/* h */}
+        <div>
+          <p>h. Do you gasp or choke while you sleep?</p>
+          <div className="flex space-x-4">
+            <label>
+              <input
+                type="radio"
+                name="snoreGasp"
+                value="Yes"
+                checked={form.snoreGasp === "Yes"}
+                onChange={(e) => handleChange("snoreGasp", e.target.value)}
+              />{" "}
+              Yes
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="snoreGasp"
+                value="No"
+                checked={form.snoreGasp === "No"}
+                onChange={(e) => handleChange("snoreGasp", e.target.value)}
+              />{" "}
+              No
+            </label>
+          </div>
+        </div>
       </div>
 
       {/* Example question 2 */}
@@ -806,7 +820,7 @@ export default function SleepHistoryForm() {
             />
           </div>
           <div className="w-full">
-            How long do they last?
+            How long do they last? (minutes)
             <input
               type="number"
               className="border-b-2 border-black  active:outline-none focus:outline-none w-20 p-1"
@@ -1199,51 +1213,27 @@ export default function SleepHistoryForm() {
 
         <div className="pl-6 mt-4 space-y-4">
           {/* a. Bedtime */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col">
-              <label className="text-sm mb-1">
-                a. What is your bedtime? (Weekdays)
-              </label>
-              <input
-                type="time"
-                onChange={(e) => handleChange("weekdayBedtime", e.target.value)}
-                className="border-b-2 border-black focus:outline-none active:outline-none p-1"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-sm mb-1">
-                a. What is your bedtime? (Weekends)
-              </label>
-              <input
-                type="time"
-                onChange={(e) => handleChange("weekendBedtime", e.target.value)}
-                className="border-b-2 border-black focus:outline-none active:outline-none p-1"
-              />
-            </div>
+          <div>
+            <label className="text-sm mb-1 block">a. What is your bedtime?</label>
+            <input
+              type="time"
+              value={form.bedtime || ""}
+              onChange={(e) => handleChange("bedtime", e.target.value)}
+              className="border-b-2 border-black focus:outline-none active:outline-none p-1"
+            />
           </div>
 
           {/* b. Wake-up time */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col">
-              <label className="text-sm mb-1">
-                b. What time do you get up for the day? (Weekdays)
-              </label>
-              <input
-                type="time"
-                onChange={(e) => handleChange("weekdayWakeup", e.target.value)}
-                className="border-b-2 border-black focus:outline-none active:outline-none p-1"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-sm mb-1">
-                b. What time do you get up for the day? (Weekends)
-              </label>
-              <input
-                type="time"
-                onChange={(e) => handleChange("weekendWakeup", e.target.value)}
-                className="border-b-2 border-black focus:outline-none active:outline-none p-1"
-              />
-            </div>
+          <div>
+            <label className="text-sm mb-1 block">
+              b. What time do you get up for the day?
+            </label>
+            <input
+              type="time"
+              value={form.wakeup || ""}
+              onChange={(e) => handleChange("wakeup", e.target.value)}
+              className="border-b-2 border-black focus:outline-none active:outline-none p-1"
+            />
           </div>
 
           {/* c. Sleep latency */}
@@ -1379,32 +1369,6 @@ export default function SleepHistoryForm() {
             />
           </div>
 
-          {/* optional: shift work */}
-          <div>
-            <label className="text-sm mb-1 block">
-              Do you work shifts (night/rotating)?
-            </label>
-            <div className="flex items-center gap-6">
-              <label>
-                <input
-                  type="radio"
-                  name="shiftWork"
-                  value="Yes"
-                  onChange={(e) => handleChange("shiftWork", e.target.value)}
-                />{" "}
-                Yes
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="shiftWork"
-                  value="No"
-                  onChange={(e) => handleChange("shiftWork", e.target.value)}
-                />{" "}
-                No
-              </label>
-            </div>
-          </div>
         </div>
       </div>
 
