@@ -124,7 +124,7 @@ export async function POST(req: Request) {
     if (clientRes.error || !clientRes.data?.email)
       throw new Error("Failed to fetch client info");
 
-    const timeZone = "America/Chicago";
+    const timeZone = "Africa/Lagos";
     const zoned = toZonedTime(start_time, timeZone);
     const date = format(zoned, "yyyy-MM-dd", { timeZone });
     const time = format(zoned, "hh:mm a", { timeZone });

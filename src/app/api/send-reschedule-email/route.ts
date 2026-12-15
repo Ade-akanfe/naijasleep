@@ -30,7 +30,7 @@ function generateGoogleCalendarLink(
   title: string,
   startISO: string,
   endISO: string,
-  details: string
+  details: string,
 ) {
   const start = format(new Date(startISO), "yyyyMMdd'T'HHmmss'Z'");
   const end = format(new Date(endISO), "yyyyMMdd'T'HHmmss'Z'");
@@ -44,7 +44,7 @@ function generateICSFile(
   startISO: string,
   endISO: string,
   details: string,
-  location: string
+  location: string,
 ) {
   const startDate = new Date(startISO);
   const endDate = new Date(endISO);
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     if (!resend) {
       return NextResponse.json(
         { message: "Email service is not configured" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -88,7 +88,7 @@ export async function POST(req: Request) {
     if (!id)
       return NextResponse.json(
         { message: "Missing booking ID" },
-        { status: 400 }
+        { status: 400 },
       );
 
     const supabase = await createSupabaseServerClient();
@@ -102,7 +102,7 @@ export async function POST(req: Request) {
     if (bookingError || !booking)
       return NextResponse.json(
         { message: "Booking not found" },
-        { status: 404 }
+        { status: 404 },
       );
 
     const { booked_by, admin_id, start_time, end_time, clinic_type } = booking;
@@ -125,7 +125,7 @@ export async function POST(req: Request) {
     if (clientRes.error || !clientRes.data?.email)
       throw new Error("Failed to fetch client info");
 
-    const timeZone = "America/Chicago";
+    const timeZone = "Africa/Lagos";
     const zoned = toZonedTime(start_time, timeZone);
     const date = format(zoned, "yyyy-MM-dd", { timeZone });
     const time = format(zoned, "hh:mm a", { timeZone });
@@ -134,7 +134,7 @@ export async function POST(req: Request) {
       "Appointment at Center for Sleep and Wellness",
       start_time,
       end_time,
-      `Your appointment with Center for Sleep and Wellness (${SwitchWords(clinic_type)})`
+      `Your appointment with Center for Sleep and Wellness (${SwitchWords(clinic_type)})`,
     );
 
     const icsFile = generateICSFile(
@@ -142,7 +142,7 @@ export async function POST(req: Request) {
       start_time,
       end_time,
       `Your appointment with Center for Sleep and Wellness (${SwitchWords(clinic_type)})`,
-      "Center for Sleep and Wellness"
+      "Center for Sleep and Wellness",
     );
 
     // Render admin email
@@ -156,8 +156,8 @@ export async function POST(req: Request) {
         clientMessage: message || "",
         googleCalendarUrl,
         phone: clientRes.data.phone,
-        clinic_type:SwitchWords(clinic_type)
-      })
+        clinic_type: SwitchWords(clinic_type),
+      }),
     );
 
     // Render client email
@@ -167,14 +167,14 @@ export async function POST(req: Request) {
         appointmentDate: date,
         appointmentTime: time,
         googleCalendarUrl,
-        clinic_type:SwitchWords(clinic_type)
-      })
+        clinic_type: SwitchWords(clinic_type),
+      }),
     );
 
     // Send emails
     const [adminResult, clientResult] = await Promise.all([
       resend.emails.send({
-        from: EMAIL_FROM,
+        from: "admin@naijasleep.com",
         to: adminRes.data.email,
         subject: "Appointment Reschedule Booking",
         html: adminEmailHtml,
@@ -186,7 +186,7 @@ export async function POST(req: Request) {
         ],
       }),
       resend.emails.send({
-        from: EMAIL_FROM,
+        from: "admin@naijasleep.com",
         to: clientRes.data.email,
         subject: "Appointment Reschedule Confirmation",
         html: clientEmailHtml,
@@ -207,8 +207,11 @@ export async function POST(req: Request) {
         clientError,
       });
       return NextResponse.json(
-        { message: "The reschedule was saved, but confirmation emails could not be delivered." },
-        { status: 502 }
+        {
+          message:
+            "The reschedule was saved, but confirmation emails could not be delivered.",
+        },
+        { status: 502 },
       );
     }
 
@@ -219,4 +222,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ message }, { status: 500 });
   }
 }
-

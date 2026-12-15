@@ -1,6 +1,7 @@
 import { render } from "@react-email/render";
 import { Resend } from "resend";
 import BillingConfirmationEmail from "@/emails/billing-email";
+import CardAddedEmail from "@/emails/card-added-email";
 import { EMAIL_FROM } from "@/utils/email";
 import {
   PaystackApiError,
@@ -86,6 +87,53 @@ async function sendDebitConfirmationEmail(
     html,
   });
 
+  if (error) throw error;
+}
+
+async function sendCardAddedEmail(
+  supabase: ServiceClient,
+  transaction: PaymentRecord,
+  paymentMethodId: string,
+) {
+  const resendApiKey = process.env.RESEND_API_KEY;
+  if (!resendApiKey) {
+    throw new Error("RESEND_API_KEY is not configured");
+  }
+
+  const [{ data: customer, error: customerError }, { data: card, error: cardError }] =
+    await Promise.all([
+      supabase
+        .from("profiles")
+        .select("email,full_name")
+        .eq("id", transaction.user_id)
+        .maybeSingle(),
+      supabase
+        .from("payment_methods")
+        .select("brand,card_type,last4")
+        .eq("id", paymentMethodId)
+        .eq("user_id", transaction.user_id)
+        .maybeSingle(),
+    ]);
+
+  if (customerError || cardError || !customer?.email || !card?.last4) {
+    throw customerError || cardError || new Error("Card confirmation details unavailable");
+  }
+
+  const html = await render(
+    CardAddedEmail({
+      fullName: customer.full_name || "there",
+      brand: card.brand || card.card_type,
+      last4: card.last4,
+      dashboardUrl: "https://www.naijasleep.com/account/cards",
+    }),
+  );
+
+  const { error } = await new Resend(resendApiKey).emails.send({
+    from: EMAIL_FROM,
+    to: customer.email,
+    subject: "Card Added Successfully - ₦50 Authorization",
+    html,
+  });
   if (error) throw error;
 }
 
@@ -390,6 +438,17 @@ export async function verifyAndFinalizePayment(
       await sendDebitConfirmationEmail(supabase, transaction);
     } catch (error) {
       console.error("Payment succeeded but debit confirmation email failed:", {
+        transactionId: transaction.id,
+        error,
+      });
+    }
+  }
+
+  if (newlySuccessful && transaction.kind === "authorization" && paymentMethodId) {
+    try {
+      await sendCardAddedEmail(supabase, transaction, paymentMethodId);
+    } catch (error) {
+      console.error("Card was saved but card confirmation email failed:", {
         transactionId: transaction.id,
         error,
       });

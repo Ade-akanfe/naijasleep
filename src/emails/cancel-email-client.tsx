@@ -34,28 +34,24 @@ export default function ClientCancellationEmail({
       <Head />
       <Body
         style={{
+          margin: 0,
           fontFamily: "Arial, sans-serif",
-          backgroundColor: "#f4f4f4",
-          padding: "20px",
+          backgroundColor: "#f1f5f9",
         }}
       >
         <Container
           style={{
             backgroundColor: "#fff",
-            padding: "24px",
-            borderRadius: "8px",
+            borderRadius: "18px",
+            border: "1px solid #e2e8f0",
+            overflow: "hidden",
           }}
         >
-          <Img
-            src="https://www.naijasleep.com/naijasleep-logo.png"
-            alt="Center for Sleep and Wellness Limited logo"
-            width="150"
-            style={{ height: "auto" }}
-          />
-          <Hr />
-          <Text style={{ fontSize: "18px", fontWeight: "bold", color: "#333" }}>
-            Your Booking Has Been Cancelled
-          </Text>
+          <div style={{ backgroundColor: "#7f1d1d", padding: "28px 32px", textAlign: "center" }}>
+            <Img src="https://www.naijasleep.com/naijasleep-logo.png" alt="Center for Sleep and Wellness" width="140" style={{ margin: "0 auto 14px" }} />
+            <Text style={{ margin: 0, color: "#ffffff", fontSize: "24px", fontWeight: "700" }}>Appointment cancelled</Text>
+          </div>
+          <div style={{ padding: "32px" }}>
 
           <Text>
             Hi {clientName},
@@ -64,13 +60,10 @@ export default function ClientCancellationEmail({
             details of the cancelled booking:
           </Text>
 
-          <Text>
-            <strong>Date:</strong> {appointmentDate}
-            <br />
-            <strong>Time:</strong> {appointmentTime}
-            <br />
-            <strong>Phone:</strong> {phone || "N/A"}
-          </Text>
+          <div style={{ backgroundColor: "#fef2f2", border: "1px solid #fecaca", borderRadius: "12px", padding: "18px", margin: "20px 0" }}>
+            <Text style={{ margin: "0 0 8px", color: "#475569" }}><strong>Date:</strong> {appointmentDate}</Text>
+            <Text style={{ margin: 0, color: "#475569" }}><strong>Time:</strong> {appointmentTime}</Text>
+          </div>
 
           {clientMessage && (
             <Text>
@@ -95,7 +88,7 @@ export default function ClientCancellationEmail({
             <Button
               href={rescheduleUrl}
               style={{
-                backgroundColor: "#6b46c1",
+                backgroundColor: "#047857",
                 color: "#fff",
                 padding: "12px 20px",
                 borderRadius: "6px",
@@ -113,6 +106,7 @@ export default function ClientCancellationEmail({
           <Text style={{ fontSize: "12px", color: "#888" }}>
             Center for Sleep and Wellness Limited © {new Date().getFullYear()}
           </Text>
+          </div>
         </Container>
       </Body>
     </Html>

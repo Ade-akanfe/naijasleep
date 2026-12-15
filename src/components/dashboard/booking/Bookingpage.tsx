@@ -464,7 +464,7 @@ export default function BookingPageComponent() {
             )}
 
             <Button
-              className="mt-5 h-11 w-full bg-emerald-700 text-sm font-bold text-white hover:bg-emerald-800 disabled:bg-slate-300"
+              className="mt-5 h-11 w-full bg-sky-600 text-sm font-bold text-white hover:bg-sky-700 disabled:bg-slate-300"
               disabled={
                 !selectedDate ||
                 !selectedTime ||

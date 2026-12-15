@@ -208,7 +208,7 @@ export default function ClientAppointments() {
         </div>
         <Link
           href="/bookings"
-          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-sky-600 px-5 text-sm font-bold text-white shadow-sm transition hover:bg-sky-700"
         >
           Book appointment
         </Link>
@@ -227,7 +227,7 @@ export default function ClientAppointments() {
           </p>
           <Link
             href="/bookings"
-            className="mt-5 inline-flex rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white"
+            className="mt-5 inline-flex rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-sky-700"
           >
             View available bookings
           </Link>

@@ -50,27 +50,6 @@ export default function ClientDashboardHome() {
     fetchProfile();
   }, [supabase]);
 
-  // profile completeness
-  const profileFields = [
-    "full_name",
-    "email",
-    "dob",
-    "phone",
-    "sex",
-    "language",
-    "address1",
-    "zip",
-    "state",
-    "city",
-  ];
-  const filledFields = profileFields.filter(
-    (field) => profile && profile[field as keyof Profile]
-  ).length;
-  const completeness =
-    profileFields.length > 0
-      ? Math.round((filledFields / profileFields.length) * 100)
-      : 0;
-
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[30vh]">
@@ -102,16 +81,6 @@ export default function ClientDashboardHome() {
               </div>
             </div>
             <div className="w-full sm:w-52">
-              <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="text-emerald-100/75">Profile complete</span>
-                <span className="font-bold text-white">{completeness}%</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="h-full rounded-full bg-emerald-400 transition-all"
-                  style={{ width: `${completeness}%` }}
-                />
-              </div>
               <Button
                 variant="outline"
                 size="sm"

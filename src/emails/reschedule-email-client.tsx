@@ -28,51 +28,37 @@ export default function ClientBookingEmail({
     <Html>
       <Head />
       <Body
-        style={{
-          fontFamily: "Arial, sans-serif",
-          backgroundColor: "#f4f4f4",
-          padding: "20px",
-        }}
+        style={{ margin: 0, backgroundColor: "#f1f5f9", fontFamily: "Arial, sans-serif" }}
       >
         <Container
           style={{
             backgroundColor: "#fff",
-            padding: "24px",
-            borderRadius: "8px",
+            borderRadius: "18px",
             maxWidth: "600px",
+            border: "1px solid #e2e8f0",
+            overflow: "hidden",
           }}
         >
-          <Img
-            src="https://www.naijasleep.com/naijasleep-logo.png"
-            alt="Center for Sleep and Wellness Limited logo"
-            width="150"
-          />
-
-          <Hr />
-
-          <Text style={{ fontSize: "18px", fontWeight: "bold", color: "#333" }}>
-            Your Appointment Reschedule is Confirmed
-          </Text>
-
-          <Text style={{ fontSize: "16px", color: "#555" }}>
+          <div style={{ backgroundColor: "#064e3b", padding: "28px 32px", textAlign: "center" }}>
+            <Img src="https://www.naijasleep.com/naijasleep-logo.png" alt="Center for Sleep and Wellness" width="140" style={{ margin: "0 auto 14px" }} />
+            <Text style={{ margin: 0, color: "#ffffff", fontSize: "24px", fontWeight: "700" }}>Appointment rescheduled</Text>
+          </div>
+          <div style={{ padding: "32px" }}>
+          <Text style={{ fontSize: "16px", color: "#334155" }}>
             Hi {clientName},
             <br />
-            Thank you for rescheduling your booking with Center for Sleep and
-            Wellness Limited. We’ve reserved your slot as follows:
+            Your new appointment details are confirmed below.
           </Text>
-
-          <Text>
-            <strong>Date:</strong> {appointmentDate}
-            <br />
-            <strong>Time:</strong> {appointmentTime}
-            <br />
-            <strong>Clinic Type:</strong> {clinic_type}
-          </Text>
+          <div style={{ backgroundColor: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: "12px", padding: "18px", margin: "20px 0" }}>
+            <Text style={{ margin: "0 0 8px", color: "#475569" }}><strong>New date:</strong> {appointmentDate}</Text>
+            <Text style={{ margin: "0 0 8px", color: "#475569" }}><strong>New time:</strong> {appointmentTime}</Text>
+            <Text style={{ margin: 0, color: "#475569" }}><strong>Visit:</strong> {clinic_type}</Text>
+          </div>
 
           <Button
             href={googleCalendarUrl}
             style={{
-              backgroundColor: "#6b46c1",
+              backgroundColor: "#047857",
               color: "#fff",
               padding: "12px 20px",
               borderRadius: "6px",
@@ -91,8 +77,9 @@ export default function ClientBookingEmail({
 
           <Hr />
           <Text style={{ fontSize: "12px", color: "#888" }}>
-            Center for Sleep and Wellness Limited Â© {new Date().getFullYear()}
+            Center for Sleep and Wellness Limited © {new Date().getFullYear()}
           </Text>
+          </div>
         </Container>
       </Body>
     </Html>
