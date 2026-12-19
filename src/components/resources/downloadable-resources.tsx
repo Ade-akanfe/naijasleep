@@ -6,18 +6,18 @@ import { MdDownload } from "react-icons/md";
 
 const downloadableResources = [
   {
-    doc: "/document/Center for Sleep and Wellness-Sleep-Hygiene-Leaflet.pdf",
+    doc: "/document/sleep-hygiene.pdf",
     text: "Healthy Sleep Habits",
     desc: "A practical guide to building routines that promote restful, restorative sleep.",
   },
   {
-    doc: "/document/NAIJASLEEP-Sleep-Diary.pdf",
+    doc: "/document/SWIT-STUDY-PRESLEEP.pdf",
     text: "Home Sleep Study Pre-Sleep Questionnaire",
     desc: "Complete this form before your home sleep study for accurate results.",
   },
   {
     doc: "/document/patient-instruction-sleep-study.pdf",
-    text: "Patient Instruction â€“ Sleep Study",
+    text: "Patient Instruction – Sleep Study",
     desc: "Step-by-step instructions to prepare for your overnight sleep study.",
   },
   {
@@ -26,22 +26,22 @@ const downloadableResources = [
     desc: "A handy checklist of everything you need to bring on study night.",
   },
   {
-    doc: "/document/sleep-hygiene.pdf",
-    text: "Sleep Hygiene",
-    desc: "Evidence-based tips and habits to improve your overall sleep quality.",
+    doc: "/document/sleep-isi.pdf",
+    text: "Insomnia Severity Index (ISI)",
+    desc: "Assess the severity of your insomnia symptoms and their impact on daily life.",
   },
   {
-    doc: "/document/Center for Sleep and Wellness-Sleep-Diary.pdf",
+    doc: "/document/diary-sleep.pdf",
     text: "Sleep Diary",
     desc: "Track your sleep patterns over time to help your care team spot trends.",
   },
   {
-    doc: "/document/SLEEP EPWORTH.pdf",
+    doc: "/document/SLEEP EPWORTH (1).pdf",
     text: "Epworth Sleepiness Scale",
     desc: "Measure your level of daytime sleepiness with this clinical assessment.",
   },
   {
-    doc: "/document/SLEEP STOP BANG.pdf",
+    doc: "/document/SLEEP STOP BANG (1).pdf",
     text: "Stop Bang",
     desc: "A quick screening tool used to identify risk of obstructive sleep apnea.",
   },

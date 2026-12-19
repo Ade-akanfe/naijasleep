@@ -316,7 +316,7 @@ export default function ContactLandingPage() {
                   </label>
                   <Input
                     {...register("phone")}
-                    placeholder="e.g. +1 281 000 0000"
+                    placeholder="e.g. 0708 433 2261"
                     className="h-12 rounded-xl border-slate-200 focus:border-emerald-400 focus:ring-emerald-400 text-sm"
                   />
                 </div>

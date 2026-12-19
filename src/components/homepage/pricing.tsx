@@ -31,6 +31,7 @@ const pricingPlans: PricingPlan[] = [
     button: "Get Started",
     details: [
       "<b>Home Sleep Study (HST):</b> Performed comfortably in your own bed using an FDA-cleared portable diagnostic device. Monitors breathing, oxygen saturation, airflow, and pulse rate.",
+      "<b>Full night in-Lab Sleep Study:</b> For patients with complex needs that a HST will not be appropriate.",
       "<b>Virtual Specialist Consultation:</b> Comprehensive review and interpretation of your sleep data by our board-certified physician during a 1-on-1 virtual telehealth visit.",
     ],
   },

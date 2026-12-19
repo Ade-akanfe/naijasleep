@@ -7,7 +7,7 @@ import { ExternalLink } from "lucide-react";
 const resources = [
   {
     title: "Sleep hygiene tips",
-    href: "/document/Center for Sleep and Wellness-Sleep-Hygiene-Leaflet.pdf",
+    href: "/document/NAIJASLEEP-Sleep-Hygiene-Leaflet.pdf",
   },
   {
     title: "Patient Instruction – Sleep Study",
